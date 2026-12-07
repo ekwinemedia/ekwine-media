@@ -1,0 +1,166 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Placeholder from '../components/Placeholder.astro';
+import TestimonialSlider from '../components/TestimonialSlider.astro';
+import BookBand from '../components/BookBand.astro';
+import Divider from '../components/Divider.astro';
+import Icon from '../components/Icon.astro';
+import a from '../data/about.json';
+import { site } from '../config/site';
+---
+<Base
+  title="About"
+  description={`Meet the rider, photographer, filmmaker and designer behind ${site.name}, serving ${site.region}.`}
+>
+  <!-- Rider profile: portrait plate and story -->
+  <section class="profile wrap" aria-labelledby="about-title">
+    <figure class="portrait">
+      <div class="portrait__frame">
+        <Placeholder label={a.portraitLabel} ratio="4 / 5" />
+      </div>
+      <figcaption>{a.portraitCaption}</figcaption>
+    </figure>
+
+    <div class="story">
+      <p class="script" aria-hidden="true">{a.scriptWord}</p>
+      <h1 id="about-title">{a.heading}</h1>
+      <span class="story__rule" aria-hidden="true"></span>
+      <div class="story__text">
+        {a.story.map((p) => <p>{p}</p>)}
+      </div>
+      {a.draftNote && <p class="story__note">{a.draftNote}</p>}
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section class="approach" aria-labelledby="approach-title">
+    <div class="wrap">
+      <SectionHead id="approach-title" title="How I work" />
+      <ul class="credo">
+        {a.approach.map((x) => (
+          <li>
+            <h3>{x.title}</h3>
+            <p>{x.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Territory -->
+  <section class="area wrap" aria-labelledby="area-title">
+    <Icon name="pin" size={22} class="area__pin" />
+    <h2 id="area-title">Serving {site.region}</h2>
+    <ul class="area__list">
+      {site.serviceArea.map((x) => <li>{x}</li>)}
+    </ul>
+    <a class="link-arrow" href="/booking#where-title">Where I'll be next <Icon name="arrow" size={16} /></a>
+  </section>
+
+  <!-- Clients' words -->
+  <section class="words" aria-labelledby="words-title">
+    <div class="wrap words__inner">
+      <Divider width="wide" />
+      <h2 id="words-title" class="visually-hidden">What clients say</h2>
+      <div class="words__slider">
+        <TestimonialSlider />
+      </div>
+    </div>
+  </section>
+
+  <BookBand />
+</Base>
+
+<style>
+  /* ── Profile ── */
+  .profile {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2rem, 1rem + 5vw, 6rem);
+    align-items: start;
+    padding-block: var(--space-l) var(--space-2xl);
+  }
+  .portrait { margin: 0; position: sticky; top: calc(var(--header-h) + var(--space-m)); }
+  .portrait__frame { padding: 10px; border: 1px solid rgb(176 138 79 / 0.75); }
+  .portrait figcaption {
+    margin-top: var(--space-s);
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 0.9375rem;
+    color: var(--forest-muted);
+  }
+  .story { display: grid; justify-items: start; gap: var(--space-s); padding-top: var(--space-m); }
+  .script { color: var(--emerald); margin-bottom: -0.1em; }
+  .story h1 { font-size: var(--step-3); max-width: 16ch; }
+  .story__rule { width: 3.5rem; height: 1px; background: var(--gold); margin-block: var(--space-2xs); }
+  .story__text { max-width: var(--measure); font-size: 1.0625rem; line-height: 1.75; }
+  .story__note { order: 6; font-family: var(--font-display); font-style: italic; font-size: 0.9375rem; color: var(--forest-muted); }
+  .story__text > p:first-child::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-size: 4.4em;
+    font-weight: 500;
+    line-height: 0.82;
+    margin: 0.06em 0.12em 0 0;
+    color: var(--emerald);
+  }
+
+  /* ── Approach ── */
+  .approach { background: var(--ivory-deep); padding-block: var(--space-2xl); }
+  .credo {
+    list-style: none;
+    margin: var(--space-xl) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .credo li { display: grid; align-content: start; gap: var(--space-s); padding: var(--space-xs) clamp(1.25rem, 0.5rem + 2.5vw, 3rem); }
+  .credo li + li { border-left: 1px solid rgb(176 138 79 / 0.7); }
+  .credo h3 { font-size: var(--step-1); }
+  .credo p { color: var(--forest-muted); }
+
+  /* ── Territory ── */
+  .area { display: grid; justify-items: center; text-align: center; gap: var(--space-s); padding-block: var(--space-2xl) var(--space-xl); }
+  .area :global(.area__pin) { color: var(--emerald); }
+  .area h2 { font-size: var(--step-2); }
+  .area__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .area__list li + li::before { content: '·'; margin-inline: 0.9em; color: var(--gold); }
+  .area .link-arrow { margin-top: var(--space-2xs); }
+
+  /* ── Words ── */
+  .words { padding-bottom: var(--space-2xl); }
+  .words__inner { display: grid; gap: var(--space-xl); }
+  .words__slider { width: min(100%, 46rem); margin-inline: auto; text-align: center; }
+  .words__slider :global(.ts__nav) { justify-content: center; }
+  .words__slider :global(figcaption) { justify-items: center; }
+
+  @media (max-width: 36rem) {
+    .area__list { flex-direction: column; gap: 0.4rem; }
+    .area__list li + li::before { content: none; }
+  }
+  @media (max-width: 52rem) {
+    /* Phone order: script, title, portrait, story */
+    .profile { grid-template-columns: minmax(0, 1fr); gap: var(--space-s); padding-top: var(--space-m); }
+    .story { display: contents; }
+    .script { order: 1; }
+    .story h1 { order: 2; }
+    .story__rule { order: 3; }
+    .portrait { order: 4; position: static; max-width: 28rem; margin-block: var(--space-s) var(--space-m); }
+    .story__text { order: 5; }
+    .credo { grid-template-columns: minmax(0, 1fr); max-width: 36rem; margin-inline: auto; }
+    .credo li { padding-inline: 0; padding-block: var(--space-m); }
+    .credo li + li { border-left: 0; border-top: 1px solid rgb(176 138 79 / 0.7); }
+  }
+</style>

@@ -199,6 +199,15 @@ a {
 
 .prose { max-width: var(--measure); }
 
+/* Paper sheet in a gold hairline frame (entry blank, instruction card) */
+.sheet {
+  background: var(--paper);
+  border: 1px solid rgb(176 138 79 / 0.75);
+  outline: 1px solid rgb(176 138 79 / 0.35);
+  outline-offset: -7px;
+  padding: clamp(1.5rem, 0.9rem + 2.4vw, 3rem);
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px; height: 1px;

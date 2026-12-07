@@ -1,0 +1,26 @@
+{
+  "scriptWord": "Hello",
+  "heading": "Rider first, then photographer",
+  "portraitLabel": "Your portrait, with your horse",
+  "portraitCaption": "Caption: you and your horse, where and when (replace with your own).",
+  "story": [
+    "My name is [your name]: the rider, photographer, filmmaker and designer behind EKWINE Media. I grew up around horses, and I still ride, so I know the moments that matter: the ear flick before a fence, the quiet at the in-gate, the way a good horse carries itself on the walk back to the barn.",
+    "[How EKWINE Media started, and why photo, film and design live under one roof. A sentence or two about the barns, riders and brands you work with, and what you love about the work.]",
+    "[A closing line in your own voice, and an invitation to get in touch.]"
+  ],
+  "approach": [
+    {
+      "title": "I know horses",
+      "text": "Years in the saddle mean I read a horse's mood, keep sessions calm, and time the shutter for the moment you'd choose."
+    },
+    {
+      "title": "One eye, three crafts",
+      "text": "Photography, film and design from one studio, so your barn or brand looks like itself everywhere it appears."
+    },
+    {
+      "title": "Edited like editorial",
+      "text": "Every image is finished by hand with an artistic, editorial eye, never batch-processed show-photo output."
+    }
+  ],
+  "draftNote": "Draft: replace this story with your own words."
+}

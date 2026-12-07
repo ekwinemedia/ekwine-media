@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T21:22:04+00:00",
+  "generatedAt": "2026-12-07T22:26:55+00:00",
   "title": "Design System: EKWINE Media",
   "extensions": {
     "colorMeta": {
@@ -326,6 +326,38 @@
       "label-lg": {
         "displayName": "Label Lg",
         "purpose": "Large button label (.btn--lg)."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Booking and gallery step numbers; the Rather talk? phone number at 0.04em."
+      },
+      "step-title": {
+        "displayName": "Step Title",
+        "purpose": "Titles of booking and gallery steps."
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Prize-list prices at the end of dotted gold leaders."
+      },
+      "drop-cap": {
+        "displayName": "Drop Cap",
+        "purpose": "Emerald first letter of the About story."
+      },
+      "field-label": {
+        "displayName": "Field Label",
+        "purpose": "Entry-blank field labels; the optional marker is Jost 400 at 0.08em, plain case, muted forest."
+      },
+      "question": {
+        "displayName": "Question",
+        "purpose": "FAQ disclosure questions."
+      },
+      "long-read": {
+        "displayName": "Long Read",
+        "purpose": "The About story, measure 66ch."
+      },
+      "venue": {
+        "displayName": "Venue",
+        "purpose": "The About service-area line, gold middle-dot separators."
       }
     },
     "shadows": [
@@ -395,6 +427,11 @@
         "name": "reduced-motion",
         "value": "0.01ms",
         "purpose": "All animation and transition collapsed; hero shows the first slide only."
+      },
+      {
+        "name": "disclosure-turn",
+        "value": "0.35s rotate 180deg + 0.25s stroke fade",
+        "purpose": "FAQ plus icon turns and loses its vertical stroke to become a minus."
       }
     ],
     "breakpoints": [
@@ -567,6 +604,62 @@
       "description": "Mockup plate between gold rules beside a title, caption and ruled spec rows.",
       "html": "<article class=\"ds-spread\"><div class=\"ds-spread-plate\"><div class=\"ds-spread-img\">Design mockup</div></div><div class=\"ds-spread-text\"><h3 class=\"ds-spread-title\">Barn identity</h3><span class=\"ds-spread-rule\"></span><p class=\"ds-spread-cap\">Logo, stall signage and show ads.</p><dl class=\"ds-spec\"><div><dt>Client</dt><dd>Client name</dd></div><div><dt>Deliverables</dt><dd>Logo, signage</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl></div></article>",
       "css": ".ds-spread{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2.5rem;align-items:center;padding:24px;background:#F2EBDD;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-spread-plate{border-block:1px solid #B08A4F;padding-block:6px;} .ds-spread-img{aspect-ratio:4/3;display:grid;place-items:center;background:#CFCBC2;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;} .ds-spread-text{display:grid;gap:1rem;} .ds-spread-title{margin:0;font-family:var(--font-display,'Bodoni Moda',serif);font-weight:500;font-size:clamp(1.5rem,1.3rem + .9vw,2.1rem);letter-spacing:.16em;line-height:1.12;text-transform:uppercase;} .ds-spread-rule{width:3rem;height:1px;background:#B08A4F;} .ds-spread-cap{margin:0;color:#54675E;max-width:44ch;} .ds-spec{margin:.75rem 0 0;border-top:1px solid #102F27;} .ds-spec div{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding-block:.7rem;border-bottom:1px solid rgb(16 47 39 / .18);} .ds-spec dt{font-size:.75rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding-top:.15rem;} .ds-spec dd{margin:0;}"
+    },
+    {
+      "name": "Entry Blank on Paper Sheet",
+      "kind": "input",
+      "refersTo": "entry-field",
+      "description": "White paper sheet in a double gold hairline frame holding underline fields with tracked caps labels, optional markers, emerald focus and alert invalid rules.",
+      "html": "<div class=\"ds-sheet\"><h3 class=\"ds-blank-title\">Send an inquiry</h3><form class=\"ds-blank\" onsubmit=\"return false\"><div class=\"ds-f\"><label for=\"ds-n\">Name</label><input id=\"ds-n\" required></div><div class=\"ds-f\"><label for=\"ds-p\">Phone <span class=\"ds-opt\">optional</span></label><input id=\"ds-p\" type=\"tel\"></div><div class=\"ds-f\"><label for=\"ds-s\">Service</label><select id=\"ds-s\"><option>Choose one</option></select></div><div class=\"ds-f\"><label for=\"ds-l\">Location <span class=\"ds-opt\">optional</span></label><input id=\"ds-l\" placeholder=\"Barn, town or show grounds\"></div><div class=\"ds-f ds-f--full\"><label for=\"ds-m\">Message</label><textarea id=\"ds-m\" rows=\"4\" required></textarea></div><div class=\"ds-foot\"><button class=\"ds-send\">Send inquiry</button><p>No payment is taken on this site.</p></div></form></div>",
+      "css": ".ds-sheet{background:#FFFFFF;border:1px solid rgb(176 138 79 / .75);outline:1px solid rgb(176 138 79 / .35);outline-offset:-7px;padding:clamp(1.5rem,.9rem + 2.4vw,3rem);color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-blank-title{margin:0 0 1.5rem;font:500 clamp(1.2rem,1.1rem + .45vw,1.45rem)/1.12 var(--font-display,'Bodoni Moda',serif);letter-spacing:.2em;text-transform:uppercase;} .ds-blank{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.5rem;} .ds-f{display:grid;gap:.3rem;align-content:start;} .ds-f--full{grid-column:1/-1;} .ds-f label{font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;} .ds-opt{font-weight:400;letter-spacing:.08em;text-transform:none;color:#54675E;margin-left:.3em;} .ds-f input,.ds-f select,.ds-f textarea{width:100%;min-height:2.9rem;padding:.55rem .1rem;background:transparent;border:0;border-bottom:1px solid #54675E;border-radius:0;color:#102F27;font:inherit;caret-color:#B08A4F;transition:border-color .2s cubic-bezier(.16,1,.3,1),box-shadow .2s cubic-bezier(.16,1,.3,1);} .ds-f select{appearance:none;} .ds-f textarea{min-height:8rem;border:1px solid #54675E;padding:.7rem .8rem;resize:vertical;} .ds-f input::placeholder{color:#54675E;opacity:1;} .ds-f :is(input,select,textarea):hover{border-color:#102F27;} .ds-f :is(input,select):focus-visible{outline:none;border-color:#185844;box-shadow:0 1px 0 0 #185844;} .ds-f textarea:focus-visible{outline:none;border-color:#185844;box-shadow:inset 0 0 0 1px #185844;} .ds-f :is(input,select):user-invalid{border-color:#8A2B1E;box-shadow:0 1px 0 0 #8A2B1E;} .ds-f textarea:user-invalid{border-color:#8A2B1E;box-shadow:inset 0 0 0 1px #8A2B1E;} .ds-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;} .ds-foot p{margin:0;font-size:.875rem;color:#54675E;} .ds-send{min-height:3.5rem;padding:.85em 2.4em;border:0;border-radius:0;background:#185844;color:#F2EBDD;font:600 .875rem/1.2 var(--font-body,'Jost',sans-serif);letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background-color .25s;} .ds-send:hover{background:#102F27;} .ds-send:focus-visible{outline:2px solid #185844;outline-offset:3px;}"
+    },
+    {
+      "name": "Rather Talk Column",
+      "kind": "custom",
+      "refersTo": "talk-number",
+      "description": "Contact column beside the entry blank: Bodoni phone number, ghost Call and Text, gold rule, email, reply time (config replyTime) and region.",
+      "html": "<aside class=\"ds-talk\"><h3>Rather talk?</h3><p>Most bookings start with a quick call.</p><a class=\"ds-talk-num\" href=\"#\">(555) 555-0123</a><div class=\"ds-talk-act\"><a class=\"ds-ghost\" href=\"#\">Call</a><a class=\"ds-ghost\" href=\"#\">Text</a></div><span class=\"ds-talk-rule\"></span><a class=\"ds-talk-mail\" href=\"#\">hello@example.com</a><p class=\"ds-talk-muted\">Replies within one business day</p><p class=\"ds-talk-muted\">Serving Your Region</p></aside>",
+      "css": ".ds-talk{display:grid;justify-items:start;gap:.75rem;padding:24px;background:#F2EBDD;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-talk h3{margin:0;font:500 clamp(1.5rem,1.3rem + .9vw,2.1rem)/1.12 var(--font-display,'Bodoni Moda',serif);letter-spacing:.16em;text-transform:uppercase;} .ds-talk p{margin:0;} .ds-talk-num{margin-top:.5rem;font:500 clamp(1.9rem,1.5rem + 1.8vw,3.1rem)/1.1 var(--font-display,'Bodoni Moda',serif);font-variant-numeric:lining-nums;letter-spacing:.04em;color:#102F27;text-decoration:none;transition:color .2s;} .ds-talk-num:hover{color:#185844;} .ds-talk-act{display:flex;gap:.75rem;margin-top:.5rem;} .ds-ghost{display:inline-flex;align-items:center;min-height:3rem;padding:.85em 1.9em;border:1px solid #102F27;color:#102F27;font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;transition:background-color .25s,color .25s;} .ds-ghost:hover{background:#102F27;color:#F2EBDD;} .ds-ghost:focus-visible,.ds-talk-num:focus-visible{outline:2px solid #185844;outline-offset:3px;} .ds-talk-rule{width:3.5rem;height:1px;background:#B08A4F;margin-block:1rem .5rem;} .ds-talk-mail{font-size:.9375rem;color:#102F27;text-decoration:none;} .ds-talk-mail:hover{text-decoration:underline;} .ds-talk-muted{font-size:.9375rem;color:#54675E;}"
+    },
+    {
+      "name": "Prize List",
+      "kind": "custom",
+      "refersTo": "prize-row",
+      "description": "Services and starting prices: names joined to Bodoni prices by dotted gold leaders, notes beneath, ruled rows.",
+      "html": "<div class=\"ds-prizes\"><h3>Photography</h3><ul><li class=\"ds-prize\"><span class=\"ds-pn\">Portrait session</span><span class=\"ds-pl\"></span><span class=\"ds-pp\">From $—</span><span class=\"ds-pnote\">At your barn or on location</span></li><li class=\"ds-prize\"><span class=\"ds-pn\">Horse show coverage</span><span class=\"ds-pl\"></span><span class=\"ds-pp\">Per show</span><span class=\"ds-pnote\">Riders buy photos from the show gallery</span></li></ul></div>",
+      "css": ".ds-prizes{padding:24px;background:#E9E0CE;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-prizes h3{margin:0;padding-bottom:1rem;border-bottom:1px solid #B08A4F;font:500 clamp(1.5rem,1.3rem + .9vw,2.1rem)/1.12 var(--font-display,'Bodoni Moda',serif);letter-spacing:.14em;text-transform:uppercase;} .ds-prizes ul{list-style:none;margin:0;padding:0;} .ds-prize{display:grid;grid-template-columns:auto minmax(1.5rem,1fr) auto;align-items:baseline;column-gap:.5rem;padding-block:1rem;border-bottom:1px solid rgb(16 47 39 / .14);} .ds-pn{font-weight:500;} .ds-pl{border-bottom:1px dotted #B08A4F;transform:translateY(-.3em);} .ds-pp{font-family:var(--font-display,'Bodoni Moda',serif);font-weight:500;font-variant-numeric:lining-nums;letter-spacing:.06em;white-space:nowrap;} .ds-pnote{grid-column:1/-1;font-size:.875rem;color:#54675E;margin-top:.15rem;}"
+    },
+    {
+      "name": "Order of Go",
+      "kind": "custom",
+      "refersTo": "order-step-number",
+      "description": "Booking steps on emerald: boxed ivory Bodoni numerals strung on one gold rule; vertical at 68rem and below.",
+      "html": "<div class=\"ds-order\"><ol class=\"ds-steps\"><li><span class=\"ds-no\">1</span><h4>Inquire</h4><p>Send the form or call.</p></li><li><span class=\"ds-no\">2</span><h4>Proposal</h4><p>A tailored proposal and contract.</p></li><li><span class=\"ds-no\">3</span><h4>Deposit</h4><p>A deposit holds your date.</p></li></ol></div>",
+      "css": ".ds-order{padding:32px 24px;background:#185844;color:#F2EBDD;font-family:var(--font-body,'Jost',sans-serif);} .ds-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;position:relative;} .ds-steps::before{content:'';position:absolute;left:0;right:0;top:2.3rem;height:1px;background:rgb(176 138 79 / .8);} .ds-steps li{position:relative;display:grid;align-content:start;gap:.75rem;} .ds-no{justify-self:start;display:grid;place-items:center;width:4.6rem;height:4.6rem;background:#185844;border:1px solid rgb(176 138 79 / .8);font:500 clamp(1.9rem,1.5rem + 1.8vw,3.1rem)/1 var(--font-display,'Bodoni Moda',serif);font-variant-numeric:lining-nums;margin-bottom:.5rem;} .ds-steps h4{margin:0;font:500 1.05rem/1.12 var(--font-display,'Bodoni Moda',serif);letter-spacing:.14em;text-transform:uppercase;} .ds-steps p{margin:0;font-size:.9375rem;opacity:.88;} @media (max-width:68rem){.ds-steps{grid-template-columns:minmax(0,1fr);gap:2.5rem;} .ds-steps::before{left:2.3rem;right:auto;top:0;bottom:0;width:1px;height:auto;} .ds-steps li{grid-template-columns:4.6rem minmax(0,1fr);column-gap:1.5rem;} .ds-no{grid-row:1/3;margin:0;} .ds-steps h4{align-self:end;}}"
+    },
+    {
+      "name": "Gallery Steps",
+      "kind": "custom",
+      "refersTo": "gallery-step-number",
+      "description": "Ruled steps on ivory deep: gold top rule, emerald Bodoni numeral, step title, muted text.",
+      "html": "<ol class=\"ds-gsteps\"><li><span class=\"ds-gno\">1</span><h4>Watch for the email</h4><p>Your gallery link arrives by email.</p></li><li><span class=\"ds-gno\">2</span><h4>Favorite &amp; share</h4><p>Mark favorites and share the link.</p></li></ol>",
+      "css": ".ds-gsteps{list-style:none;margin:0;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem clamp(1.5rem,.5rem + 3vw,3.5rem);background:#E9E0CE;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-gsteps li{display:grid;align-content:start;gap:.75rem;padding-top:1rem;border-top:1px solid #B08A4F;} .ds-gno{font:500 clamp(1.9rem,1.5rem + 1.8vw,3.1rem)/1 var(--font-display,'Bodoni Moda',serif);font-variant-numeric:lining-nums;color:#185844;} .ds-gsteps h4{margin:0;font:500 1.05rem/1.12 var(--font-display,'Bodoni Moda',serif);letter-spacing:.14em;text-transform:uppercase;} .ds-gsteps p{margin:0;font-size:.9375rem;color:#54675E;}"
+    },
+    {
+      "name": "FAQ Disclosure Row",
+      "kind": "custom",
+      "refersTo": "faq-row",
+      "description": "Ruled details rows; a drawn emerald plus turns and loses its vertical stroke to become a minus.",
+      "html": "<div class=\"ds-faq\"><details class=\"ds-qa\"><summary><span>How do I download my photos?</span><svg class=\"ds-qi\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" aria-hidden=\"true\"><path class=\"ds-qv\" d=\"M12 4.5v15\"/><path d=\"M4.5 12h15\"/></svg></summary><p>Open your gallery and use the download arrow on a single image.</p></details><details class=\"ds-qa\"><summary><span>How do I order prints?</span><svg class=\"ds-qi\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" aria-hidden=\"true\"><path class=\"ds-qv\" d=\"M12 4.5v15\"/><path d=\"M4.5 12h15\"/></svg></summary><p>Choose an image, then select Buy.</p></details></div>",
+      "css": ".ds-faq{padding:24px;background:#F2EBDD;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);border-top:1px solid rgb(16 47 39 / .2);} .ds-qa{border-bottom:1px solid rgb(16 47 39 / .2);} .ds-qa summary{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.5rem;cursor:pointer;list-style:none;font-size:1.125rem;font-weight:500;transition:background-color .3s cubic-bezier(.16,1,.3,1);} .ds-qa summary::-webkit-details-marker{display:none;} .ds-qa summary:hover{background:rgb(16 47 39 / .04);} .ds-qa summary:focus-visible{outline:2px solid #185844;outline-offset:3px;} .ds-qi{flex:none;color:#185844;transition:transform .35s cubic-bezier(.16,1,.3,1);} .ds-qv{transition:opacity .25s cubic-bezier(.16,1,.3,1);} .ds-qa[open] .ds-qi{transform:rotate(180deg);} .ds-qa[open] .ds-qv{opacity:0;} .ds-qa p{margin:0;max-width:62ch;padding-bottom:1.5rem;color:#54675E;}"
+    },
+    {
+      "name": "About Profile and Credo",
+      "kind": "card",
+      "refersTo": "portrait-plate",
+      "description": "Gold-framed portrait plate with italic caption beside a story opened by an emerald drop cap, a draft note, and the gold-divided credo.",
+      "html": "<div class=\"ds-profile\"><figure class=\"ds-portrait\"><div class=\"ds-pframe\"><div class=\"ds-pimg\">Your portrait</div></div><figcaption>Caption: you and your horse, where and when.</figcaption></figure><div class=\"ds-story\"><p class=\"ds-story-text\">My name is [your name]: the rider, photographer, filmmaker and designer behind the studio.</p><p class=\"ds-draft\">Draft: replace this story with your own words.</p></div></div><ul class=\"ds-credo\"><li><h4>I know horses</h4><p>Calm sessions, timed shutter.</p></li><li><h4>One eye, three crafts</h4><p>Photo, film and design.</p></li><li><h4>Edited like editorial</h4><p>Finished by hand.</p></li></ul>",
+      "css": ".ds-profile{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2.5rem;padding:24px;background:#F2EBDD;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-portrait{margin:0;} .ds-pframe{padding:10px;border:1px solid rgb(176 138 79 / .75);} .ds-pimg{aspect-ratio:4/5;display:grid;place-items:center;background:#CFCBC2;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;} .ds-portrait figcaption{margin-top:1rem;font:italic 400 .9375rem/1.5 var(--font-display,'Bodoni Moda',serif);color:#54675E;} .ds-story{display:grid;gap:1rem;align-content:start;} .ds-story-text{margin:0;font-size:1.0625rem;line-height:1.75;} .ds-story-text::first-letter{float:left;font:500 4.4em/.82 var(--font-display,'Bodoni Moda',serif);margin:.06em .12em 0 0;color:#185844;} .ds-draft{margin:0;font:italic 400 .9375rem/1.5 var(--font-display,'Bodoni Moda',serif);color:#54675E;} .ds-credo{list-style:none;margin:0;padding:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#E9E0CE;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-credo li{display:grid;align-content:start;gap:1rem;padding:.75rem clamp(1.25rem,.5rem + 2.5vw,3rem);} .ds-credo li+li{border-left:1px solid rgb(176 138 79 / .7);} .ds-credo h4{margin:0;font:500 clamp(1.2rem,1.1rem + .45vw,1.45rem)/1.12 var(--font-display,'Bodoni Moda',serif);letter-spacing:.14em;text-transform:uppercase;} .ds-credo p{margin:0;color:#54675E;}"
     }
   ],
   "narrative": {
@@ -579,12 +672,13 @@
       "Square corners on every container, button, field and tag.",
       "Flat at rest; soft forest shadows only on scroll or hover.",
       "Photography as full plates; every unsupplied image is a visibly labelled placeholder.",
-      "WCAG AA on every text pairing, with the ratios recorded on /styleguide."
+      "WCAG AA on every text pairing, with the ratios recorded on /styleguide.",
+      "One white paper sheet in a double gold hairline frame per page for its main task; ruled lists with gold leaders and Bodoni numerals elsewhere."
     ],
     "rules": [
       {
         "name": "The Foil Rule",
-        "body": "Gold is foil, not ink. It draws rules, lozenges, edges, frames and tiny icons. It is never text on ivory or emerald; on emerald it is decoration only. Gold text appears only on forest, in small tracked caps.",
+        "body": "Gold is foil, not ink. It draws rules, lozenges, edges, frames, dotted price leaders and tiny icons. It is never text on ivory or emerald; on emerald it is decoration only. Gold text appears only on forest, in small tracked caps.",
         "section": "colors"
       },
       {
@@ -614,7 +708,7 @@
       },
       {
         "name": "The Tracked Caps Rule",
-        "body": "Every Bodoni title is uppercase and tracked (0.1em for display, 0.12–0.16em below it); Jost labels are uppercase at 0.18–0.3em. Lowercase Bodoni appears only in italic quotes and captions.",
+        "body": "Every Bodoni title is uppercase and tracked (0.1em for display, 0.12–0.16em below it); Jost labels are uppercase at 0.18–0.3em. Lowercase Bodoni appears only in italic quotes, captions and draft notes, and in numerals (step numbers, prices, the phone number).",
         "section": "typography"
       },
       {
@@ -640,7 +734,10 @@
       "**Do** keep tap targets at 2.75rem or larger and honour reduced motion.",
       "**Do** list shows on the Events index as ruled schedule rows, and keep program cards for Home and More shows.",
       "**Do** crop preview grids to one ratio (3:2) so the rows line up.",
-      "**Do** load video iframes only on click, through youtube-nocookie.com or Vimeo with `dnt=1`."
+      "**Do** load video iframes only on click, through youtube-nocookie.com or Vimeo with `dnt=1`.",
+      "Do set a page's main task on one paper sheet in the double gold hairline frame.",
+      "Do give form fields an underline-only rule, tracked caps labels, an \"optional\" marker instead of required asterisks, a 2px emerald focus rule and an alert rule only after interaction.",
+      "Do join list names to prices with dotted gold leaders and set the prices in Bodoni lining numerals."
     ],
     "donts": [
       "**Don't** set gold text on ivory (2.68:1) or emerald (2.62:1); gold on emerald is decoration only.",
@@ -653,7 +750,9 @@
       "**Don't** add hard offset shadows or shadows at rest.",
       "**Don't** use image cards on the Events index.",
       "**Don't** add a scrimless text treatment over photos beyond the watermark, which is still awaiting the owner's decision.",
-      "**Don't** invent testimonials, client names, publications or show credits; use a labelled placeholder."
+      "**Don't** invent testimonials, client names, publications or show credits; use a labelled placeholder.",
+      "Don't set pricing as a row of pricing cards; it is a ruled prize list.",
+      "Don't put a shadow under the paper sheet; the frame and the white stock carry it."
     ]
   }
 }

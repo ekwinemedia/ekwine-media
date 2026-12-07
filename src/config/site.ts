@@ -20,6 +20,7 @@ export const site = {
   email: 'hello@ekwinemedia.com', // TODO: confirm your email address
   phone: '+15555550123', // TODO: digits only, with +1 in front (used for tap-to-call)
   phoneDisplay: '(555) 555-0123', // TODO: how the number should look on the page
+  replyTime: '[time]', // TODO: how quickly you reply, e.g. 'one business day' (shown on Services & Booking)
   textEnabled: true, // true = show a "Text" button next to "Call" on phones
   region: 'Your Region', // TODO: e.g. "Ocala, Florida & the Southeast"
   serviceArea: ['Your home base', 'Travel by request'], // TODO: areas you serve

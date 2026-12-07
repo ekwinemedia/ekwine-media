@@ -1,0 +1,18 @@
+{
+  "scriptWord": "Delivered",
+  "intro": "Your photos and films are delivered in a private online gallery. After your session you'll receive an email with your gallery link, and a password if it has one.",
+  "steps": [
+    { "title": "Watch for the email", "text": "Your gallery link arrives by email when your images are ready. Check your spam folder if it hasn't appeared." },
+    { "title": "Favorite & share", "text": "Mark your favorites with the heart, and share the link with family, your trainer or your barn." },
+    { "title": "Download", "text": "Download the images included in your package, one at a time or all at once." },
+    { "title": "Order prints", "text": "Order prints and wall art straight from the gallery, printed by a professional lab." }
+  ],
+  "faq": [
+    { "q": "How do I download my photos?", "a": "Open your gallery and use the download arrow on a single image, or \"Download all\" at the top. You may be asked for your email or a download PIN, which is in your gallery email." },
+    { "q": "How long does my gallery stay online?", "a": "Galleries stay online for [number] days after delivery. You'll get a reminder email before yours expires. Please download your images and keep a backup." },
+    { "q": "How do I order prints?", "a": "Choose an image, then select Buy. Prints are made by a professional lab and shipped to you. Ordering through the gallery keeps the color and crop exactly as edited." },
+    { "q": "What size are the downloads?", "a": "High-resolution files suitable for printing, plus web-size files for social media, depending on your package." },
+    { "q": "Can I share my gallery?", "a": "Yes. Share the link with anyone you like. Please credit EKWINE Media when posting images online." },
+    { "q": "I lost my link or password.", "a": "Use Client Login to find your gallery by email, or get in touch and I'll resend it." }
+  ]
+}

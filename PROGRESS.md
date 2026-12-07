@@ -48,9 +48,16 @@ _Last updated: 2026-12-07, end of Stage 3._
   - right-click saving is turned off on photos and design images, with a note that this only discourages copying
   - each portfolio item is one file in `src/content/portfolio/` (all current ones are samples)
   - design review: every fix applied (verdict: ship), and DESIGN.md updated
+- [x] **Stage 5, Services & Booking, Client Galleries, About:**
+  - `/booking` leads with an inquiry form styled like a show entry blank, with every field from your brief (it emails you via Netlify Forms). "Rather talk?" sits beside it with Call, Text, email and reply time
+  - once you paste your Pixieset Studio Manager form code into `src/config/site.ts` (`inquiryEmbed`), it replaces the site form automatically; a scheduler link or embed adds a "Pick a time" section
+  - services price list (placeholder "From $—" prices), the 5-step "How booking works", and "Where I'll be", built from your upcoming events
+  - `/galleries`: an "Open my gallery" button, four steps for after a session, and an FAQ on downloads, gallery expiry and prints
+  - `/about`: portrait, story, "How I work", areas served, testimonials
+  - page text lives in `src/data/booking.json`, `galleries.json` and `about.json`
+  - design review: every fix applied (verdict: ship), and DESIGN.md updated
 
 ## Next
-- [ ] Stage 5: Services & Booking, Client Galleries, About
 - [ ] Stage 6: Shop with the on/off switch
 - [ ] Stage 7: Legal pages, SEO, accessibility and image protection
 - [ ] Stage 8: Editing panel and README guides
@@ -72,4 +79,8 @@ _Last updated: 2026-12-07, end of Stage 3._
 - [ ] Testimonials and published-work credits (real ones only)
 - [ ] Old Pixieset page addresses to redirect
 - [ ] Your real show list (name, dates, venue, organizer, Pixieset gallery link, divisions) and cover or preview photos
+- [ ] Starting prices for each service (`src/data/booking.json`)
+- [ ] How quickly you reply to inquiries (`replyTime` in `src/config/site.ts`)
+- [ ] How many days client galleries stay online (`src/data/galleries.json`)
+- [ ] Your About story in your own words (`src/data/about.json`)
 - [ ] GitHub account (Stage 9)

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Divider from '../components/Divider.astro';
+import { site } from '../config/site';
+---
+<Base title="Inquiry sent" noindex>
+  <section class="ty wrap">
+    <p class="script" aria-hidden="true">Thank you</p>
+    <h1>Inquiry received</h1>
+    <Divider />
+    <p class="prose">I'll be in touch personally. If your date is close, call or text <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>.</p>
+    <a class="btn btn--primary" href="/portfolio">See the portfolio</a>
+  </section>
+</Base>
+<style>
+  .ty { min-height: 60svh; padding-block: var(--space-2xl); display: grid; justify-items: center; align-content: center; text-align: center; gap: var(--space-m); }
+  .ty h1 { font-size: var(--step-3); }
+  .script { color: var(--emerald); margin-bottom: -0.1em; }
+</style>

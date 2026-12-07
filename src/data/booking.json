@@ -1,0 +1,45 @@
+{
+  "scriptWord": "Begin",
+  "lede": "Tell me about your horse, your barn or your brand. Every inquiry gets a personal reply.",
+  "services": [
+    {
+      "title": "Photography",
+      "items": [
+        { "name": "Portrait session", "note": "At your barn or on location", "price": "From $—" },
+        { "name": "Sale horse photos", "note": "Conformation, under saddle and details", "price": "From $—" },
+        { "name": "Barn & brand photography", "note": "Facilities, people and products", "price": "From $—" },
+        { "name": "Horse show coverage", "note": "Riders buy photos from the show gallery", "price": "Per show" }
+      ]
+    },
+    {
+      "title": "Videography",
+      "items": [
+        { "name": "Sale horse video", "note": "Flatwork, jumping and conformation", "price": "From $—" },
+        { "name": "Show reel or highlight film", "note": "Your season or a single show", "price": "From $—" },
+        { "name": "Barn or brand film", "note": "A short film for your website and social", "price": "From $—" }
+      ]
+    },
+    {
+      "title": "Design",
+      "items": [
+        { "name": "Logo & identity", "note": "Marks, colors and type for your barn or brand", "price": "From $—" },
+        { "name": "Barn branding suite", "note": "Signage, stall cards, stationery", "price": "From $—" },
+        { "name": "Show program ad", "note": "Print-ready, built from your photos", "price": "From $—" },
+        { "name": "Merch & apparel", "note": "Designs for shirts, saddle pads and more", "price": "From $—" }
+      ]
+    }
+  ],
+  "servicesNote": "Prices shown are placeholders until confirmed. Combining photo, video and design? Ask for one quote.",
+  "steps": [
+    { "title": "Inquire", "text": "Send the form or call. Tell me what you have in mind and when." },
+    { "title": "Proposal & Contract", "text": "I send a tailored proposal. You approve it and sign the contract online." },
+    { "title": "Deposit", "text": "A deposit holds your date. Payment happens in the secure client portal, never on this site." },
+    { "title": "Session or Show", "text": "We shoot at your barn, on location or ringside." },
+    { "title": "Gallery Delivery", "text": "Your edited photos, films or design files arrive in a private online gallery." }
+  ],
+  "form": {
+    "services": ["Photography session", "Sale horse photos or video", "Videography", "Design", "Horse show coverage", "Not sure yet"],
+    "budgets": ["Under $500", "$500 – $1,000", "$1,000 – $2,500", "$2,500 +", "Not sure yet"],
+    "found": ["Instagram", "Facebook", "Google search", "At a horse show", "A friend or trainer", "Other"]
+  }
+}
