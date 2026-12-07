@@ -1,0 +1,151 @@
+---
+import { site, footerLinks, showShop } from '../config/site';
+import Wordmark from './Wordmark.astro';
+import Divider from './Divider.astro';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+const visible = (l: { shop?: boolean }) => !l.shop || showShop;
+const socials = (
+  [
+    ['instagram', 'Instagram', site.social.instagram],
+    ['facebook', 'Facebook', site.social.facebook],
+    ['youtube', 'YouTube', site.social.youtube],
+    ['vimeo', 'Vimeo', site.social.vimeo],
+  ] as const
+).filter(([, , url]) => url);
+---
+<footer class="site-footer on-dark">
+  <Divider width="wide" class="footer-rule" />
+  <div class="wrap grid">
+    <div class="col brand-col">
+      <a href="/" class="brand" aria-label={`${site.name}, home`}><Wordmark size="footer" /></a>
+      <p class="blurb">{site.tagline}. Serving {site.region}.</p>
+      {socials.length > 0 && (
+        <ul class="socials">
+          {socials.map(([icon, label, url]) => (
+            <li>
+              <a href={url} target="_blank" rel="noopener" aria-label={`${label} (opens in a new tab)`}>
+                <Icon name={icon} size={22} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+
+    <div class="col">
+      <h2 class="col__title">Contact</h2>
+      <ul class="list">
+        <li><a href={`tel:${site.phone}`}><Icon name="phone" size={16} class="li-icon" />{site.phoneDisplay}</a></li>
+        <li><a href={`mailto:${site.email}`}><Icon name="mail" size={16} class="li-icon" />{site.email}</a></li>
+        <li><span><Icon name="pin" size={16} class="li-icon" />{site.region}</span></li>
+      </ul>
+    </div>
+
+    <nav class="col" aria-label="Explore">
+      <h2 class="col__title">Explore</h2>
+      <ul class="list">
+        {footerLinks.explore.filter(visible).map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav class="col" aria-label="Clients">
+      <h2 class="col__title">Clients</h2>
+      <ul class="list">
+        {footerLinks.clients.map((l) => (
+          <li>
+            <a href={l.href} {...('external' in l && l.external ? { target: '_blank', rel: 'noopener' } : {})}>
+              {l.label}
+              {'external' in l && l.external && <span class="visually-hidden"> (opens in a new tab)</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap base">
+    <p>© {year} {site.legalName}. All images © {site.name}. Please don't reuse without permission.</p>
+    <ul class="policies">
+      {footerLinks.policies.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--forest);
+    color: var(--ivory);
+    padding-top: var(--space-xl);
+  }
+  .site-footer :global(.footer-rule) { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-bottom: var(--space-xl); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: var(--space-l) var(--space-xl);
+    padding-bottom: var(--space-xl);
+  }
+  .brand { display: inline-block; color: var(--ivory); text-decoration: none; }
+  .blurb { margin-top: var(--space-m); color: var(--ivory-muted); max-width: 26ch; }
+
+  .socials { display: flex; gap: var(--space-2xs); list-style: none; margin: var(--space-m) 0 0 -0.6rem; padding: 0; }
+  .socials a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--gold);
+    transition: color 0.2s var(--ease-out), transform 0.3s var(--ease-out);
+  }
+  .socials a:hover { color: var(--ivory); transform: translateY(-2px); }
+
+  /* Gold small caps on forest: 4.52:1, passes AA */
+  .col__title {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: var(--space-m);
+  }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  .list a, .list span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding-block: 0.3rem;
+    color: var(--ivory);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .list a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+  .site-footer :global(.li-icon) { flex: none; color: var(--gold); }
+
+  .base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-l);
+    padding-block: var(--space-m) var(--space-l);
+    border-top: 1px solid rgb(242 235 221 / 0.14);
+    color: var(--ivory-muted);
+    font-size: var(--step--1);
+  }
+  .policies { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+  .policies a { display: inline-block; padding-block: 0.4rem; text-decoration: none; }
+  .policies a:hover { color: var(--ivory); text-decoration: underline; }
+
+  @media (max-width: 60rem) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .brand-col { grid-column: 1 / -1; }
+  }
+  @media (max-width: 36rem) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  /* Room for the phone call bar */
+  @media (max-width: 68rem) {
+    .site-footer { padding-bottom: 4.5rem; }
+  }
+</style>

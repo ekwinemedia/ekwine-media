@@ -1,0 +1,64 @@
+---
+/* Stage 1 preview. The full Home page is built in Stage 2. */
+import Base from '../layouts/Base.astro';
+import Placeholder from '../components/Placeholder.astro';
+import Divider from '../components/Divider.astro';
+import { site } from '../config/site';
+---
+<Base>
+  <section class="hero on-dark" aria-labelledby="hero-title">
+    <Placeholder label="Hero slideshow: full-width photo or muted looping video" ratio="auto" tone="dark" class="hero__media" />
+    <div class="hero__scrim" aria-hidden="true"></div>
+    <div class="hero__copy wrap">
+      <p class="script hero__script" aria-hidden="true">Grace</p>
+      <h1 id="hero-title">Equine photography, film &amp; design</h1>
+      <a class="btn btn--gold" href="/booking">Book a Session</a>
+    </div>
+  </section>
+
+  <section class="intro wrap">
+    <Divider />
+    <h2>Foundation preview</h2>
+    <p class="prose">
+      This is Stage 1: colors, fonts, the header and menu, the footer and the phone call bar.
+      The full home page arrives in Stage 2. The <a href="/styleguide">style guide</a> shows every
+      color pairing with its contrast ratio.
+    </p>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: min(88svh, 52rem);
+    display: grid;
+    align-items: end;
+    overflow: hidden;
+    background: var(--forest);
+  }
+  .hero :global(.hero__media) { position: absolute; inset: 0; height: 100%; }
+  .hero :global(.hero__media .ph__label) { position: absolute; top: 1.5rem; right: 1.5rem; }
+  /* Forest scrim keeps ivory text >= 4.96:1 even over a white sky */
+  .hero__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--scrim) 0%, rgb(16 47 39 / 0.72) 38%, rgb(16 47 39 / 0) 72%);
+  }
+  .hero__copy {
+    position: relative;
+    padding-block: var(--space-2xl) clamp(3rem, 2rem + 5vw, 6rem);
+    display: grid;
+    justify-items: start;
+    gap: var(--space-m);
+  }
+  .hero__script { color: var(--ivory); margin-bottom: -0.35em; }
+  .hero h1 { max-width: 14ch; color: var(--ivory); }
+
+  .intro {
+    padding-block: var(--space-2xl);
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: var(--space-m);
+  }
+</style>

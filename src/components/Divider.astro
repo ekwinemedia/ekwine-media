@@ -1,0 +1,34 @@
+---
+/**
+ * The signature section divider: a thin gold rule with a small diamond
+ * in the center. Decoration only (hidden from screen readers).
+ */
+interface Props { width?: 'short' | 'wide'; class?: string }
+const { width = 'short', class: cls } = Astro.props;
+---
+<div class:list={['divider', `divider--${width}`, cls]} aria-hidden="true">
+  <span class="divider__rule"></span>
+  <svg class="divider__lozenge" width="11" height="11" viewBox="0 0 11 11">
+    <path d="M5.5 0.6 10.4 5.5 5.5 10.4 0.6 5.5Z" fill="none" stroke="currentColor" stroke-width="1" />
+    <path d="M5.5 3.4 7.6 5.5 5.5 7.6 3.4 5.5Z" fill="currentColor" />
+  </svg>
+  <span class="divider__rule"></span>
+</div>
+
+<style>
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--gold);
+    margin-inline: auto;
+  }
+  .divider--short { width: min(15rem, 70%); }
+  .divider--wide { width: min(var(--wrap), 100%); }
+  .divider__rule {
+    flex: 1;
+    height: 1px;
+    background: currentColor;
+  }
+  .divider__lozenge { flex: none; }
+</style>

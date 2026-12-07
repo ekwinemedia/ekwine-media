@@ -1,0 +1,120 @@
+---
+/* Internal reference page (hidden from search engines). */
+import Base from '../layouts/Base.astro';
+import Divider from '../components/Divider.astro';
+
+const colors = [
+  { name: 'Ivory', hex: '#F2EBDD', use: 'Main background (~60%)', fg: 'var(--forest)' },
+  { name: 'Forest', hex: '#102F27', use: 'Text, footer, dark sections', fg: 'var(--ivory)' },
+  { name: 'Emerald', hex: '#185844', use: 'Header, bands, main buttons', fg: 'var(--ivory)' },
+  { name: 'Sage', hex: '#78947F', use: 'Cards, hover states (forest text only)', fg: 'var(--forest)' },
+  { name: 'Antique Gold', hex: '#B08A4F', use: 'Accent only (~5%)', fg: 'var(--forest)' },
+  { name: 'Sage tag tint', hex: '#8AA18D', use: 'Small tags (sage + 15% ivory)', fg: 'var(--forest)' },
+];
+
+// WCAG AA: 4.5:1 normal text, 3:1 large text (24px+, or 18.66px+ bold)
+const pairs = [
+  { fg: 'Forest', bg: 'Ivory', f: '#102F27', b: '#F2EBDD', ratio: '12.14', ok: 'Pass: all text' },
+  { fg: 'Ivory', bg: 'Forest', f: '#F2EBDD', b: '#102F27', ratio: '12.14', ok: 'Pass: all text' },
+  { fg: 'Ivory', bg: 'Emerald', f: '#F2EBDD', b: '#185844', ratio: '7.03', ok: 'Pass: all text' },
+  { fg: 'Emerald', bg: 'Ivory', f: '#185844', b: '#F2EBDD', ratio: '7.03', ok: 'Pass: all text' },
+  { fg: 'Forest', bg: 'Gold', f: '#102F27', b: '#B08A4F', ratio: '4.52', ok: 'Pass: Book Now button' },
+  { fg: 'Gold', bg: 'Forest', f: '#B08A4F', b: '#102F27', ratio: '4.52', ok: 'Pass: footer labels & icons' },
+  { fg: 'Forest', bg: 'Sage tag tint', f: '#102F27', b: '#8AA18D', ratio: '5.19', ok: 'Pass: chosen for small tags' },
+  { fg: 'Forest', bg: 'Sage', f: '#102F27', b: '#78947F', ratio: '4.35', ok: 'Large text only (not used for small text)' },
+  { fg: 'Muted forest', bg: 'Ivory', f: '#54675E', b: '#F2EBDD', ratio: '5.09', ok: 'Pass: secondary text' },
+  { fg: 'Muted ivory', bg: 'Forest', f: '#BABCB0', b: '#102F27', ratio: '7.48', ok: 'Pass: secondary text' },
+  { fg: 'Ivory', bg: '78% forest over white photo', f: '#F2EBDD', b: '#475d57', ratio: '≥ 4.96', ok: 'Pass: text over photos' },
+  { fg: 'Gold', bg: 'Ivory', f: '#B08A4F', b: '#F2EBDD', ratio: '2.68', ok: 'Never used for text', bad: true },
+  { fg: 'Gold', bg: 'Emerald', f: '#B08A4F', b: '#185844', ratio: '2.62', ok: 'Decoration only, never text', bad: true },
+  { fg: 'Ivory', bg: 'Sage', f: '#F2EBDD', b: '#78947F', ratio: '2.79', ok: 'Never used', bad: true },
+];
+---
+<Base title="Style guide" noindex>
+  <div class="wrap page">
+    <header class="head">
+      <p class="script" aria-hidden="true">Palette</p>
+      <h1>Style guide</h1>
+      <Divider />
+    </header>
+
+    <section aria-labelledby="c">
+      <h2 id="c">Colors</h2>
+      <ul class="swatches">
+        {colors.map((c) => (
+          <li style={`background:${c.hex};color:${c.fg}`}>
+            <strong>{c.name}</strong><span>{c.hex}</span><span>{c.use}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="r">
+      <h2 id="r">Contrast report</h2>
+      <p class="prose note">WCAG AA requires 4.5:1 for normal text and 3:1 for large text. Event tags use the lighter sage tint so small forest text passes at 5.19:1.</p>
+      <table>
+        <thead><tr><th scope="col">Sample</th><th scope="col">Text on background</th><th scope="col">Ratio</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          {pairs.map((p) => (
+            <tr class:list={{ bad: p.bad }}>
+              <td><span class="sample" style={`color:${p.f};background:${p.b}`}>Aa</span></td>
+              <td>{p.fg} on {p.bg}</td>
+              <td class="num">{p.ratio}:1</td>
+              <td>{p.ok}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="t">
+      <h2 id="t">Type</h2>
+      <div class="type">
+        <p class="caps-label">Headings · Bodoni Moda, spaced capitals</p>
+        <p class="h1-sample">Spring Classic</p>
+        <p class="caps-label">Script accent · Pinyon Script, one word per section</p>
+        <p class="script">Elegance</p>
+        <p class="caps-label">Body, menu & buttons · Jost</p>
+        <p class="prose">Every horse has a moment that tells their whole story: the turn of an ear before a fence, the quiet at the in-gate. This is what body text looks like across the site.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="b">
+      <h2 id="b">Buttons, tags & dividers</h2>
+      <div class="row">
+        <a class="btn btn--primary" href="#b">Main button</a>
+        <a class="btn btn--gold" href="#b">Book Now</a>
+        <a class="btn btn--ghost" href="#b">Outline</a>
+      </div>
+      <div class="row">
+        <span class="tag">Photos Live</span>
+        <span class="tag">Coming Soon</span>
+        <span class="tag">Archived</span>
+      </div>
+      <Divider width="wide" />
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page { padding-block: var(--space-xl) var(--space-2xl); display: grid; gap: var(--space-2xl); }
+  .head { display: grid; justify-items: center; text-align: center; gap: var(--space-s); }
+  .head .script { color: var(--emerald); margin-bottom: -0.4em; }
+  section { display: grid; gap: var(--space-m); }
+  .swatches { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--space-s); }
+  .swatches li { display: grid; gap: 0.2rem; padding: var(--space-m) var(--space-s); min-height: 9rem; align-content: end; font-size: 0.875rem; }
+  .swatches li:nth-child(1) { border: 1px solid var(--placeholder); }
+  .note { color: var(--forest-muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+  th { text-align: left; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--forest); }
+  td { padding: 0.6rem 0.75rem; border-bottom: 1px solid rgb(16 47 39 / 0.12); }
+  .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.bad td:last-child { color: #8A2B1E; font-weight: 500; }
+  .sample { display: inline-grid; place-items: center; width: 3rem; height: 2.2rem; font-weight: 500; border: 1px solid rgb(16 47 39 / 0.12); }
+  .type { display: grid; gap: var(--space-xs); }
+  .type .caps-label { color: var(--forest-muted); margin-top: var(--space-m); }
+  .h1-sample { font-family: var(--font-display); font-size: var(--step-4); text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.1; }
+  .type .script { color: var(--emerald); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-s); align-items: center; }
+  @media (max-width: 40rem) { table { font-size: 0.8125rem; } td, th { padding: 0.5rem 0.4rem; } }
+</style>
