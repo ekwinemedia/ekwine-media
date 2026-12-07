@@ -1,0 +1,568 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T20:52:27+00:00",
+  "title": "Design System: EKWINE Media",
+  "extensions": {
+    "colorMeta": {
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Ivory Paper",
+        "canonical": "oklch(94.2% 0.020 84.6)",
+        "tonalRamp": [
+          "#0C0B08",
+          "#272521",
+          "#44423C",
+          "#64615A",
+          "#868279",
+          "#AAA49A",
+          "#CFC8BC",
+          "#F5EEE0"
+        ]
+      },
+      "forest": {
+        "role": "neutral",
+        "displayName": "Forest Ink",
+        "canonical": "oklch(27.9% 0.040 173.9)",
+        "tonalRamp": [
+          "#00100A",
+          "#0D2B23",
+          "#2D4840",
+          "#4E6760",
+          "#728881",
+          "#96AAA4",
+          "#BDCEC8",
+          "#E4F2ED"
+        ]
+      },
+      "emerald": {
+        "role": "primary",
+        "displayName": "Emerald Cloth",
+        "canonical": "oklch(41.4% 0.072 168.1)",
+        "tonalRamp": [
+          "#001207",
+          "#002E1F",
+          "#0E4E3B",
+          "#366E5A",
+          "#5E8E7C",
+          "#85B09F",
+          "#AED3C4",
+          "#D7F7EA"
+        ]
+      },
+      "sage": {
+        "role": "tertiary",
+        "displayName": "Sage",
+        "canonical": "oklch(63.9% 0.044 152.6)",
+        "tonalRamp": [
+          "#040E06",
+          "#1A291E",
+          "#344739",
+          "#516857",
+          "#6F8A76",
+          "#92AD99",
+          "#B8D0BE",
+          "#DFF5E4"
+        ]
+      },
+      "antique-gold": {
+        "role": "secondary",
+        "displayName": "Antique Gold Foil",
+        "canonical": "oklch(65.7% 0.090 77.2)",
+        "tonalRamp": [
+          "#160700",
+          "#342100",
+          "#563D12",
+          "#795B2B",
+          "#9F7B44",
+          "#C39E67",
+          "#E5C392",
+          "#FFEABD"
+        ]
+      },
+      "sage-tag": {
+        "role": "tertiary",
+        "displayName": "Sage Tag Tint",
+        "canonical": "oklch(68.5% 0.039 148.9)",
+        "tonalRamp": [
+          "#060E07",
+          "#1D281F",
+          "#38463A",
+          "#556757",
+          "#748977",
+          "#95AC98",
+          "#BBD0BD",
+          "#E2F4E4"
+        ]
+      },
+      "forest-muted": {
+        "role": "neutral",
+        "displayName": "Muted Forest",
+        "canonical": "oklch(49.5% 0.027 165.0)",
+        "tonalRamp": [
+          "#040E09",
+          "#1B2822",
+          "#36463F",
+          "#53665D",
+          "#75877F",
+          "#99AAA2",
+          "#BFCDC6",
+          "#E5F2EC"
+        ]
+      },
+      "ivory-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ivory",
+        "canonical": "oklch(79.0% 0.017 114.5)",
+        "tonalRamp": [
+          "#0B0C08",
+          "#252621",
+          "#42433C",
+          "#61625A",
+          "#82837A",
+          "#A4A69B",
+          "#C9CABF",
+          "#EEF0E5"
+        ]
+      },
+      "ivory-deep": {
+        "role": "neutral",
+        "displayName": "Ivory Deep",
+        "canonical": "oklch(90.9% 0.026 84.6)",
+        "tonalRamp": [
+          "#0D0B07",
+          "#27251F",
+          "#45423A",
+          "#656157",
+          "#888276",
+          "#ABA496",
+          "#D0C8B8",
+          "#F6EEDC"
+        ]
+      },
+      "placeholder-stone": {
+        "role": "neutral",
+        "displayName": "Placeholder Stone",
+        "canonical": "oklch(84.3% 0.013 86.8)",
+        "tonalRamp": [
+          "#0C0B09",
+          "#262522",
+          "#44423D",
+          "#63615C",
+          "#85827B",
+          "#A8A59D",
+          "#CDC9C0",
+          "#F2EEE6"
+        ]
+      },
+      "gold-lit": {
+        "role": "secondary",
+        "displayName": "Gold Lit",
+        "canonical": "oklch(71.5% 0.088 77.2)",
+        "tonalRamp": [
+          "#150800",
+          "#332102",
+          "#543D18",
+          "#785C30",
+          "#9D7C49",
+          "#C49E64",
+          "#E6C38F",
+          "#FFE9BB"
+        ]
+      },
+      "forest-scrim": {
+        "role": "neutral",
+        "displayName": "Forest Scrim",
+        "canonical": "rgb(16 47 39 / 0.78)",
+        "tonalRamp": [
+          "#00100A",
+          "#0D2B23",
+          "#2D4840",
+          "#4E6760",
+          "#728881",
+          "#96AAA4",
+          "#BDCEC8",
+          "#E4F2ED"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0C0B08",
+          "#272521",
+          "#44423C",
+          "#64615A",
+          "#868279",
+          "#AAA49A",
+          "#CFC8BC",
+          "#F5EEE0"
+        ]
+      },
+      "field-hint": {
+        "role": "neutral",
+        "displayName": "Field Hint",
+        "canonical": "#C6CEBE",
+        "tonalRamp": [
+          "#060E07",
+          "#1D281F",
+          "#38463A",
+          "#556757",
+          "#748977",
+          "#95AC98",
+          "#BBD0BD",
+          "#E2F4E4"
+        ]
+      },
+      "alert": {
+        "role": "neutral",
+        "displayName": "Alert",
+        "canonical": "#8A2B1E",
+        "tonalRamp": [
+          "#1F0500",
+          "#3E1209",
+          "#5F2216",
+          "#833426",
+          "#A54F3F",
+          "#C6705F",
+          "#E49A8A",
+          "#FCC9BC"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page H1 and hero headline, max 15ch."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s."
+      },
+      "title-lg": {
+        "displayName": "Title Lg",
+        "purpose": "Craft panel titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "H3s, program and product names."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "Testimonials and plate captions, italic."
+      },
+      "script": {
+        "displayName": "Script",
+        "purpose": "One Pinyon word above a section title; never more than one per section."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, 66ch measure."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Footer base line."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons and arrow links (0.8125rem)."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Masthead and dropdown links (0.78rem)."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "Program tags and footer column titles (0.75rem)."
+      },
+      "micro-label": {
+        "displayName": "Micro Label",
+        "purpose": "0.6875rem tracked caps: Official photographer, Coming soon."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "0.9375rem secondary and caption text."
+      },
+      "program-name": {
+        "displayName": "Program Name",
+        "purpose": "Event card names."
+      },
+      "product-name": {
+        "displayName": "Product Name",
+        "purpose": "Shop card names."
+      },
+      "product-name-phone": {
+        "displayName": "Product Name Phone",
+        "purpose": "Shop card names below 36rem."
+      },
+      "menu-link": {
+        "displayName": "Menu Link",
+        "purpose": "Full-screen mobile menu links."
+      },
+      "plate-number": {
+        "displayName": "Plate Number",
+        "purpose": "Plate I catalogue number."
+      },
+      "wordmark-header": {
+        "displayName": "Wordmark Header",
+        "purpose": "Header wordmark name."
+      },
+      "wordmark-header-sub": {
+        "displayName": "Wordmark Header Sub",
+        "purpose": "Header wordmark MEDIA line."
+      },
+      "wordmark-footer": {
+        "displayName": "Wordmark Footer",
+        "purpose": "Footer wordmark name."
+      },
+      "wordmark-footer-sub": {
+        "displayName": "Wordmark Footer Sub",
+        "purpose": "Footer wordmark MEDIA line."
+      }
+    },
+    "shadows": [
+      {
+        "name": "masthead-scrolled",
+        "value": "0 10px 28px -18px rgb(16 47 39 / 0.85)",
+        "purpose": "Masthead after 8px of scroll."
+      },
+      {
+        "name": "dropdown",
+        "value": "0 18px 40px -20px rgb(16 47 39 / 0.6)",
+        "purpose": "Ivory submenu panel."
+      },
+      {
+        "name": "program-rest",
+        "value": "0 1px 0 rgb(16 47 39 / 0.08)",
+        "purpose": "Program card baseline at rest."
+      },
+      {
+        "name": "program-hover",
+        "value": "0 22px 40px -26px rgb(16 47 39 / 0.9)",
+        "purpose": "Program card hover, with a 4px lift."
+      },
+      {
+        "name": "book-now-hover",
+        "value": "0 6px 18px -8px rgb(16 47 39 / 0.55)",
+        "purpose": "Gold Book Now hover."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing for every transition."
+      },
+      {
+        "name": "state",
+        "value": "0.2s–0.25s",
+        "purpose": "Colour, border and background state changes."
+      },
+      {
+        "name": "reveal",
+        "value": "0.3s–0.45s",
+        "purpose": "Underline draws, card lift, dropdown, mobile menu top-down clip reveal."
+      },
+      {
+        "name": "image-zoom",
+        "value": "0.8s–0.9s",
+        "purpose": "Image scale 1.03–1.04 on card and craft hover."
+      },
+      {
+        "name": "hero-crossfade",
+        "value": "1.6s",
+        "purpose": "Slide crossfade; slides advance every 6s."
+      },
+      {
+        "name": "hero-settle",
+        "value": "7.5s linear",
+        "purpose": "Active slide eases from scale 1.06 to 1."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "All animation and transition collapsed; hero shows the first slide only."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "30rem"
+      },
+      {
+        "name": "sm",
+        "value": "36rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "footer",
+        "value": "60rem"
+      },
+      {
+        "name": "lg",
+        "value": "68rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Emerald with ivory text; every main action that is not Book Now.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Book a Session</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:3rem;padding:.85em 1.9em;border:1px solid transparent;border-radius:0;font-family:var(--font-body,'Jost',sans-serif);font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;line-height:1.2;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1),border-color .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1);} .ds-btn-primary{background:#185844;color:#F2EBDD;} .ds-btn-primary:hover{background:#102F27;} .ds-btn:focus-visible{outline:2px solid #185844;outline-offset:3px;}"
+    },
+    {
+      "name": "Book Now Button",
+      "kind": "button",
+      "refersTo": "button-book-now",
+      "description": "The only gold fill: header, phone call bar and mobile menu Book Now.",
+      "html": "<div class=\"ds-band\"><a class=\"ds-btn ds-btn-gold\" href=\"#\">Book Now</a></div>",
+      "css": ".ds-band{background:#185844;padding:24px;}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:3rem;padding:.85em 1.9em;border:1px solid transparent;border-radius:0;font-family:var(--font-body,'Jost',sans-serif);font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;line-height:1.2;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1),border-color .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1);} .ds-btn-gold{background:#B08A4F;color:#102F27;} .ds-btn-gold:hover{background:var(--gold-lit,#C29C62);box-shadow:0 6px 18px -8px rgb(16 47 39 / .55);} .ds-btn:focus-visible{outline:2px solid #F2EBDD;outline-offset:3px;}"
+    },
+    {
+      "name": "Ivory Button on Band",
+      "kind": "button",
+      "refersTo": "button-ivory",
+      "description": "Ivory with forest text for actions on emerald or forest bands.",
+      "html": "<div class=\"ds-band\"><button class=\"ds-btn ds-btn-ivory\" type=\"button\">Notify me</button></div>",
+      "css": ".ds-band{background:#185844;padding:24px;}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:3rem;padding:.85em 1.9em;border:1px solid transparent;border-radius:0;font-family:var(--font-body,'Jost',sans-serif);font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;line-height:1.2;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1),border-color .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1);} .ds-btn-ivory{background:#F2EBDD;color:#102F27;} .ds-btn-ivory:hover{background:var(--paper,#FFFFFF);} .ds-btn:focus-visible{outline:2px solid #F2EBDD;outline-offset:3px;}"
+    },
+    {
+      "name": "Ghost Light Button",
+      "kind": "button",
+      "refersTo": "button-ghost-light",
+      "description": "Ivory outline on dark bands; fills ivory on hover.",
+      "html": "<div class=\"ds-band\"><a class=\"ds-btn ds-btn-ghost-light\" href=\"#\">View all events</a></div>",
+      "css": ".ds-band{background:#185844;padding:24px;}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:3rem;padding:.85em 1.9em;border:1px solid transparent;border-radius:0;font-family:var(--font-body,'Jost',sans-serif);font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;line-height:1.2;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1),border-color .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1);} .ds-btn-ghost-light{border-color:rgb(242 235 221 / .7);color:#F2EBDD;} .ds-btn-ghost-light:hover{background:#F2EBDD;color:#102F27;border-color:#F2EBDD;} .ds-btn:focus-visible{outline:2px solid #F2EBDD;outline-offset:3px;}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Forest outline on light grounds; fills forest on hover.",
+      "html": "<a class=\"ds-btn ds-btn-ghost\" href=\"#\">Find a show</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:3rem;padding:.85em 1.9em;border:1px solid transparent;border-radius:0;font-family:var(--font-body,'Jost',sans-serif);font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;line-height:1.2;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1),border-color .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1);} .ds-btn-ghost{border-color:#102F27;color:#102F27;} .ds-btn-ghost:hover{background:#102F27;color:#F2EBDD;} .ds-btn:focus-visible{outline:2px solid #185844;outline-offset:3px;}"
+    },
+    {
+      "name": "Program Tag",
+      "kind": "chip",
+      "refersTo": "program-tag",
+      "description": "Event status on the sage tag tint, forest text 5.19:1.",
+      "html": "<span class=\"ds-tag\">Photos Live</span>",
+      "css": ".ds-tag{display:inline-block;padding:.3em .85em;background:#8AA18D;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.4;}"
+    },
+    {
+      "name": "Section Head with Gold Divider",
+      "kind": "custom",
+      "description": "Centered script word, tracked Bodoni caps title and the gold rule-and-lozenge divider.",
+      "html": "<header class=\"ds-sh\"><p class=\"ds-sh-script\" aria-hidden=\"true\">Crafted</p><h2 class=\"ds-sh-title\">One studio, three crafts</h2><div class=\"ds-divider\" aria-hidden=\"true\"><span></span><svg width=\"11\" height=\"11\" viewBox=\"0 0 11 11\" aria-hidden=\"true\"><path d=\"M5.5 0.6 10.4 5.5 5.5 10.4 0.6 5.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M5.5 3.4 7.6 5.5 5.5 7.6 3.4 5.5Z\" fill=\"currentColor\"/></svg><span></span></div><p class=\"ds-sh-intro\">Photography, film and design from someone who knows horses.</p></header>",
+      "css": ".ds-sh{display:grid;justify-items:center;text-align:center;gap:1rem;background:#F2EBDD;color:#102F27;padding:40px 24px;font-family:var(--font-body,'Jost',sans-serif);} .ds-sh-script{margin:0 0 -.1em;font-family:var(--font-script,'Pinyon Script',cursive);font-size:clamp(2.6rem,2rem + 3vw,4.8rem);line-height:1;color:#185844;} .ds-sh-title{margin:0;font-family:var(--font-display,'Bodoni Moda',serif);font-weight:500;font-size:clamp(1.9rem,1.5rem + 1.8vw,3.1rem);line-height:1.12;letter-spacing:.16em;text-transform:uppercase;} .ds-divider{display:flex;align-items:center;gap:.9rem;width:min(15rem,70%);color:#B08A4F;} .ds-divider span{flex:1;height:1px;background:currentColor;} .ds-sh-intro{margin:.5rem 0 0;max-width:52ch;line-height:1.65;}"
+    },
+    {
+      "name": "Program Card",
+      "kind": "card",
+      "refersTo": "program-card",
+      "description": "Event card styled as a show program: ivory on emerald, inset gold frame, tag on its edge.",
+      "html": "<div class=\"ds-band\"><a class=\"ds-program\" href=\"#\"><div class=\"ds-program-media\">Event cover photo</div><div class=\"ds-program-body\"><span class=\"ds-tag\">Coming Soon</span><h3 class=\"ds-program-name\">Spring Classic</h3><span class=\"ds-program-rule\"></span><p class=\"ds-program-meta\"><time>May 2 – 5</time><span>Show grounds</span></p></div></a></div>",
+      "css": ".ds-band{background:#185844;padding:32px;} .ds-program{display:flex;flex-direction:column;max-width:280px;background:#F2EBDD;color:#102F27;text-decoration:none;box-shadow:0 1px 0 rgb(16 47 39 / .08);transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s cubic-bezier(.16,1,.3,1);font-family:var(--font-body,'Jost',sans-serif);} .ds-program:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgb(16 47 39 / .9);} .ds-program:focus-visible{outline:2px solid #F2EBDD;outline-offset:3px;} .ds-program-media{aspect-ratio:4/3;display:grid;place-items:center;background:#CFCBC2;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;} .ds-program-body{display:grid;justify-items:center;gap:.75rem;margin:-1.65rem .75rem .75rem;padding:1.5rem 1rem;position:relative;background:#F2EBDD;border:1px solid rgb(176 138 79 / .7);text-align:center;} .ds-tag{display:inline-block;margin-top:-2.05rem;padding:.3em .85em;background:#8AA18D;color:#102F27;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.4;} .ds-program-name{margin:.5rem 0 0;font-family:var(--font-display,'Bodoni Moda',serif);font-weight:500;font-size:1.2rem;letter-spacing:.14em;line-height:1.25;text-transform:uppercase;} .ds-program-rule{width:2.5rem;height:1px;background:#B08A4F;} .ds-program-meta{display:grid;gap:.1rem;margin:0;font-size:.875rem;line-height:1.5;} .ds-program-meta time{font-weight:500;letter-spacing:.04em;} .ds-program-meta span{color:#54675E;}"
+    },
+    {
+      "name": "Masthead",
+      "kind": "nav",
+      "refersTo": "masthead",
+      "description": "Emerald band, split menu, centered tracked wordmark, gold Book Now, gold bottom edge.",
+      "html": "<header class=\"ds-mast\"><nav class=\"ds-mast-nav\"><a href=\"#\" aria-current=\"page\">Portfolio</a><a href=\"#\">Events</a></nav><a class=\"ds-mark\" href=\"#\"><span class=\"ds-mark-name\">EKWINE</span><span class=\"ds-mark-sub\"><i></i>Media<i></i></span></a><div class=\"ds-mast-nav ds-mast-right\"><a href=\"#\">About</a><a class=\"ds-book\" href=\"#\">Book Now</a></div></header>",
+      "css": ".ds-mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.5rem;height:5.5rem;padding-inline:2rem;background:#185844;border-bottom:1px solid rgb(176 138 79 / .55);font-family:var(--font-body,'Jost',sans-serif);} .ds-mast-nav{display:flex;align-items:center;gap:1.6rem;} .ds-mast-right{justify-self:end;} .ds-mast-nav a:not(.ds-book){padding-block:.6rem;font-size:.78rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:#F2EBDD;background-image:linear-gradient(#F2EBDD,#F2EBDD);background-size:0 1px;background-position:0 85%;background-repeat:no-repeat;transition:background-size .35s cubic-bezier(.16,1,.3,1);} .ds-mast-nav a:not(.ds-book):hover,.ds-mast-nav a[aria-current=page]{background-size:100% 1px;} .ds-mast a:focus-visible{outline:2px solid #F2EBDD;outline-offset:3px;} .ds-mark{display:inline-flex;flex-direction:column;align-items:center;line-height:1;color:#F2EBDD;text-decoration:none;} .ds-mark-name{font-family:var(--font-display,'Bodoni Moda',serif);font-weight:500;font-size:1.6rem;letter-spacing:.3em;margin-right:-.3em;} .ds-mark-sub{display:flex;align-items:center;gap:.6em;margin-top:.5em;padding-left:.5em;font-size:.6rem;font-weight:500;letter-spacing:.5em;text-transform:uppercase;} .ds-mark-sub i{width:1.4em;height:1px;background:#B08A4F;} .ds-book{display:inline-flex;align-items:center;min-height:2.6rem;padding:.7em 1.4em;background:#B08A4F;color:#102F27;font-size:.75rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;transition:background-color .25s,box-shadow .25s;} .ds-book:hover{background:var(--gold-lit,#C29C62);box-shadow:0 6px 18px -8px rgb(16 47 39 / .55);}"
+    },
+    {
+      "name": "Sign-up Field",
+      "kind": "input",
+      "refersTo": "signup-field",
+      "description": "Hairline ivory field joined to the ivory submit on an emerald band.",
+      "html": "<div class=\"ds-band\"><form class=\"ds-form\" onsubmit=\"return false\"><label class=\"ds-vh\" for=\"ds-email\">Email address</label><input id=\"ds-email\" class=\"ds-field\" type=\"email\" placeholder=\"Your email address\"><button class=\"ds-submit\" type=\"submit\">Notify me</button></form></div>",
+      "css": ".ds-band{background:#185844;padding:32px;} .ds-form{display:flex;max-width:34rem;border:1px solid rgb(242 235 221 / .6);font-family:var(--font-body,'Jost',sans-serif);} .ds-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);} .ds-field{flex:1;min-width:0;min-height:3.25rem;padding:0 1.1rem;background:transparent;border:0;color:#F2EBDD;font:inherit;caret-color:#B08A4F;} .ds-field::placeholder{color:var(--field-hint,#C6CEBE);opacity:1;} .ds-field:focus-visible{outline:2px solid #F2EBDD;outline-offset:-4px;} .ds-submit{min-height:3.25rem;padding:.85em 1.9em;border:0;border-radius:0;background:#F2EBDD;color:#102F27;font:600 .8125rem/1.2 inherit;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;} .ds-submit:hover{background:var(--paper,#FFFFFF);} .ds-submit:focus-visible{outline:2px solid #F2EBDD;outline-offset:3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Saddlery Show Program",
+    "overview": "The site is a bound horse-show catalogue printed for a fine saddlery. Pages are ivory paper; menus and feature sections are emerald cloth bands; ink is forest, never black. Antique gold behaves like foil stamping: hairline rules with a centered lozenge, a gold edge under the masthead, tiny drawn icons, and exactly one gold-filled button, Book Now. Titles are set in tracked Bodoni Moda capitals, everything a visitor reads or presses is Jost, and each section may carry one Pinyon Script word above its title like a calligrapher's flourish.\n\nComposition is centered and ruled, the way a program page is. Section heads stack script word, caps title and gold divider on the center axis; photography arrives as full plates (the hero slideshow, the framed \"Plate I\" figure with its catalogue caption) rather than as a wall of floating thumbnails. Density is generous: sections breathe on a fluid 4.5–8rem vertical rhythm, and the work carries the page while the interface recedes. The world refuses the photographer-template grid of floating thumbnails and the dark-moody \"luxury\" splash; dark surfaces here are emerald and forest bands set into an ivory book, not a black page.\n\nEverything is square-cornered and flat at rest. Depth comes from colour bands and hairlines; soft forest-tinted shadows appear only as a response to scroll or hover. Phones get the same book, plus a sticky Call / Text / Book bar, because most bookings begin with a phone call.",
+    "keyCharacteristics": [
+      "Ivory paper ground (~60%), emerald bands, forest ink, gold as foil only.",
+      "Tracked Bodoni Moda capitals for titles; Jost for text, labels and controls; one Pinyon Script word per section at most.",
+      "Centered section heads closed by the gold rule-and-lozenge divider.",
+      "Square corners on every container, button, field and tag.",
+      "Flat at rest; soft forest shadows only on scroll or hover.",
+      "Photography as full plates; every unsupplied image is a visibly labelled placeholder.",
+      "WCAG AA on every text pairing, with the ratios recorded on /styleguide."
+    ],
+    "rules": [
+      {
+        "name": "The Foil Rule",
+        "body": "Gold is foil, not ink. It draws rules, lozenges, edges, frames and tiny icons. It is never text on ivory or emerald; on emerald it is decoration only. Gold text appears only on forest, in small tracked caps.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Gold Button Rule",
+        "body": "A gold fill is reserved for Book Now: the header button, the phone call bar's Book cell and the mobile menu button. Every other main button is emerald with ivory text, or ivory with forest text on a dark band.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sage Stock Rule",
+        "body": "Never ivory or white on sage. Forest on plain sage (4.35:1) is for large text only; small tags use the sage tag tint (#8AA18D, 5.19:1).",
+        "section": "colors"
+      },
+      {
+        "name": "The Forest Ink Rule",
+        "body": "There is no black. Text, dark grounds, shadows and overlays are all forest or forest at an alpha.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scrim Rule",
+        "body": "Text over a photograph always sits on a forest scrim of 72% or more at that text's position, so ivory text keeps at least 4.96:1 over a white highlight.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Script Word Rule",
+        "body": "At most one Pinyon Script word per section, used sparingly (the home page uses Grace, Crafted, Ringside, Hello; the shop and sign-up sections use none). Never a phrase, never body copy, never a button.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tracked Caps Rule",
+        "body": "Every Bodoni title is uppercase and tracked (0.1em for display, 0.12–0.16em below it); Jost labels are uppercase at 0.18–0.3em. Lowercase Bodoni appears only in italic quotes and captions.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper At Rest Rule",
+        "body": "Nothing casts a shadow until the visitor scrolls or points at it. No hard offset shadows, no black shadows, no glows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use the owner's exact hexes: Ivory #F2EBDD, Forest #102F27, Emerald #185844, Sage #78947F, Antique Gold #B08A4F.",
+      "**Do** keep ivory as the ground for about 60% of every page, with emerald and forest as bands.",
+      "**Do** reserve the gold fill for Book Now (header, phone call bar, mobile menu); make every other main button emerald with ivory text, or ivory with forest text on a dark band.",
+      "**Do** use the sage tag tint #8AA18D (5.19:1) for small tags with forest text; forest on plain sage (4.35:1) only for large text.",
+      "**Do** put every line of text over a photo on a forest scrim of 72% or more.",
+      "**Do** open sections with the centered script / caps title / gold divider stack, with at most one script word per section.",
+      "**Do** keep corners square and lines at 1px.",
+      "**Do** meet WCAG AA on every pairing and add new pairings to the /styleguide contrast report.",
+      "**Do** keep tap targets at 2.75rem or larger and honour reduced motion."
+    ],
+    "donts": [
+      "**Don't** set gold text on ivory (2.68:1) or emerald (2.62:1); gold on emerald is decoration only.",
+      "**Don't** put ivory or white on sage, plain or tinted.",
+      "**Don't** use a second gold-filled button, or label a gold button anything but Book Now.",
+      "**Don't** use more than one script word in a section, or set script as a phrase, label or button.",
+      "**Don't** use black; ink, dark grounds and shadows are forest.",
+      "**Don't** build the photographer-template grid of floating thumbnails or a dark-moody \"luxury\" splash page.",
+      "**Don't** round buttons, fields, cards or panels.",
+      "**Don't** add hard offset shadows or shadows at rest.",
+      "**Don't** invent testimonials, client names, publications or show credits; use a labelled placeholder."
+    ]
+  }
+}

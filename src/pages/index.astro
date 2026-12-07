@@ -1,64 +1,225 @@
 ---
-/* Stage 1 preview. The full Home page is built in Stage 2. */
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import HeroSlideshow from '../components/HeroSlideshow.astro';
+import SectionHead from '../components/SectionHead.astro';
 import Placeholder from '../components/Placeholder.astro';
+import EventCard from '../components/EventCard.astro';
+import ProductCard from '../components/ProductCard.astro';
+import TestimonialSlider from '../components/TestimonialSlider.astro';
+import SignupBand from '../components/SignupBand.astro';
 import Divider from '../components/Divider.astro';
-import { site } from '../config/site';
+import Icon from '../components/Icon.astro';
+import Plate from '../components/Plate.astro';
+import home from '../data/home.json';
+import { site, showShop } from '../config/site';
+import { sortForHome } from '../lib/events';
+
+const events = sortForHome(await getCollection('events')).slice(0, 4);
+const featured = (await getCollection('products', (p) => p.data.featured))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
 ---
 <Base>
-  <section class="hero on-dark" aria-labelledby="hero-title">
-    <Placeholder label="Hero slideshow: full-width photo or muted looping video" ratio="auto" tone="dark" class="hero__media" />
-    <div class="hero__scrim" aria-hidden="true"></div>
-    <div class="hero__copy wrap">
-      <p class="script hero__script" aria-hidden="true">Grace</p>
-      <h1 id="hero-title">Equine photography, film &amp; design</h1>
-      <a class="btn btn--gold" href="/booking">Book a Session</a>
+  <HeroSlideshow
+    slides={home.hero.slides}
+    scriptWord={home.hero.scriptWord}
+    headline={home.hero.headline}
+    buttonLabel={home.hero.buttonLabel}
+    buttonHref="/booking"
+  />
+
+  <!-- 2. Photography · Videography · Design -->
+  <section class="crafts" aria-labelledby="crafts-title">
+    <div class="wrap">
+      <SectionHead id="crafts-title" script={home.intro.scriptWord} title={home.intro.heading}>
+        <p>{home.intro.text}</p>
+      </SectionHead>
+      <ul class="crafts__list">
+        {home.intro.panels.map((p) => (
+          <li class="craft">
+            <a href={p.href} class="craft__link">
+              <div class="craft__media"><Placeholder label={p.label} ratio="4 / 5" /></div>
+              <h3 class="craft__title">{p.title}</h3>
+              <p class="craft__text">{p.text}</p>
+              <span class="craft__more">View work <Icon name="arrow" size={16} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
-  <section class="intro wrap">
-    <Divider />
-    <h2>Foundation preview</h2>
-    <p class="prose">
-      This is Stage 1: colors, fonts, the header and menu, the footer and the phone call bar.
-      The full home page arrives in Stage 2. The <a href="/styleguide">style guide</a> shows every
-      color pairing with its contrast ratio.
-    </p>
+  <!-- Full-width plate -->
+  <Plate
+    label={home.plate.label}
+    plate={home.plate.plate}
+    caption={home.plate.caption}
+  />
+
+  <!-- 3. Events band -->
+  <section class="events on-dark" aria-labelledby="events-title">
+    <div class="wrap">
+      <SectionHead id="events-title" script="Ringside" title="Photo galleries" dark>
+        <p>Current and upcoming shows. Find your class and order your photos.</p>
+      </SectionHead>
+      <ul class="events__grid">
+        {events.map((e) => <li><EventCard event={e} /></li>)}
+      </ul>
+      <div class="events__more">
+        <a class="btn btn--ghost-light" href="/events">View all events</a>
+      </div>
+    </div>
   </section>
+
+  <!-- 4. Shop -->
+  {showShop ? (
+    <section class="shop" aria-labelledby="shop-title">
+      <div class="wrap">
+        <SectionHead id="shop-title" title="From the shop" />
+        <ul class="shop__grid">
+          {featured.map((p) => <li><ProductCard product={p} /></li>)}
+        </ul>
+        <div class="center">
+          <a class="link-arrow" href="/shop">Shop all <Icon name="arrow" size={16} /></a>
+        </div>
+      </div>
+    </section>
+  ) : (
+    <SignupBand
+      formName="shop-waitlist"
+      title="Shop opening soon"
+      text="Prints, downloads and barn design kits are on the way. Join the list to hear first."
+    />
+  )}
+
+  <!-- 5. About + testimonials -->
+  <section class="about" aria-labelledby="about-title">
+    <div class="wrap about__grid">
+      <div class="about__photo">
+        <Placeholder label="Your portrait, with a horse" ratio="4 / 5" />
+      </div>
+      <div class="about__copy">
+        <p class="script about__script" aria-hidden="true">{home.about.scriptWord}</p>
+        <h2 id="about-title">{home.about.heading}</h2>
+        <span class="about__rule" aria-hidden="true"></span>
+        <p class="prose">{home.about.text}</p>
+        <p class="about__area"><Icon name="pin" size={16} /> Serving {site.region}</p>
+        <a class="link-arrow" href="/about">My story <Icon name="arrow" size={16} /></a>
+      </div>
+    </div>
+    <div class="wrap words">
+      <Divider width="wide" />
+      <h2 class="visually-hidden">What clients say</h2>
+      <div class="words__inner">
+        <TestimonialSlider />
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Email sign-up -->
+  <SignupBand />
 </Base>
 
 <style>
-  .hero {
-    position: relative;
-    min-height: min(88svh, 52rem);
-    display: grid;
-    align-items: end;
-    overflow: hidden;
-    background: var(--forest);
-  }
-  .hero :global(.hero__media) { position: absolute; inset: 0; height: 100%; }
-  .hero :global(.hero__media .ph__label) { position: absolute; top: 1.5rem; right: 1.5rem; }
-  /* Forest scrim keeps ivory text >= 4.96:1 even over a white sky */
-  .hero__scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, var(--scrim) 0%, rgb(16 47 39 / 0.72) 38%, rgb(16 47 39 / 0) 72%);
-  }
-  .hero__copy {
-    position: relative;
-    padding-block: var(--space-2xl) clamp(3rem, 2rem + 5vw, 6rem);
-    display: grid;
-    justify-items: start;
-    gap: var(--space-m);
-  }
-  .hero__script { color: var(--ivory); margin-bottom: -0.35em; }
-  .hero h1 { max-width: 14ch; color: var(--ivory); }
+  section { padding-block: var(--space-2xl); }
+  .center { display: flex; justify-content: center; margin-top: var(--space-xl); }
 
-  .intro {
-    padding-block: var(--space-2xl);
+  /* ── Crafts ── */
+  .crafts__list {
+    list-style: none;
+    margin: var(--space-xl) 0 0;
+    padding: 0;
     display: grid;
-    justify-items: center;
-    text-align: center;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.25rem, 0.5rem + 2.5vw, 3rem);
+    align-items: start;
+  }
+  .craft:nth-child(2) { margin-top: var(--space-xl); }
+  .craft__link { display: grid; gap: var(--space-xs); text-decoration: none; }
+  .craft__media { overflow: hidden; margin-bottom: var(--space-2xs); }
+  .craft__media :global(.ph) { transition: transform 0.9s var(--ease-out); }
+  .craft__link:hover .craft__media :global(.ph) { transform: scale(1.03); }
+  .craft__title { font-size: var(--step-2); letter-spacing: 0.16em; }
+  .craft__text { color: var(--forest-muted); max-width: 34ch; }
+  .craft__more {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-top: var(--space-2xs);
+    padding-bottom: 0.35em;
+    border-bottom: 1px solid var(--gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  .craft__more :global(svg) { transition: transform 0.3s var(--ease-out); }
+  .craft__link:hover .craft__more :global(svg) { transform: translateX(4px); }
+
+  /* ── Events band ── */
+  .events { background: var(--emerald); }
+  .events__grid {
+    list-style: none;
+    margin: var(--space-xl) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: var(--space-m);
+  }
+  .events__more { display: flex; justify-content: center; margin-top: var(--space-xl); }
+
+  /* ── Shop ── */
+  .shop { background: var(--ivory-deep); }
+  .shop__grid {
+    list-style: none;
+    margin: var(--space-xl) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-l) var(--space-m);
+  }
+
+  /* ── About ── */
+  .about__grid {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(2rem, 1rem + 5vw, 6rem);
+    align-items: center;
+  }
+  .about__copy { display: grid; justify-items: start; gap: var(--space-s); }
+  .about__script { color: var(--emerald); margin-bottom: -0.1em; }
+  .about__rule { width: 3.5rem; height: 1px; background: var(--gold); margin-block: var(--space-2xs); }
+  .about__area { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--forest-muted); font-size: 0.9375rem; }
+  .about__area :global(svg) { color: var(--emerald); }
+  .words { margin-top: var(--space-2xl); display: grid; gap: var(--space-xl); }
+  .words__inner { width: min(100%, 46rem); margin-inline: auto; text-align: center; }
+  .words__inner :global(.ts__nav) { justify-content: center; }
+  .words__inner :global(figcaption) { justify-items: center; }
+
+  @media (max-width: 68rem) {
+    .events__grid, .shop__grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 48rem) {
+    .crafts__list { grid-template-columns: 1fr; gap: var(--space-xl); }
+    .craft:nth-child(2) { margin-top: 0; }
+    .about__grid { grid-template-columns: 1fr; }
+    .about__photo { max-width: 26rem; }
+  }
+  /* Phones: swipe through the event programs */
+  @media (max-width: 36rem) {
+    .events__grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: 78%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      margin-inline: calc(var(--gutter) * -1);
+      padding: 0.5rem var(--gutter) var(--space-s);
+      scroll-padding-inline: var(--gutter);
+      scrollbar-color: var(--sage) transparent;
+    }
+    .events__grid > li { scroll-snap-align: start; }
   }
 </style>

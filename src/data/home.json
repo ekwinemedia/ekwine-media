@@ -1,0 +1,56 @@
+{
+  "hero": {
+    "scriptWord": "Grace",
+    "headline": "Equine photography, film & design",
+    "buttonLabel": "Book a Session",
+    "slides": [
+      {
+        "label": "Hero photo 1: horse & rider, wide landscape",
+        "alt": ""
+      },
+      {
+        "label": "Hero photo 2: portrait at the barn",
+        "alt": ""
+      },
+      {
+        "label": "Hero photo 3: jumping, show ring",
+        "alt": ""
+      }
+    ]
+  },
+  "intro": {
+    "scriptWord": "Crafted",
+    "heading": "One studio, three crafts",
+    "text": "Photography, film and design from someone who knows horses, so your barn, your brand and your horse look like themselves everywhere they appear.",
+    "panels": [
+      {
+        "title": "Photography",
+        "text": "Show coverage, portraits and sale-horse sessions with an editorial eye.",
+        "href": "/portfolio/photography",
+        "label": "Photography sample image"
+      },
+      {
+        "title": "Videography",
+        "text": "Short films, sale videos and show reels, shot and edited in-house.",
+        "href": "/portfolio/videography",
+        "label": "Videography still"
+      },
+      {
+        "title": "Design",
+        "text": "Logos, barn branding and show ads that match your photography.",
+        "href": "/portfolio/design",
+        "label": "Design mockup"
+      }
+    ]
+  },
+  "about": {
+    "scriptWord": "Hello",
+    "heading": "Rider first, then photographer",
+    "text": "Draft: replace with your own words. I'm [your name], the rider, photographer and designer behind EKWINE Media. Because I ride, I know the moment that matters: the ear flick before a fence, the quiet at the in-gate. I photograph, film and design for barns, brands and owners who want images that feel as good as the horse does."
+  },
+  "plate": {
+    "label": "Full-width plate: your signature image",
+    "plate": "Plate I",
+    "caption": "Caption: the horse, the place, the moment (replace with your own)."
+  }
+}

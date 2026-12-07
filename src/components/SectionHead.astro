@@ -1,0 +1,19 @@
+---
+/** Centered section heading: one script word, a caps title, the gold divider. */
+import Divider from './Divider.astro';
+interface Props { script?: string; title: string; id: string; dark?: boolean }
+const { script, title, id, dark = false } = Astro.props;
+---
+<header class:list={['sh', { 'sh--dark': dark }]}>
+  {script && <p class="script sh__script" aria-hidden="true">{script}</p>}
+  <h2 id={id}>{title}</h2>
+  <Divider />
+  <slot />
+</header>
+
+<style>
+  .sh { display: grid; justify-items: center; text-align: center; gap: var(--space-s); }
+  .sh__script { color: var(--emerald); margin-bottom: -0.1em; }
+  .sh--dark .sh__script { color: var(--ivory); }
+  .sh :global(p:not(.sh__script)) { max-width: 52ch; margin-top: var(--space-2xs); }
+</style>

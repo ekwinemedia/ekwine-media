@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Divider from '../components/Divider.astro';
+---
+<Base title="Thank you" noindex>
+  <section class="ty wrap">
+    <p class="script" aria-hidden="true">Thank you</p>
+    <h1>You're on the list</h1>
+    <Divider />
+    <p class="prose">I'll send one short email when the photos are live.</p>
+    <a class="btn btn--primary" href="/">Back to home</a>
+  </section>
+</Base>
+<style>
+  .ty { min-height: 60svh; padding-block: var(--space-2xl); display: grid; justify-items: center; align-content: center; text-align: center; gap: var(--space-m); }
+  .script { color: var(--emerald); margin-bottom: -0.1em; }
+</style>

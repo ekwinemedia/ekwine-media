@@ -1,0 +1,60 @@
+/**
+ * Content types. Each folder in src/content holds one kind of entry.
+ * The admin panel (Stage 8) edits these same files.
+ */
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+const events = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/events' }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      start: z.coerce.date(),
+      end: z.coerce.date().optional(),
+      location: z.string(),
+      organizer: z.string().optional(),
+      // Leave blank and the site works it out from the dates.
+      status: z.enum(['upcoming', 'current', 'past']).optional(),
+      cover: image().optional(),
+      coverAlt: z.string().default(''),
+      summary: z.string().default(''),
+      galleryUrl: z.string().url().or(z.literal('')).default(''),
+      official: z.boolean().default(false),
+      divisions: z.array(z.string()).default([]),
+      sample: z.boolean().default(false),
+    }),
+});
+
+const products = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/products' }),
+  schema: ({ image }) =>
+    z.object({
+      name: z.string(),
+      collection: z.enum(['Prints', 'Digital Downloads', 'Design', 'Apparel']),
+      price: z.number().nonnegative(),
+      priceNote: z.string().default(''), // e.g. "from"
+      image: image().optional(),
+      imageAlt: z.string().default(''),
+      description: z.string().default(''),
+      status: z.enum(['coming-soon', 'available']).default('coming-soon'),
+      buyButton: z.string().default(''), // paste the Shopify Buy Button code here later
+      featured: z.boolean().default(false),
+      order: z.number().default(100),
+      sample: z.boolean().default(false),
+    }),
+});
+
+const testimonials = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/testimonials' }),
+  schema: z.object({
+    quote: z.string(),
+    name: z.string(),
+    detail: z.string().default(''), // e.g. "Hunter rider, Ocala" or "Barn owner"
+    order: z.number().default(100),
+    sample: z.boolean().default(false),
+  }),
+});
+
+export const collections = { events, products, testimonials };

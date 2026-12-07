@@ -3,10 +3,10 @@
  * A neutral block that marks where a real photo goes.
  * Replace with a real image when you have it.
  */
-interface Props { label: string; ratio?: string; class?: string; tone?: 'light' | 'dark' }
-const { label, ratio = '3 / 2', class: cls, tone = 'light' } = Astro.props;
+interface Props { label: string; ratio?: string; class?: string }
+const { label, ratio = '3 / 2', class: cls } = Astro.props;
 ---
-<div class:list={['ph', `ph--${tone}`, cls]} style={`aspect-ratio:${ratio}`} role="img" aria-label={`Placeholder: ${label}`}>
+<div class:list={['ph', cls]} style={`aspect-ratio:${ratio}`} role="img" aria-label={`Placeholder: ${label}`}>
   <span class="ph__label">{label}</span>
 </div>
 
@@ -20,7 +20,6 @@ const { label, ratio = '3 / 2', class: cls, tone = 'light' } = Astro.props;
     background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgb(16 47 39 / 0.035) 14px 15px);
     overflow: hidden;
   }
-  .ph--dark { background-color: #3B4A44; }
   .ph__label {
     max-width: 80%;
     padding: 0.4em 0.9em;
@@ -33,5 +32,4 @@ const { label, ratio = '3 / 2', class: cls, tone = 'light' } = Astro.props;
     text-align: center;
     line-height: 1.5;
   }
-  .ph--dark .ph__label { color: var(--ivory); }
 </style>

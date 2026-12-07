@@ -25,3 +25,4 @@ pnpm-debug.log*
 
 # Impeccable local cache
 .impeccable/hook.cache.json
+.impeccable/review/
