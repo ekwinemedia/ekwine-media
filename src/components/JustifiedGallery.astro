@@ -1,0 +1,339 @@
+---
+/**
+ * Justified photo rows (like a contact sheet) with an optional tag filter
+ * and a full-screen viewer. Right-click/drag are turned off on images.
+ */
+import { getImage } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { site } from '../config/site';
+
+interface Props { items: CollectionEntry<'portfolio'>[]; filters?: boolean }
+const { items, filters = true } = Astro.props;
+const wm = site.protection.watermarkPortfolio;
+
+const prepared = await Promise.all(
+  items.map(async (p) => {
+    const d = p.data;
+    const ratio = d.image ? d.image.width / d.image.height : d.ratio;
+    const full = d.image ? (await getImage({ src: d.image, width: Math.min(2000, d.image.width), format: 'webp' })).src : '';
+    return { id: p.id, d, ratio, full };
+  })
+);
+const tags = [...new Set(items.flatMap((p) => p.data.tags))];
+---
+<div class="jg" data-jg>
+  {filters && tags.length > 1 && (
+    <div class="chips wrap" role="group" aria-label="Filter photos">
+      <button type="button" class="chip" aria-pressed="true" data-tag="">All</button>
+      {tags.map((t) => <button type="button" class="chip" aria-pressed="false" data-tag={t}>{t}</button>)}
+    </div>
+  )}
+
+  <ul class="rows">
+    {prepared.map((p, i) => (
+      <li class="tile" style={`--r:${p.ratio.toFixed(4)}`} data-tags={p.d.tags.join('|')}>
+        <button
+          type="button"
+          class="tile__btn"
+          data-open={i}
+          data-full={p.full}
+          data-label={p.d.caption || p.d.title}
+          data-ratio={p.ratio}
+          aria-label={`View larger: ${p.d.alt || p.d.title}`}
+        >
+          {p.d.image
+            ? <Image src={p.d.image} alt={p.d.alt} widths={[480, 800, 1200]} sizes="(max-width: 40rem) 100vw, 40vw" draggable="false" />
+            : <span class="ph-fill"><span class="ph-fill__label">{p.d.title}</span></span>}
+          {wm && <span class="wm" aria-hidden="true">{site.protection.watermarkText}</span>}
+        </button>
+      </li>
+    ))}
+  </ul>
+  <script is:inline>
+    /* Balanced rows, run immediately so the first paint is already final (no jump).
+       Chooses where rows break so each lands near the target height, then sizes every
+       photo to its true shape (no cropping). A lone photo in a last row is avoided
+       because it would be far too tall. */
+    (function () {
+      var list = document.currentScript.previousElementSibling;
+      var probe = document.createElement('div');
+      probe.style.cssText = 'position:absolute;visibility:hidden;height:var(--row-h)';
+      list.appendChild(probe);
+      function balance() {
+        list.querySelectorAll('.row-break').forEach(function (n) { n.remove(); });
+        var vis = Array.prototype.filter.call(list.querySelectorAll('.tile'), function (li) { return !li.hidden; });
+        var cs = getComputedStyle(list);
+        var W = list.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        var g = parseFloat(cs.columnGap) || 0;
+        var h = probe.offsetHeight;
+        var r = vis.map(function (li) { return parseFloat(li.style.getPropertyValue('--r')) || 1.5; });
+        var n = r.length;
+        if (!n || !W || !h) return;
+        var best = [0], from = [0];
+        for (var e = 1; e <= n; e++) {
+          best[e] = Infinity; from[e] = 0;
+          for (var s = e - 1, sum = 0; s >= 0; s--) {
+            sum += r[s];
+            var k = e - s, rh = (W - g * (k - 1)) / sum;
+            if (rh < h * 0.5) break;
+            var c = best[s] + Math.pow((rh - h) / h, 2) * k;
+            if (c < best[e]) { best[e] = c; from[e] = s; }
+          }
+        }
+        var rows = [];
+        for (var e2 = n; e2 > 0; e2 = from[e2]) rows.unshift([from[e2], e2]);
+        rows.forEach(function (row, ri) {
+          var s = row[0], e = row[1], sum = 0, i;
+          for (i = s; i < e; i++) sum += r[i];
+          var rh = (W - g * (e - s - 1)) / sum;
+          for (i = s; i < e; i++) {
+            vis[i].style.flex = '1 1 ' + Math.floor(r[i] * rh) + 'px';
+            vis[i].style.setProperty('--h', rh + 'px');
+          }
+          if (ri < rows.length - 1) {
+            var br = document.createElement('li');
+            br.className = 'row-break';
+            br.setAttribute('aria-hidden', 'true');
+            vis[e - 1].after(br);
+          }
+        });
+        list.classList.add('is-balanced');
+      }
+      list.balance = balance;
+      balance();
+      var t;
+      window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(balance, 120); });
+    })();
+  </script>
+
+  <dialog class="viewer on-dark" aria-label="Photo viewer" data-viewer>
+    <div class="viewer__stage" data-stage></div>
+    <p class="viewer__cap" data-cap></p>
+    <p class="viewer__count" data-count></p>
+    <button type="button" class="vbtn vbtn--close" data-close aria-label="Close viewer" autofocus>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m5.5 5.5 13 13M18.5 5.5l-13 13"/></svg>
+    </button>
+    <button type="button" class="vbtn vbtn--prev" data-prev aria-label="Previous photo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20 12H5M10 7l-5 5 5 5"/></svg>
+    </button>
+    <button type="button" class="vbtn vbtn--next" data-next aria-label="Next photo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15M14 7l5 5-5 5"/></svg>
+    </button>
+  </dialog>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-jg]').forEach((root) => {
+    const tiles = [...root.querySelectorAll<HTMLLIElement>('.tile')];
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('[data-open]')];
+    const viewer = root.querySelector<HTMLDialogElement>('[data-viewer]')!;
+    const stage = viewer.querySelector<HTMLElement>('[data-stage]')!;
+    const cap = viewer.querySelector<HTMLElement>('[data-cap]')!;
+    const count = viewer.querySelector<HTMLElement>('[data-count]')!;
+    let order: number[] = btns.map((_, i) => i);
+    let pos = 0;
+    let opener: HTMLElement | null = null;
+
+    const visible = () => btns.map((b, i) => i).filter((i) => !tiles[i].hidden);
+
+    const show = () => {
+      const b = btns[order[pos]];
+      const full = b.dataset.full;
+      stage.replaceChildren();
+      if (full) {
+        const img = new Image();
+        img.src = full;
+        img.alt = b.querySelector('img')?.alt ?? '';
+        img.draggable = false;
+        stage.append(img);
+      } else {
+        const ph = document.createElement('div');
+        ph.className = 'viewer__ph';
+        ph.style.setProperty('--r', b.dataset.ratio ?? '1.5');
+        ph.textContent = 'Placeholder: ' + (b.dataset.label ?? '');
+        stage.append(ph);
+      }
+      cap.textContent = b.dataset.label ?? '';
+      count.textContent = `${pos + 1} / ${order.length}`;
+    };
+    const go = (d: number) => { pos = (pos + d + order.length) % order.length; show(); };
+
+    btns.forEach((b, i) => b.addEventListener('click', () => {
+      order = visible();
+      pos = order.indexOf(i);
+      opener = b;
+      show();
+      viewer.showModal();
+    }));
+    viewer.querySelector('[data-close]')!.addEventListener('click', () => viewer.close());
+    viewer.querySelector('[data-prev]')!.addEventListener('click', () => go(-1));
+    viewer.querySelector('[data-next]')!.addEventListener('click', () => go(1));
+    viewer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') go(-1);
+      if (e.key === 'ArrowRight') go(1);
+    });
+    viewer.addEventListener('close', () => opener?.focus());
+    viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
+
+    // Swipe on phones
+    let x0: number | null = null;
+    viewer.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    viewer.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+      x0 = null;
+    });
+
+    // Image protection (a deterrent only)
+    root.addEventListener('contextmenu', (e) => { if ((e.target as HTMLElement).closest('img')) e.preventDefault(); });
+    root.addEventListener('dragstart', (e) => e.preventDefault());
+
+    // Tag filter
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-tag]')];
+    chips.forEach((c) => c.addEventListener('click', () => {
+      chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+      const t = c.dataset.tag;
+      tiles.forEach((li) => { li.hidden = Boolean(t) && !li.dataset.tags!.split('|').includes(t!); });
+      balance();
+    }));
+
+    // Re-balance rows after filtering (layout script sits right after the list)
+    const list = root.querySelector<HTMLElement & { balance?: () => void }>('.rows')!;
+    const balance = () => list.balance?.();
+  });
+</script>
+
+<style>
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2xs); margin-bottom: var(--space-m); }
+  .chip {
+    min-height: 2.5rem;
+    padding: 0 1.1rem;
+    background: transparent;
+    border: 1px solid rgb(16 47 39 / 0.35);
+    color: var(--forest);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.25s var(--ease-out), color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+  }
+  .chip:hover { border-color: var(--forest); }
+  .chip[aria-pressed='true'] { background: var(--forest); border-color: var(--forest); color: var(--ivory); }
+
+  /* Justified rows: each tile grows in proportion to its aspect ratio */
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0 clamp(0.5rem, 0.2rem + 1vw, 1rem);
+    display: flex;
+    flex-wrap: wrap;
+    --gap: clamp(0.35rem, 0.2rem + 0.4vw, 0.6rem);
+    column-gap: var(--gap);
+  }
+  .rows > :global(*) { margin-bottom: var(--gap); }
+  .rows :global(.row-break) { flex-basis: 100%; height: 0; margin: 0; }
+  /* Without script: flexible rows. With script: balanced rows sized to each photo's shape */
+  .rows { --row-h: clamp(11rem, 8rem + 12vw, 20rem); }
+  .tile { flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--row-h)); }
+  .tile[hidden] { display: none; }
+  .is-balanced .tile__btn { aspect-ratio: auto; height: var(--h); max-height: none; }
+  .tile__btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: var(--r);
+    max-height: calc(var(--row-h) * 1.35);
+    padding: 0;
+    border: 0;
+    background: var(--placeholder);
+    cursor: zoom-in;
+    overflow: hidden;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .tile__btn :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease-out), filter 0.6s var(--ease-out); }
+  .tile__btn:hover :global(img) { transform: scale(1.025); }
+  .ph-fill {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgb(16 47 39 / 0.035) 14px 15px);
+    transition: background-color 0.4s var(--ease-out);
+  }
+  .tile__btn:hover .ph-fill { background-color: rgb(16 47 39 / 0.05); }
+  .ph-fill__label {
+    max-width: calc(100% - 1rem);
+    padding: 0.35em 0.8em;
+    line-height: 1.4;
+    border: 1px solid var(--forest);
+    color: var(--forest);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+  .wm {
+    position: absolute; right: 0.75rem; bottom: 0.6rem;
+    font-family: var(--font-display); font-size: 0.75rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: rgb(255 255 255 / 0.72); text-shadow: 0 1px 2px rgb(16 47 39 / 0.55); pointer-events: none;
+  }
+  @media (max-width: 30rem) {
+    .rows { --row-h: 9rem; }
+    .ph-fill__label { font-size: 0.625rem; letter-spacing: 0.1em; padding: 0.3em 0.5em; }
+  }
+
+  /* Full-screen viewer */
+  .viewer {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 4rem clamp(0.5rem, 0.2rem + 5vw, 6rem) 5rem;
+    border: 0;
+    background: var(--forest);
+    color: var(--ivory);
+    overflow: hidden;
+  }
+  .viewer[open] { display: grid; grid-template-rows: 1fr auto; place-items: center; animation: v-in 0.35s var(--ease-out); }
+  .viewer::backdrop { background: rgb(16 47 39 / 0.9); }
+  @keyframes v-in { from { opacity: 0; } to { opacity: 1; } }
+  /* The photo always fits above its caption: 4rem top + 5rem bottom padding + caption */
+  .viewer__stage { display: grid; place-items: center; width: 100%; height: 100%; min-height: 0; }
+  .viewer__stage :global(img) { max-width: 100%; max-height: calc(100svh - 13rem); width: auto; height: auto; object-fit: contain; user-select: none; }
+  .viewer__stage :global(.viewer__ph) {
+    display: grid; place-items: center;
+    aspect-ratio: var(--r);
+    width: min(100%, 70rem, calc((100svh - 13rem) * var(--r)));
+    background: rgb(242 235 221 / 0.08); border: 1px solid rgb(242 235 221 / 0.25); color: var(--ivory);
+    font-size: 0.8125rem; letter-spacing: 0.18em; text-transform: uppercase; text-align: center; padding: 1rem;
+  }
+  .viewer__cap { margin-top: var(--space-s); font-family: var(--font-display); font-style: italic; text-align: center; }
+  .viewer__count { position: absolute; top: 1.4rem; left: 1.5rem; font-size: 0.8125rem; letter-spacing: 0.2em; font-variant-numeric: tabular-nums; }
+  .vbtn {
+    position: absolute;
+    display: grid; place-items: center;
+    width: 3rem; height: 3rem;
+    padding: 0;
+    background: rgb(16 47 39 / 0.6);
+    border: 1px solid rgb(242 235 221 / 0.45);
+    color: var(--ivory);
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
+  }
+  .vbtn:hover { border-color: var(--ivory); background: var(--forest); }
+  .vbtn--close { top: 0.75rem; right: 0.75rem; }
+  .vbtn--prev { left: 0.75rem; top: 50%; translate: 0 -50%; }
+  .vbtn--next { right: 0.75rem; top: 50%; translate: 0 -50%; }
+  @media (max-width: 40rem) {
+    .vbtn--prev, .vbtn--next { top: auto; bottom: 1rem; translate: none; }
+    .vbtn--prev { left: calc(50% - 3.5rem); }
+    .vbtn--next { right: calc(50% - 3.5rem); }
+    .viewer { padding-inline: 0; }
+  }
+</style>

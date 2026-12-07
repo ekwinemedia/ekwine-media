@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PortfolioHead from '../../components/PortfolioHead.astro';
+import JustifiedGallery from '../../components/JustifiedGallery.astro';
+import BookBand from '../../components/BookBand.astro';
+import { site } from '../../config/site';
+
+const items = (await getCollection('portfolio', (p) => p.data.kind === 'photography')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Equine Photography Portfolio" description={`Equine photography by ${site.name}: horse show coverage, portraits, sale-horse sessions and barn branding in ${site.region}.`}>
+  <PortfolioHead script="Moments" title="Photography" current="photography" />
+  <JustifiedGallery items={items} />
+  <p class="wrap protect-note">Right-click saving is turned off on these images. This only discourages copying; it can't fully prevent it.</p>
+  <BookBand />
+</Base>
+
+<style>
+  .protect-note { margin-block: var(--space-m) var(--space-xl); font-size: 0.8125rem; color: var(--forest-muted); text-align: center; }
+</style>

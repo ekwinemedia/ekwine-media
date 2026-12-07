@@ -40,9 +40,16 @@ _Last updated: 2026-12-07, end of Stage 3._
   - each show page also has: the divisions covered, a watermarked preview grid with right-click turned off (the page explains this only discourages copying), a photo-removal note for junior riders, "More shows", and search-engine event data
   - upcoming shows have a "Notify me" email form at the top of their page
   - design review: every fix applied (verdict: ship), and DESIGN.md updated
+- [x] **Stage 4, Portfolio:**
+  - `/portfolio` shows three full-width panels: Photography, Videography and Design
+  - Photography is a balanced contact-sheet grid that keeps every photo uncropped, with filters (Shows, Barn & Brand, Portraits, Sale Horses) and a full-screen viewer (arrows, swipe, keyboard)
+  - Videography has a featured player and a film-strip row of videos; paste a YouTube or Vimeo link and it plays, loading only when clicked
+  - Design shows each project as a spread with Client, Deliverables and Year
+  - right-click saving is turned off on photos and design images, with a note that this only discourages copying
+  - each portfolio item is one file in `src/content/portfolio/` (all current ones are samples)
+  - design review: every fix applied (verdict: ship), and DESIGN.md updated
 
 ## Next
-- [ ] Stage 4: Portfolio (grids, lightbox, video, design mockups)
 - [ ] Stage 5: Services & Booking, Client Galleries, About
 - [ ] Stage 6: Shop with the on/off switch
 - [ ] Stage 7: Legal pages, SEO, accessibility and image protection

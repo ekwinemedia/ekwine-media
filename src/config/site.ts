@@ -46,6 +46,7 @@ export const site = {
   protection: {
     watermark: true,
     watermarkText: '© EKWINE Media',
+    watermarkPortfolio: false, // true = also watermark portfolio photos
   },
 
   // ── Booking, contracts & invoices (Pixieset Studio Manager) ──

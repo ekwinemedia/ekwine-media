@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PortfolioHead from '../../components/PortfolioHead.astro';
+import DesignSpread from '../../components/DesignSpread.astro';
+import BookBand from '../../components/BookBand.astro';
+import { site } from '../../config/site';
+
+const items = (await getCollection('portfolio', (p) => p.data.kind === 'design')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Equine Brand & Barn Design" description={`Logos, barn branding, show ads and merch for equine businesses by ${site.name}.`}>
+  <PortfolioHead script="Identity" title="Design" current="design" />
+  <div class="wrap spreads">
+    {items.map((item, i) => <DesignSpread item={item} flip={i % 2 === 1} />)}
+    <p class="protect-note">Right-click saving is turned off on these images. This only discourages copying; it can't fully prevent it.</p>
+  </div>
+  <BookBand />
+</Base>
+
+<script>
+  document.querySelectorAll('[data-protect-area]').forEach((el) => {
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+    el.addEventListener('dragstart', (e) => e.preventDefault());
+  });
+</script>
+
+<style>
+  .protect-note { font-size: 0.8125rem; color: var(--forest-muted); text-align: center; margin-top: calc(var(--space-xl) * -1); }
+  .spreads { display: grid; gap: var(--space-2xl); padding-block: var(--space-m) var(--space-2xl); }
+</style>

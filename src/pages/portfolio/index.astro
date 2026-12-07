@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import PortfolioHead from '../../components/PortfolioHead.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import BookBand from '../../components/BookBand.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../config/site';
+
+const crafts = [
+  { title: 'Photography', href: '/portfolio/photography', text: 'Show coverage, portraits, sale horses and barn days.', label: 'Photography: signature image' },
+  { title: 'Videography', href: '/portfolio/videography', text: 'Sale videos, show reels and short barn films.', label: 'Videography: film still' },
+  { title: 'Design', href: '/portfolio/design', text: 'Logos, barn identities, show ads and merch.', label: 'Design: mockup' },
+];
+---
+<Base title="Portfolio" description={`The portfolio of ${site.name}: equine photography, videography and design.`}>
+  <PortfolioHead script="Portfolio" title="The work" />
+  <ul class="plates">
+    {crafts.map((c) => (
+      <li class="plate">
+        <a href={c.href} class="plate__link">
+          <div class="plate__img"><Placeholder label={c.label} ratio="16 / 9" /></div>
+          <div class="plate__text wrap">
+            <h2>{c.title}</h2>
+            <p>{c.text}</p>
+            <span class="plate__go" aria-hidden="true"><Icon name="arrow" size={20} /></span>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <BookBand />
+</Base>
+
+<style>
+  .plates { list-style: none; margin: 0; padding: 0 0 var(--space-2xl); display: grid; gap: var(--space-xl); }
+  .plate__link { display: grid; text-decoration: none; }
+  .plate__img { border-block: 1px solid var(--gold); padding-block: 6px; overflow: hidden; }
+  .plate__img :global(.ph) { aspect-ratio: 21 / 9 !important; transition: transform 1s var(--ease-out); }
+  .plate__link:hover .plate__img :global(.ph) { transform: scale(1.015); }
+  .plate__text {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-m);
+    padding-top: var(--space-m);
+  }
+  .plate__text h2 { font-size: var(--step-3); }
+  .plate__text p { color: var(--forest-muted); }
+  .plate__go { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid var(--forest); transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
+  .plate__link:hover .plate__go { background: var(--forest); color: var(--ivory); }
+  @media (max-width: 52rem) {
+    .plate__img :global(.ph) { aspect-ratio: 3 / 2 !important; }
+    .plate__text { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-s); }
+    .plate__text h2 { grid-column: 1; font-size: var(--step-2); }
+    .plate__text p { grid-column: 1; }
+    .plate__go { grid-column: 2; grid-row: 1 / 3; }
+  }
+</style>

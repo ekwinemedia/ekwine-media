@@ -143,6 +143,7 @@ body {
 .on-dark ::selection { background: var(--ivory); color: var(--forest); }
 
 img, svg, video { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
 img { height: auto; }
 
 h1, h2, h3, h4 {

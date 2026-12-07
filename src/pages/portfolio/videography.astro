@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PortfolioHead from '../../components/PortfolioHead.astro';
+import FilmStrip from '../../components/FilmStrip.astro';
+import BookBand from '../../components/BookBand.astro';
+import { site } from '../../config/site';
+
+const items = (await getCollection('portfolio', (p) => p.data.kind === 'videography')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Equine Videography & Sale Videos" description={`Equine videography by ${site.name}: sale-horse videos, show reels and short barn films in ${site.region}.`}>
+  <PortfolioHead script="Motion" title="Videography" current="videography" />
+  <FilmStrip items={items} />
+  <BookBand />
+</Base>

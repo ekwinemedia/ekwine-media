@@ -266,6 +266,43 @@ components:
   schedule-row-on-emerald:
     backgroundColor: "{colors.emerald}"
     textColor: "{colors.ivory}"
+  filter-chip:
+    textColor: "{colors.forest}"
+    typography: "{typography.tag}"
+    rounded: "{rounded.none}"
+    padding: "0 1.1rem"
+    height: "2.5rem"
+  filter-chip-active:
+    backgroundColor: "{colors.forest}"
+    textColor: "{colors.ivory}"
+  portfolio-tab:
+    textColor: "{colors.forest-muted}"
+    typography: "{typography.label}"
+    padding: "0.7rem 0"
+  portfolio-tab-current:
+    textColor: "{colors.forest}"
+  gallery-viewer:
+    backgroundColor: "{colors.forest}"
+    textColor: "{colors.ivory}"
+    padding: "4rem clamp(0.5rem, 0.2rem + 5vw, 6rem) 5rem"
+  film-strip:
+    backgroundColor: "{colors.forest}"
+    textColor: "{colors.ivory}"
+    typography: "{typography.label}"
+  film-play:
+    backgroundColor: "{colors.forest-scrim}"
+    textColor: "{colors.ivory}"
+    size: "5rem"
+  design-spec-row:
+    textColor: "{colors.forest}"
+    typography: "{typography.body}"
+    padding: "0.7rem 0"
+  protect-note:
+    textColor: "{colors.forest-muted}"
+    typography: "{typography.label}"
+  book-band:
+    backgroundColor: "{colors.emerald}"
+    textColor: "{colors.ivory}"
   count-chip:
     backgroundColor: "{colors.sage-tag}"
     textColor: "{colors.forest}"
@@ -359,6 +396,8 @@ Five owner-fixed brand colours (hexes are binding and never change) plus a small
 
 **The Scrim Rule.** Text over a photograph always sits on a forest scrim of 72% or more at that text's position, so ivory text keeps at least 4.96:1 over a white highlight.
 
+*Open exception, pending the owner's decision:* the preview watermark (event previews and the photography gallery) is light text set directly on the photo with no scrim: white at 72% with a soft forest text shadow, `aria-hidden`. It departs from the Scrim Rule. Until the owner decides, do not extend it to any other text on photos.
+
 ## Typography
 
 **Display Font:** Bodoni Moda (with Didot, Bodoni 72, Georgia), self-hosted variable 400–900, roman and italic
@@ -378,14 +417,15 @@ Five owner-fixed brand colours (hexes are binding and never change) plus a small
 - **Menu Link** (Bodoni Moda 500, clamp(1.6rem → 2.2rem), 0.14em, uppercase): full-screen mobile menu.
 - **Wordmark** (Bodoni Moda 500 at 0.3em over a Jost 500 sub at 0.5em): header name clamp(1.25rem → 1.7rem) with a 0.6rem sub; footer name 2rem with a 0.68rem sub.
 - **Plate Number** (Bodoni Moda, 0.875rem, 0.2em, uppercase): the "Plate I" catalogue number.
+- **Portfolio Head** (H1 at the headline step, clamp(1.9rem → 3.1rem)): portfolio pages set their H1 one step down from display, under a script word sized to the display step, clamp(1.9rem → 4.6rem). Portfolio index plate titles are H2 at the headline step, dropping to title-lg below 52rem.
 - **Quote** (Bodoni Moda italic 400, clamp(1.25rem → 1.65rem), 1.45): testimonials and the plate caption (0.9375rem italic, muted forest).
 - **Script** (Pinyon Script 400, clamp(2.6rem → 4.8rem), line-height 1, no case change): one word above a section title, pulled into it with a negative bottom margin (−0.1em; −0.35em in the hero). Emerald on ivory, ivory on dark bands; `aria-hidden`.
 - **Body** (Jost 400, clamp(1rem → 1.0625rem), 1.65): running text, measure 66ch; section intros cap at 52ch, craft text at 34ch.
 - **Small** (Jost, clamp(0.8rem → 0.86rem)): footer base line.
 - **Caption** (Jost 400, 0.9375rem): secondary and caption text: product price, testimonial detail, service-area line, plate caption size.
-- **Label** (Jost 600, 0.8125rem, 0.24em, uppercase): buttons, arrow links, jump links and the Clear-filters link. Large buttons step up to 0.875rem; at 30rem and below they return to 0.8125rem with tracking tightened to 0.14em.
+- **Label** (Jost 600, 0.8125rem, 0.24em, uppercase): buttons, arrow links, jump links, the Clear-filters link and portfolio tabs (0.75rem at 0.16em at 30rem and below). Film-strip frame titles use it at 0.18em. The protect note uses the size in plain case, muted forest, centered. Large buttons step up to 0.875rem; at 30rem and below they return to 0.8125rem with tracking tightened to 0.14em.
 - **Nav** (Jost 500, 0.78rem, 0.22em, uppercase): masthead and dropdown links; call-bar cells use the same size at 600 and 0.2em.
-- **Tag** (Jost 600, 0.75rem, 0.18em, uppercase): program tags; footer column titles use the same size at 0.3em; filter labels and small section headings (Divisions covered, Photo removal requests) use it at 0.2–0.24em.
+- **Tag** (Jost 600, 0.75rem, 0.18em, uppercase): program tags and gallery filter chips; design spec labels use it at 0.22em; footer column titles use the same size at 0.3em; filter labels and small section headings (Divisions covered, Photo removal requests) use it at 0.2–0.24em.
 - **Micro Label** (Jost 600, 0.6875rem, 0.22em, uppercase): tracked caps status lines: the program card's "Official photographer" and the product "Coming soon" stamp.
 
 The small Jost steps (0.6875, 0.75, 0.78, 0.8125, 0.9375rem) are deliberate fixed sizes for tracked caps and captions, not stray values; new small text picks one of them.
@@ -408,6 +448,8 @@ A single centered column system: `.wrap` is `min(100% − 2 × gutter, 76rem)`, 
 - **About:** 5fr / 6fr portrait and copy, stacking below 48rem.
 - **Events index:** a centered head (script, H1, lede), then the ruled filter bar (search 2fr, two selects 1fr and 1.4fr, Clear filters), jump links with count chips, then groups. Each group opens with a left-aligned group head (Bodoni caps H2 at the title-lg size and a gold rule filling the rest of the line). The current group sits on an emerald band, the past group on ivory deep. Inside each group the shows are a ruled schedule list.
 - **Event page:** a centered program-page header, a full-bleed cover plate (1px gold rules, 6px gaps, 21:9, 4:3 below 40rem), then a 1fr / 18rem body (write-up and division list, stacking below 60rem), an even 3:2 preview grid (3 columns, 2 below 40rem), the photo-removal note, and More shows on ivory deep (program cards in 3 / 2 / 1 columns).
+- **Portfolio index:** a stack of true full-bleed plates (1px gold rules, 6px gaps, 21:9; 3:2 below 52rem), 4rem apart. Under each, set on the wrap, a row of H2, muted description and a 3rem forest-outlined arrow box. Index plates carry no plate numbering.
+- **Portfolio pages:** a centered portfolio head (script, H1, divider, tabs), then the craft's body: the justified gallery (photography), the film player and strip (videography) or alternating design spreads (design), and a closing book band.
 - **Footer:** 1.4fr + three columns, two below 60rem, one below 36rem.
 - Below 68rem the full-screen forest menu replaces both nav halves and the call bar is fixed to the bottom; the footer reserves 4.5rem for it.
 
@@ -432,7 +474,7 @@ Flat by default. Depth is tonal: emerald and forest bands against ivory paper, g
 
 ## Shapes
 
-Square-cornered throughout (0 radius): buttons, fields, tags, cards, panels, plates, and the focus ring. The one recurring geometric mark is the lozenge, a diamond outline with a filled inner diamond, at the center of the gold divider; the slideshow dots echo it as 9px rotated squares that fill gold when current. Lines are 1px hairlines: gold for rules, frames and underlines, forest or 55–70% ivory for button and field outlines. The circular slideshow pause control is the single round object in the build. Icons are drawn line glyphs on a 24px grid, 1.4px stroke, round caps and joins.
+Square-cornered throughout (0 radius): buttons, fields, tags, cards, panels, plates, and the focus ring. The one recurring geometric mark is the lozenge, a diamond outline with a filled inner diamond, at the center of the gold divider; the slideshow dots echo it as 9px rotated squares that fill gold when current. Lines are 1px hairlines: gold for rules, frames and underlines, forest or 55–70% ivory for button and field outlines. Round shapes are kept to media controls: the circular slideshow pause button and the 5rem film play button. The film strip's sprocket holes are small 2px-rounded slots. Icons are drawn line glyphs on a 24px grid, 1.4px stroke, round caps and joins.
 
 ## Components
 
@@ -486,12 +528,12 @@ The signature card: a show program on its cloth.
 The show schedule printed at the back of a program.
 - **Grid:** date (7.5rem) | 4:3 thumb (8rem, desktop only) | name and venue | status | arrow (1.5rem), gap 1.5rem, 1.5rem vertical padding, 1px rule under each row and above the list.
 - **Contents:** the date in schedule-day Bodoni over a tracked month and year; a thumb with a 60% gold outline at 3px offset; the show name in program-name Bodoni caps; venue · organizer at 0.9375rem in muted forest; the status tag with an optional "Official photographer" micro label in emerald; a drawn arrow that slides 4px on hover.
-- **Hover:** a faint wash (forest 4% on light, ivory 6% on emerald).
+- **Hover:** a forest wash: 4% on ivory, 25% on the emerald band (secondary field-hint text rises to 5.94:1, ivory to 8.11:1).
 - **Context variables:** `--rule`, `--row-hover`, `--row-muted` and `--row-accent` switch the row for its band. On ivory: a 20% forest rule, muted forest secondary text, emerald accent. On emerald: a 28% ivory rule, field-hint secondary text, ivory accent.
-- **Below 52rem:** the thumb and arrow drop out, the date narrows to 5.5rem at 1.5rem, and the status wraps under the name, left-aligned.
+- **Below 52rem:** the thumb and arrow drop out, the date narrows to 5.5rem at 1.5rem, the organizer moves to its own line under the venue (the " · " separator is dropped), and the status wraps under the name, left-aligned.
 
 ### Filter Bar
-- **Style:** a ruled band with 1px forest rules above and below. Fields are underline-only (transparent, no box, 0 radius, 2.75rem tall) with tracked caps labels at 0.75rem (0.6875rem on phones) and muted forest placeholders. Selects use a drawn forest chevron.
+- **Style:** a ruled band with 1px forest rules above and below. Fields are underline-only (transparent, no box, 0 radius, 2.75rem tall) with a 1px muted forest underline (5.09:1) with tracked caps labels at 0.75rem (0.6875rem on phones) and muted forest placeholders. Selects use a drawn forest chevron.
 - **Focus:** the underline thickens to 2px emerald.
 - **Clear filters:** a tracked caps text button with a gold underline, shown only while a filter is active.
 - **Jump links:** tracked caps links to each group, each with a count chip (sage tag tint, forest tabular numerals, 1.7rem square; 1.5rem on phones); hover adds a gold underline.
@@ -510,10 +552,33 @@ The show schedule printed at the back of a program.
 
 ### Preview Grid and Protected Image
 - An even grid of previews all cropped to 3:2 so the rows line up: 3 columns with 1rem gaps, 2 columns with 0.5rem below 40rem.
-- Each preview carries a light watermark: Bodoni tracked caps at 0.875rem (0.6875rem on phones), white at 72% with a soft forest text shadow (`0 1px 2px rgb(16 47 39 / 0.55)`), set bottom-right, `aria-hidden`. Right-click, drag and selection are disabled. This only discourages copying; it cannot prevent it.
+- Each preview carries a light watermark: Bodoni tracked caps at 0.875rem (0.6875rem on phones), white at 72% with a soft forest text shadow (`0 1px 2px rgb(16 47 39 / 0.55)`), set bottom-right, `aria-hidden`. Right-click, drag and selection are disabled. This only discourages copying; it cannot prevent it. The watermark is the open Scrim Rule exception (see Colors).
 
 ### Photo Removal Note
 - A 1px 70% gold-outlined box (1.5rem × 2.5rem padding, 1.5rem on phones) with a small tracked heading and 0.9375rem text. It is the one place a gold box frames text.
+
+### Portfolio Head and Tabs
+- A centered stack: a script word in emerald at the display size, an H1 at the headline step, the short gold divider, then tabs. Tabs are label type in muted forest; hover turns them forest; the current tab (`aria-current="page"`) is forest with a 1px gold underline.
+
+### Justified Gallery
+- **Filter chips:** square 2.5rem chips with a 1px 35% forest outline, tag type, centered above the gallery; hover darkens the outline to forest; the pressed chip (`aria-pressed`) fills forest with ivory text.
+- **Rows:** justified flex rows; each tile grows in proportion to its aspect ratio from a row height of `--row-h: clamp(11rem, 8rem + 12vw, 20rem)` (9rem at 30rem and below). An inline script, run straight after the list so the first paint is final, picks the row breaks that keep every row near `--row-h` and sizes each photo to its exact ratio: no cropping, and never a lone photo in the last row. Without script, flexible flex rows (tiles capped at 1.35 × row height) are the fallback. Gaps are 0.35–0.6rem, with a thin 0.5–1rem side margin. Hover scales the image 1.025. Tiles carry the watermark (0.75rem, 0.22em).
+- **Viewer:** a full-screen forest dialog (90% forest backdrop, 0.35s fade). The image is capped at `100svh − 13rem` so it always fits above its italic Bodoni caption. A tabular counter sits top-left. Close, previous and next are square 3rem buttons (60% forest fill, 45% ivory hairline, forest on hover); below 40rem previous and next move to the bottom center. Right-click and drag are disabled.
+
+### Film Strip
+- **Featured player:** a 16:9 forest screen between 1px gold rules with 6px gaps. A poster with a round 5rem play button (scrim fill, 70% ivory hairline, scales 1.06 on hover) sits in front; the video iframe loads only on click. Embeds are privacy-friendly: YouTube via youtube-nocookie.com, Vimeo with `dnt=1`.
+- **Meta:** the film title at the title-lg step, a 3rem gold rule, a muted caption and the duration.
+- **Strip:** a forest band with repeating ivory SVG sprocket holes along the top and bottom edges. Frames are buttons, each a 16:9 thumb with a 25% ivory outline (ivory on hover, 2px gold with 2px offset when current), a tracked caps title and a muted ivory duration in tabular numerals. The strip scrolls horizontally with snap.
+- **At 60rem and up:** the player and meta form one centered group (`minmax(0, 36svh × 16/9)` + `minmax(15rem, 22rem)`), so the strip and frame titles show in the first screen; frames are `minmax(12.5rem, 1fr)` so they fill the band.
+
+### Design Spread
+- A 7fr / 5fr spread: a mockup plate (1px gold rules, 6px gaps) beside the text, alternating sides from spread to spread and stacking below 52rem. The text holds a title at the title-lg step, a 3rem gold rule, a muted caption, and spec rows (Client / Deliverables / Year): a 1px forest rule on top, then 8rem tracked caps labels against values, with 18% forest hairlines between rows.
+
+### Protect Note
+- One centered line under protected galleries: 0.8125rem, muted forest, plain case.
+
+### Book Band
+- The closing call to action on portfolio pages: an emerald band holding a centered H2, the short divider, a line of text, and two actions: an ivory "See services & booking" button and a ghost-light Call button with a phone icon. It uses no gold fill.
 
 ### Testimonial Slider
 - Centered italic Bodoni quote with typographic quote marks, tracked caps name, muted detail line; square 2.75rem forest-outline prev/next buttons that fill forest on hover, and a tabular counter.
@@ -535,6 +600,7 @@ The show schedule printed at the back of a program.
 - **Do** keep tap targets at 2.75rem or larger and honour reduced motion.
 - **Do** list shows on the Events index as ruled schedule rows, and keep program cards for Home and More shows.
 - **Do** crop preview grids to one ratio (3:2) so the rows line up.
+- **Do** load video iframes only on click, through youtube-nocookie.com or Vimeo with `dnt=1`.
 
 ### Don't:
 - **Don't** set gold text on ivory (2.68:1) or emerald (2.62:1); gold on emerald is decoration only.
@@ -546,4 +612,5 @@ The show schedule printed at the back of a program.
 - **Don't** round buttons, fields, cards or panels.
 - **Don't** add hard offset shadows or shadows at rest.
 - **Don't** use image cards on the Events index.
+- **Don't** add a scrimless text treatment over photos beyond the watermark, which is still awaiting the owner's decision.
 - **Don't** invent testimonials, client names, publications or show credits; use a labelled placeholder.

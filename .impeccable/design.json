@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T21:04:29+00:00",
+  "generatedAt": "2026-12-07T21:22:04+00:00",
   "title": "Design System: EKWINE Media",
   "extensions": {
     "colorMeta": {
@@ -382,6 +382,11 @@
         "purpose": "Slide crossfade; slides advance every 6s."
       },
       {
+        "name": "viewer-fade",
+        "value": "0.35s",
+        "purpose": "Gallery viewer fade-in."
+      },
+      {
         "name": "hero-settle",
         "value": "7.5s linear",
         "purpose": "Active slide eases from scale 1.06 to 1."
@@ -412,6 +417,10 @@
       {
         "name": "row",
         "value": "52rem"
+      },
+      {
+        "name": "film",
+        "value": "60rem (min-width)"
       },
       {
         "name": "footer",
@@ -517,7 +526,7 @@
       "refersTo": "filter-field",
       "description": "Ruled band of underline fields with tracked caps labels, jump links with count chips.",
       "html": "<form class=\"ds-filters\" onsubmit=\"return false\"><div class=\"ds-ff\"><label for=\"ds-q\">Search</label><input id=\"ds-q\" type=\"search\" placeholder=\"Show name or venue\"></div><div class=\"ds-ff\"><label for=\"ds-m\">Month</label><select id=\"ds-m\"><option>All months</option></select></div><button class=\"ds-reset\" type=\"reset\">Clear filters</button></form><nav class=\"ds-jump\"><a href=\"#\">Current <span class=\"ds-count\">3</span></a><a href=\"#\">Upcoming <span class=\"ds-count\">5</span></a></nav>",
-      "css": ".ds-filters{display:grid;grid-template-columns:2fr 1fr auto;gap:1.5rem;align-items:end;padding-block:1.5rem;border-block:1px solid #102F27;background:#F2EBDD;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-ff{display:grid;gap:.3rem;min-width:0;} .ds-ff label{font-size:.75rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;} .ds-ff input,.ds-ff select{width:100%;min-height:2.75rem;padding:.4rem 0;background:transparent;border:0;border-bottom:1px solid #102F27;border-radius:0;color:#102F27;font:inherit;caret-color:#185844;appearance:none;} .ds-ff input::placeholder{color:#54675E;opacity:1;} .ds-ff input:focus-visible,.ds-ff select:focus-visible{outline:none;border-bottom:2px solid #185844;} .ds-reset{min-height:2.75rem;padding:0 .25rem;background:none;border:0;border-bottom:1px solid #B08A4F;color:#102F27;font:600 .8125rem/1.2 var(--font-body,'Jost',sans-serif);letter-spacing:.24em;text-transform:uppercase;cursor:pointer;} .ds-reset:focus-visible{outline:2px solid #185844;outline-offset:3px;} .ds-jump{display:flex;gap:2.5rem;padding-block:1rem;background:#F2EBDD;font-family:var(--font-body,'Jost',sans-serif);} .ds-jump a{display:inline-flex;align-items:center;gap:.6rem;padding-block:.4rem;color:#102F27;font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;} .ds-jump a:hover{text-decoration:underline;text-decoration-color:#B08A4F;} .ds-count{display:inline-grid;place-items:center;min-width:1.7rem;height:1.7rem;padding-inline:.3rem;background:#8AA18D;color:#102F27;font-size:.75rem;letter-spacing:0;font-variant-numeric:tabular-nums;}"
+      "css": ".ds-filters{display:grid;grid-template-columns:2fr 1fr auto;gap:1.5rem;align-items:end;padding-block:1.5rem;border-block:1px solid #102F27;background:#F2EBDD;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-ff{display:grid;gap:.3rem;min-width:0;} .ds-ff label{font-size:.75rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;} .ds-ff input,.ds-ff select{width:100%;min-height:2.75rem;padding:.4rem 0;background:transparent;border:0;border-bottom:1px solid #54675E;border-radius:0;color:#102F27;font:inherit;caret-color:#185844;appearance:none;} .ds-ff input::placeholder{color:#54675E;opacity:1;} .ds-ff input:focus-visible,.ds-ff select:focus-visible{outline:none;border-bottom:2px solid #185844;} .ds-reset{min-height:2.75rem;padding:0 .25rem;background:none;border:0;border-bottom:1px solid #B08A4F;color:#102F27;font:600 .8125rem/1.2 var(--font-body,'Jost',sans-serif);letter-spacing:.24em;text-transform:uppercase;cursor:pointer;} .ds-reset:focus-visible{outline:2px solid #185844;outline-offset:3px;} .ds-jump{display:flex;gap:2.5rem;padding-block:1rem;background:#F2EBDD;font-family:var(--font-body,'Jost',sans-serif);} .ds-jump a{display:inline-flex;align-items:center;gap:.6rem;padding-block:.4rem;color:#102F27;font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;} .ds-jump a:hover{text-decoration:underline;text-decoration-color:#B08A4F;} .ds-count{display:inline-grid;place-items:center;min-width:1.7rem;height:1.7rem;padding-inline:.3rem;background:#8AA18D;color:#102F27;font-size:.75rem;letter-spacing:0;font-variant-numeric:tabular-nums;}"
     },
     {
       "name": "Inline Notify Form",
@@ -526,6 +535,38 @@
       "description": "Forest 1px box, borderless field and an emerald button, on ivory.",
       "html": "<form class=\"ds-notify\" onsubmit=\"return false\"><label class=\"ds-notify-label\" for=\"ds-n\">Get one email when the photos are live</label><div class=\"ds-notify-row\"><input id=\"ds-n\" class=\"ds-notify-field\" type=\"email\" placeholder=\"Your email address\"><button class=\"ds-notify-btn\" type=\"submit\">Notify me</button></div></form>",
       "css": ".ds-notify{display:grid;gap:.5rem;width:min(100%,30rem);padding:24px;background:#F2EBDD;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-notify-label{font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;} .ds-notify-row{display:flex;border:1px solid #102F27;} .ds-notify-field{flex:1;min-width:0;min-height:3.25rem;padding:0 1rem;background:transparent;border:0;color:#102F27;font:inherit;caret-color:#185844;} .ds-notify-field::placeholder{color:#54675E;opacity:1;} .ds-notify-field:focus-visible{outline:2px solid #185844;outline-offset:-4px;} .ds-notify-btn{min-height:3.25rem;padding:.85em 1.9em;border:0;border-radius:0;background:#185844;color:#F2EBDD;font:600 .8125rem/1.2 inherit;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1);} .ds-notify-btn:hover{background:#102F27;} .ds-notify-btn:focus-visible{outline:2px solid #185844;outline-offset:3px;}"
+    },
+    {
+      "name": "Gallery Filter Chips",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Square tracked-caps chips; pressed chip fills forest.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">All</button><button class=\"ds-chip\" aria-pressed=\"false\">Show ring</button><button class=\"ds-chip\" aria-pressed=\"false\">Portraits</button></div>",
+      "css": ".ds-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding:24px;background:#F2EBDD;} .ds-chip{min-height:2.5rem;padding:0 1.1rem;background:transparent;border:1px solid rgb(16 47 39 / .35);border-radius:0;color:#102F27;font:600 .75rem/1 var(--font-body,'Jost',sans-serif);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1),border-color .25s cubic-bezier(.16,1,.3,1);} .ds-chip:hover{border-color:#102F27;} .ds-chip[aria-pressed=true]{background:#102F27;border-color:#102F27;color:#F2EBDD;} .ds-chip:focus-visible{outline:2px solid #185844;outline-offset:3px;}"
+    },
+    {
+      "name": "Portfolio Tabs",
+      "kind": "nav",
+      "refersTo": "portfolio-tab",
+      "description": "Centered tracked-caps tabs; current tab forest with a gold underline.",
+      "html": "<nav class=\"ds-tabs\"><a href=\"#\">All work</a><a href=\"#\" aria-current=\"page\">Photography</a><a href=\"#\">Videography</a><a href=\"#\">Design</a></nav>",
+      "css": ".ds-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2rem;padding:16px;background:#F2EBDD;font-family:var(--font-body,'Jost',sans-serif);} .ds-tabs a{display:inline-block;padding-block:.7rem;font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:#54675E;border-bottom:1px solid transparent;transition:color .25s cubic-bezier(.16,1,.3,1),border-color .25s cubic-bezier(.16,1,.3,1);} .ds-tabs a:hover{color:#102F27;} .ds-tabs a[aria-current=page]{color:#102F27;border-bottom-color:#B08A4F;} .ds-tabs a:focus-visible{outline:2px solid #185844;outline-offset:3px;}"
+    },
+    {
+      "name": "Film Strip",
+      "kind": "custom",
+      "refersTo": "film-strip",
+      "description": "Forest strip with SVG sprocket holes; frames are buttons, current frame outlined gold.",
+      "html": "<div class=\"ds-strip\"><ul class=\"ds-frames\"><li><button class=\"ds-frame\" aria-current=\"true\"><span class=\"ds-frame-img\"></span><span class=\"ds-frame-title\">Sale video</span><span class=\"ds-frame-dur\">1:42</span></button></li><li><button class=\"ds-frame\"><span class=\"ds-frame-img\"></span><span class=\"ds-frame-title\">Show reel</span><span class=\"ds-frame-dur\">2:10</span></button></li></ul></div>",
+      "css": ".ds-strip{--hole:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14'%3E%3Crect x='7' y='3' width='12' height='8' rx='2' fill='%23F2EBDD'/%3E%3C/svg%3E\");position:relative;padding-block:22px;background:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-strip::before,.ds-strip::after{content:'';position:absolute;left:0;right:0;height:14px;background:var(--hole) repeat-x;opacity:.9;} .ds-strip::before{top:4px;} .ds-strip::after{bottom:4px;} .ds-frames{list-style:none;margin:0;padding:.4rem 24px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(12.5rem,1fr);gap:1rem;overflow-x:auto;} .ds-frame{display:grid;gap:.45rem;width:100%;padding:0;background:none;border:0;color:#F2EBDD;text-align:left;cursor:pointer;} .ds-frame-img{display:block;aspect-ratio:16/9;background:rgb(242 235 221 / .12);outline:1px solid rgb(242 235 221 / .25);transition:outline-color .25s cubic-bezier(.16,1,.3,1);} .ds-frame:hover .ds-frame-img{outline-color:#F2EBDD;} .ds-frame[aria-current=true] .ds-frame-img{outline:2px solid #B08A4F;outline-offset:2px;} .ds-frame:focus-visible{outline:2px solid #F2EBDD;outline-offset:3px;} .ds-frame-title{font-size:.8125rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;} .ds-frame-dur{margin-top:-.3rem;font-size:.8125rem;color:#BABCB0;font-variant-numeric:tabular-nums;}"
+    },
+    {
+      "name": "Design Spread",
+      "kind": "card",
+      "refersTo": "design-spec-row",
+      "description": "Mockup plate between gold rules beside a title, caption and ruled spec rows.",
+      "html": "<article class=\"ds-spread\"><div class=\"ds-spread-plate\"><div class=\"ds-spread-img\">Design mockup</div></div><div class=\"ds-spread-text\"><h3 class=\"ds-spread-title\">Barn identity</h3><span class=\"ds-spread-rule\"></span><p class=\"ds-spread-cap\">Logo, stall signage and show ads.</p><dl class=\"ds-spec\"><div><dt>Client</dt><dd>Client name</dd></div><div><dt>Deliverables</dt><dd>Logo, signage</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl></div></article>",
+      "css": ".ds-spread{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2.5rem;align-items:center;padding:24px;background:#F2EBDD;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-spread-plate{border-block:1px solid #B08A4F;padding-block:6px;} .ds-spread-img{aspect-ratio:4/3;display:grid;place-items:center;background:#CFCBC2;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;} .ds-spread-text{display:grid;gap:1rem;} .ds-spread-title{margin:0;font-family:var(--font-display,'Bodoni Moda',serif);font-weight:500;font-size:clamp(1.5rem,1.3rem + .9vw,2.1rem);letter-spacing:.16em;line-height:1.12;text-transform:uppercase;} .ds-spread-rule{width:3rem;height:1px;background:#B08A4F;} .ds-spread-cap{margin:0;color:#54675E;max-width:44ch;} .ds-spec{margin:.75rem 0 0;border-top:1px solid #102F27;} .ds-spec div{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding-block:.7rem;border-bottom:1px solid rgb(16 47 39 / .18);} .ds-spec dt{font-size:.75rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding-top:.15rem;} .ds-spec dd{margin:0;}"
     }
   ],
   "narrative": {
@@ -598,7 +639,8 @@
       "**Do** meet WCAG AA on every pairing and add new pairings to the /styleguide contrast report.",
       "**Do** keep tap targets at 2.75rem or larger and honour reduced motion.",
       "**Do** list shows on the Events index as ruled schedule rows, and keep program cards for Home and More shows.",
-      "**Do** crop preview grids to one ratio (3:2) so the rows line up."
+      "**Do** crop preview grids to one ratio (3:2) so the rows line up.",
+      "**Do** load video iframes only on click, through youtube-nocookie.com or Vimeo with `dnt=1`."
     ],
     "donts": [
       "**Don't** set gold text on ivory (2.68:1) or emerald (2.62:1); gold on emerald is decoration only.",
@@ -610,6 +652,7 @@
       "**Don't** round buttons, fields, cards or panels.",
       "**Don't** add hard offset shadows or shadows at rest.",
       "**Don't** use image cards on the Events index.",
+      "**Don't** add a scrimless text treatment over photos beyond the watermark, which is still awaiting the owner's decision.",
       "**Don't** invent testimonials, client names, publications or show credits; use a labelled placeholder."
     ]
   }

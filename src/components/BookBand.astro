@@ -1,0 +1,30 @@
+---
+/** Closing call to action: book, or call. */
+import { site, nav } from '../config/site';
+import Divider from './Divider.astro';
+import Icon from './Icon.astro';
+interface Props { title?: string; text?: string }
+const {
+  title = 'Let’s make something together',
+  text = 'Most sessions start with a quick call. Tell me about your horse, your barn or your brand.',
+} = Astro.props;
+---
+<section class="book on-dark" aria-labelledby="book-title">
+  <div class="wrap inner">
+    <h2 id="book-title">{title}</h2>
+    <Divider />
+    <p>{text}</p>
+    <div class="actions">
+      <a class="btn btn--ivory" href={nav.cta.href}>See services &amp; booking</a>
+      <a class="btn btn--ghost-light" href={`tel:${site.phone}`}><Icon name="phone" size={16} /> Call {site.phoneDisplay}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .book { background: var(--emerald); padding-block: var(--space-2xl); }
+  .inner { display: grid; justify-items: center; text-align: center; gap: var(--space-s); }
+  h2 { max-width: 22ch; }
+  p { max-width: 50ch; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-s); margin-top: var(--space-s); }
+</style>

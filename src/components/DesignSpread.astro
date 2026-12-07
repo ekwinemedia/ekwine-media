@@ -1,0 +1,52 @@
+---
+/** A design project shown as a spread: mockup plate + specification rows. */
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import Placeholder from './Placeholder.astro';
+
+interface Props { item: CollectionEntry<'portfolio'>; flip?: boolean }
+const { item, flip = false } = Astro.props;
+const d = item.data;
+---
+<article class:list={['spread', { 'spread--flip': flip }]}>
+  <div class="spread__plate" data-protect-area>
+    {d.image
+      ? <Image src={d.image} alt={d.alt} widths={[640, 1000, 1400]} sizes="(max-width: 52rem) 100vw, 58vw" draggable="false" />
+      : <Placeholder label={`Design mockup: ${d.title}`} ratio={String(d.ratio)} />}
+  </div>
+  <div class="spread__text">
+    <h2 class="spread__title">{d.title}</h2>
+    <span class="spread__rule" aria-hidden="true"></span>
+    {d.caption && <p class="spread__cap">{d.caption}</p>}
+    <dl class="spec">
+      {d.client && <div><dt>Client</dt><dd>{d.client}</dd></div>}
+      {d.deliverables.length > 0 && <div><dt>Deliverables</dt><dd>{d.deliverables.join(' · ')}</dd></div>}
+      {d.year && <div><dt>Year</dt><dd>{d.year}</dd></div>}
+    </dl>
+  </div>
+</article>
+
+<style>
+  .spread {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(1.5rem, 0.5rem + 4vw, 5rem);
+    align-items: center;
+  }
+  .spread--flip .spread__plate { order: 2; }
+  .spread__plate { border-block: 1px solid var(--gold); padding-block: 6px; user-select: none; }
+  .spread__plate :global(img) { width: 100%; height: auto; }
+  .spread__text { display: grid; gap: var(--space-s); align-content: center; }
+  .spread__title { font-size: var(--step-2); }
+  .spread__rule { width: 3rem; height: 1px; background: var(--gold); }
+  .spread__cap { color: var(--forest-muted); max-width: 44ch; }
+  .spec { margin: var(--space-xs) 0 0; border-top: 1px solid var(--forest); }
+  .spec div { display: grid; grid-template-columns: 8rem 1fr; gap: var(--space-s); padding-block: 0.7rem; border-bottom: 1px solid rgb(16 47 39 / 0.18); }
+  .spec dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; padding-top: 0.15rem; }
+  .spec dd { margin: 0; }
+  @media (max-width: 52rem) {
+    .spread { grid-template-columns: 1fr; }
+    .spread--flip .spread__plate { order: 0; }
+    .spec div { grid-template-columns: 7rem 1fr; }
+  }
+</style>

@@ -59,4 +59,29 @@ const testimonials = defineCollection({
   }),
 });
 
-export const collections = { events, products, testimonials };
+const portfolio = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/portfolio' }),
+  schema: ({ image }) =>
+    z.object({
+      kind: z.enum(['photography', 'videography', 'design']),
+      title: z.string(),
+      image: image().optional(), // photo, video poster frame, or design mockup
+      alt: z.string().default(''),
+      caption: z.string().default(''),
+      tags: z.array(z.string()).default([]), // e.g. Shows, Portraits, Sale Horses, Barn & Brand
+      // Videography: paste a YouTube or Vimeo link
+      videoUrl: z.string().default(''),
+      duration: z.string().default(''), // e.g. "1:42"
+      // Design: the specification rows
+      client: z.string().default(''),
+      deliverables: z.array(z.string()).default([]),
+      year: z.number().optional(),
+      featured: z.boolean().default(false),
+      order: z.number().default(100),
+      // Only used for placeholders: the shape of the missing image (width / height)
+      ratio: z.number().default(1.5),
+      sample: z.boolean().default(false),
+    }),
+});
+
+export const collections = { events, products, testimonials, portfolio };

@@ -1,0 +1,46 @@
+---
+/** Portfolio page title plus the Photography · Videography · Design switch. */
+import Divider from './Divider.astro';
+interface Props { script: string; title: string; current?: 'photography' | 'videography' | 'design' }
+const { script, title, current } = Astro.props;
+const tabs = [
+  { id: 'photography', label: 'Photography', href: '/portfolio/photography' },
+  { id: 'videography', label: 'Videography', href: '/portfolio/videography' },
+  { id: 'design', label: 'Design', href: '/portfolio/design' },
+];
+---
+<header class="ph-head wrap">
+  <p class="script" aria-hidden="true">{script}</p>
+  <h1>{title}</h1>
+  <Divider />
+  <nav class="tabs" aria-label="Portfolio">
+    {tabs.map((t) => (
+      <a href={t.href} aria-current={current === t.id ? 'page' : undefined}>{t.label}</a>
+    ))}
+  </nav>
+</header>
+
+<style>
+  .ph-head { display: grid; justify-items: center; text-align: center; gap: var(--space-2xs); padding-block: var(--space-m) var(--space-m); }
+  .ph-head h1 { font-size: var(--step-3); }
+  .ph-head .script { font-size: var(--step-4); }
+  .script { color: var(--emerald); margin-bottom: -0.1em; }
+  .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 clamp(1rem, 0.5rem + 2vw, 2.5rem); margin-top: var(--space-2xs); }
+  .tabs a {
+    display: inline-block;
+    padding-block: 0.7rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--forest-muted);
+    border-bottom: 1px solid transparent;
+    transition: color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
+  }
+  .tabs a:hover { color: var(--forest); }
+  .tabs a[aria-current='page'] { color: var(--forest); border-bottom-color: var(--gold); }
+  @media (max-width: 30rem) {
+    .tabs a { font-size: 0.75rem; letter-spacing: 0.16em; }
+  }
+</style>
