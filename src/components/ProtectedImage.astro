@@ -1,0 +1,44 @@
+---
+/**
+ * A public preview photo with a light watermark, right-click and drag off.
+ * Note: this discourages copying but can't fully prevent it.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { site } from '../config/site';
+import Placeholder from './Placeholder.astro';
+
+interface Props { src?: ImageMetadata; alt: string; label?: string; ratio?: string }
+const { src, alt, label = 'Preview photo', ratio = '3 / 2' } = Astro.props;
+const { watermark, watermarkText } = site.protection;
+---
+<div class="protect" data-protect>
+  {src
+    ? <Image src={src} alt={alt} widths={[480, 800, 1200]} sizes="(max-width: 40rem) 92vw, (max-width: 68rem) 46vw, 31vw" draggable="false" />
+    : <Placeholder label={label} ratio={ratio} />}
+  {watermark && <span class="wm" aria-hidden="true">{watermarkText}</span>}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-protect]').forEach((el) => {
+    el.addEventListener('contextmenu', (e) => e.preventDefault());
+    el.addEventListener('dragstart', (e) => e.preventDefault());
+  });
+</script>
+
+<style>
+  .protect { position: relative; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  .protect :global(img) { width: 100%; height: auto; pointer-events: none; }
+  .wm {
+    position: absolute;
+    right: 0.9rem;
+    bottom: 0.75rem;
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgb(255 255 255 / 0.72);
+    text-shadow: 0 1px 2px rgb(16 47 39 / 0.55);
+    pointer-events: none;
+  }
+</style>

@@ -23,6 +23,8 @@ const events = defineCollection({
       galleryUrl: z.string().url().or(z.literal('')).default(''),
       official: z.boolean().default(false),
       divisions: z.array(z.string()).default([]),
+      // Web-size preview photos (about 2000px max). Full galleries live on Pixieset.
+      previews: z.array(image()).default([]),
       sample: z.boolean().default(false),
     }),
 });

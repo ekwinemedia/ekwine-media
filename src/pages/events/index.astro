@@ -1,0 +1,253 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ScheduleRow from '../../components/ScheduleRow.astro';
+import Divider from '../../components/Divider.astro';
+import Icon from '../../components/Icon.astro';
+import SignupBand from '../../components/SignupBand.astro';
+import { statusOf, type Ev, type Status } from '../../lib/events';
+import { site } from '../../config/site';
+
+const all = await getCollection('events');
+const by = (s: Status) => all.filter((e) => statusOf(e) === s);
+const asc = (a: Ev, b: Ev) => a.data.start.getTime() - b.data.start.getTime();
+const groups = [
+  { id: 'current', title: 'Current', empty: 'No shows running right now. Check the upcoming schedule below.', items: by('current').sort(asc) },
+  { id: 'upcoming', title: 'Upcoming', empty: 'New dates are added as they are confirmed.', items: by('upcoming').sort(asc) },
+  { id: 'past', title: 'Past', empty: 'Past shows will appear here.', items: by('past').sort((a, b) => -asc(a, b)) },
+];
+const years = [...new Set(all.map((e) => e.data.start.getUTCFullYear()))].sort((a, b) => b - a);
+const locations = [...new Set(all.map((e) => e.data.location))].sort();
+---
+<Base
+  title="Horse Show Photo Galleries & Events"
+  description={`Horse show photography by ${site.name}: current, upcoming and past shows in ${site.region}. Find your show and order photos.`}
+>
+  <header class="head wrap">
+    <p class="script" aria-hidden="true">Ringside</p>
+    <h1>Events</h1>
+    <Divider />
+    <p class="lede">Find your show, view previews and order your photos. Current shows are listed first.</p>
+  </header>
+
+  <div class="wrap">
+    <form class="filters" role="search" aria-label="Search events" data-filters>
+      <div class="field field--search">
+        <label for="q">Search</label>
+        <div class="input-wrap">
+          <input id="q" name="q" type="search" placeholder="Show name or venue" autocomplete="off" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="year">Year</label>
+        <select id="year" name="year">
+          <option value="">All years</option>
+          {years.map((y) => <option value={y}>{y}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="loc">Location</label>
+        <select id="loc" name="loc">
+          <option value="">All locations</option>
+          {locations.map((l) => <option value={l}>{l}</option>)}
+        </select>
+      </div>
+      <button type="reset" class="reset" hidden data-reset>Clear filters</button>
+    </form>
+
+    <nav class="jump" aria-label="Event groups">
+      {groups.map((g) => (
+        <a href={`#${g.id}`}>{g.title} <span class="count" data-count={g.id}>{g.items.length}</span></a>
+      ))}
+    </nav>
+    <p class="visually-hidden" aria-live="polite" data-status></p>
+  </div>
+
+  {groups.map((g) => (
+    <section class:list={['group', `group--${g.id}`, { 'on-dark': g.id === 'current' }]} id={g.id} aria-labelledby={`${g.id}-title`}>
+      <div class="wrap">
+        <div class="group__head">
+          <h2 id={`${g.id}-title`}>{g.title}</h2>
+          <span class="group__rule" aria-hidden="true"></span>
+        </div>
+        {g.items.length > 0 && (
+          <ul class="schedule" data-group={g.id}>
+            {g.items.map((e) => (
+              <li
+                data-event
+                data-name={`${e.data.name} ${e.data.organizer ?? ''} ${e.data.location}`.toLowerCase()}
+                data-year={e.data.start.getUTCFullYear()}
+                data-loc={e.data.location}
+              >
+                <ScheduleRow event={e} />
+              </li>
+            ))}
+          </ul>
+        )}
+        <p class="empty" data-empty={g.id} hidden={g.items.length > 0}>{g.empty}</p>
+      </div>
+    </section>
+  ))}
+
+  <SignupBand />
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-filters]');
+  const items = [...document.querySelectorAll<HTMLElement>('[data-event]')];
+  const empties = [...document.querySelectorAll<HTMLElement>('[data-empty]')];
+  const status = document.querySelector('[data-status]');
+  empties.forEach((p) => (p.dataset.original = p.textContent ?? ''));
+
+  if (form) {
+    const q = form.querySelector<HTMLInputElement>('#q')!;
+    const year = form.querySelector<HTMLSelectElement>('#year')!;
+    const loc = form.querySelector<HTMLSelectElement>('#loc')!;
+
+    const apply = () => {
+      const text = q.value.trim().toLowerCase();
+      const filtering = Boolean(text || year.value || loc.value);
+      const counts: Record<string, number> = {};
+      let shown = 0;
+      items.forEach((li) => {
+        const ok =
+          (!text || li.dataset.name!.includes(text)) &&
+          (!year.value || li.dataset.year === year.value) &&
+          (!loc.value || li.dataset.loc === loc.value);
+        li.hidden = !ok;
+        const g = (li.closest('[data-group]') as HTMLElement).dataset.group!;
+        counts[g] = (counts[g] ?? 0) + (ok ? 1 : 0);
+        if (ok) shown++;
+      });
+      document.querySelectorAll<HTMLElement>('[data-count]').forEach((c) => {
+        c.textContent = String(counts[c.dataset.count!] ?? 0);
+      });
+      empties.forEach((p) => {
+        const n = counts[p.dataset.empty!] ?? 0;
+        p.hidden = n > 0;
+        p.textContent = filtering ? 'No shows match your search here.' : p.dataset.original!;
+      });
+      const reset = form.querySelector<HTMLElement>('[data-reset]');
+      if (reset) reset.hidden = !filtering;
+      if (status) status.textContent = filtering ? `${shown} ${shown === 1 ? 'show' : 'shows'} found` : '';
+    };
+
+    form.addEventListener('input', apply);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    form.addEventListener('reset', () => setTimeout(apply));
+  }
+</script>
+
+<style>
+  .head { display: grid; justify-items: center; text-align: center; gap: var(--space-xs); padding-block: var(--space-l) var(--space-m); }
+  .head .script { color: var(--emerald); margin-bottom: -0.1em; }
+  .lede { max-width: 48ch; color: var(--forest-muted); }
+
+  /* Ruled filter bar */
+  .filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.4fr auto;
+    gap: var(--space-m);
+    align-items: end;
+    padding-block: var(--space-m);
+    border-block: 1px solid var(--forest);
+  }
+  .field { display: grid; gap: 0.3rem; min-width: 0; }
+  .field label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; }
+  .field input, .field select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.4rem 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--forest-muted); /* 5.09:1 field edge */
+    border-radius: 0;
+    color: var(--forest);
+    font: inherit;
+    caret-color: var(--emerald);
+    appearance: none;
+  }
+  .field select {
+    padding-right: 1.6rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23102F27' stroke-width='1.6'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.2rem center;
+    cursor: pointer;
+  }
+  .field input::placeholder { color: var(--forest-muted); opacity: 1; }
+  .field input:focus-visible, .field select:focus-visible { outline: none; border-bottom: 2px solid var(--emerald); }
+  .reset {
+    min-height: 2.75rem;
+    padding: 0 0.25rem;
+    background: none;
+    border: 0;
+    border-bottom: 1px solid var(--gold);
+    color: var(--forest);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .jump { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-l); padding-block: var(--space-s) var(--space-m); }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-block: 0.4rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .jump a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+  .count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.7rem;
+    height: 1.7rem;
+    padding-inline: 0.3rem;
+    background: var(--sage-tag);
+    color: var(--forest);
+    font-size: 0.75rem;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .group { padding-block: var(--space-l) var(--space-xl); }
+  .group--current { background: var(--emerald); }
+  .group--past { background: var(--ivory-deep); }
+  .group__head { display: flex; align-items: center; gap: var(--space-m); margin-bottom: var(--space-l); }
+  .group__head h2 { font-size: var(--step-2); flex: none; }
+  .group__rule { flex: 1; height: 1px; background: var(--gold); }
+
+  .schedule { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule, rgb(16 47 39 / 0.2)); }
+  .schedule > li[hidden] { display: none; }
+  .group--current {
+    --rule: rgb(242 235 221 / 0.28);
+    --row-hover: rgb(16 47 39 / 0.25); /* darkens, so text contrast rises */
+    --row-muted: var(--field-hint);
+    --row-accent: var(--ivory);
+  }
+  .empty { font-style: italic; font-family: var(--font-display); font-size: var(--step-1); color: inherit; opacity: 0.85; }
+  .group--current .empty { color: var(--ivory); opacity: 1; }
+  .group:not(.group--current) .empty { color: var(--forest-muted); opacity: 1; }
+
+  .reset[hidden] { display: none; }
+  @media (max-width: 48rem) {
+    .head { padding-block: var(--space-m) var(--space-m); gap: var(--space-xs); }
+    .lede { display: none; }
+    .filters { grid-template-columns: 1fr 1fr; gap: var(--space-s); padding-block: var(--space-s); }
+    .field--search { grid-column: 1 / -1; }
+    .field label { font-size: 0.6875rem; }
+    .reset { grid-column: 1 / -1; justify-self: start; min-height: 2.75rem; }
+    .jump { flex-wrap: nowrap; justify-content: space-between; gap: var(--space-2xs); padding-block: var(--space-xs) var(--space-s); }
+    .jump a { font-size: 0.6875rem; letter-spacing: 0.14em; gap: 0.4rem; }
+    .count { min-width: 1.5rem; height: 1.5rem; }
+    .group { padding-block: var(--space-l) var(--space-xl); }
+    .group__head { margin-bottom: var(--space-m); }
+  }
+</style>

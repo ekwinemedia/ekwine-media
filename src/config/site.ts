@@ -40,6 +40,14 @@ export const site = {
     loginUrl: 'https://ekwhitephotodesignllc.mypixieset.com',
   },
 
+  // ── Image protection (public preview photos) ────────────────
+  // A light text watermark over preview images, and right-click/drag turned off.
+  // This only discourages copying; it can't fully prevent it.
+  protection: {
+    watermark: true,
+    watermarkText: '© EKWINE Media',
+  },
+
   // ── Booking, contracts & invoices (Pixieset Studio Manager) ──
   booking: {
     provider: 'Pixieset Studio Manager',

@@ -140,6 +140,19 @@ typography:
     fontSize: "0.68rem"
     fontWeight: 500
     letterSpacing: "0.5em"
+  schedule-day:
+    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
+    fontSize: "clamp(1.5rem, 1.3rem + 0.9vw, 2.1rem)"
+    fontWeight: 500
+    lineHeight: 1.1
+    letterSpacing: "0.04em"
+    fontFeature: "lnum"
+  label-lg:
+    fontFamily: "Jost, Avenir Next, Futura, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0.24em"
 rounded:
   none: "0px"
 spacing:
@@ -163,6 +176,13 @@ components:
   button-primary-hover:
     backgroundColor: "{colors.forest}"
     textColor: "{colors.ivory}"
+  button-primary-lg:
+    backgroundColor: "{colors.emerald}"
+    textColor: "{colors.ivory}"
+    typography: "{typography.label-lg}"
+    rounded: "{rounded.none}"
+    padding: "0.85em 2.4em"
+    height: "3.5rem"
   button-book-now:
     backgroundColor: "{colors.antique-gold}"
     textColor: "{colors.forest}"
@@ -239,6 +259,36 @@ components:
     rounded: "{rounded.none}"
     padding: "0 1.1rem"
     height: "3.25rem"
+  schedule-row:
+    textColor: "{colors.forest}"
+    typography: "{typography.program-name}"
+    padding: "1.5rem 0"
+  schedule-row-on-emerald:
+    backgroundColor: "{colors.emerald}"
+    textColor: "{colors.ivory}"
+  count-chip:
+    backgroundColor: "{colors.sage-tag}"
+    textColor: "{colors.forest}"
+    typography: "{typography.tag}"
+    rounded: "{rounded.none}"
+    size: "1.7rem"
+  filter-field:
+    textColor: "{colors.forest}"
+    typography: "{typography.body}"
+    rounded: "{rounded.none}"
+    padding: "0.4rem 0"
+    height: "2.75rem"
+  notify-field:
+    textColor: "{colors.forest}"
+    typography: "{typography.body}"
+    rounded: "{rounded.none}"
+    padding: "0 1rem"
+    height: "3.25rem"
+  removal-note:
+    textColor: "{colors.forest}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.none}"
+    padding: "1.5rem 2.5rem"
   program-name:
     textColor: "{colors.forest}"
     typography: "{typography.program-name}"
@@ -322,7 +372,8 @@ Five owner-fixed brand colours (hexes are binding and never change) plus a small
 - **Headline** (Bodoni Moda 500, clamp(1.9rem → 3.1rem), 1.12, 0.16em, uppercase): section H2s, balanced wrap.
 - **Title Large** (Bodoni Moda 500, clamp(1.5rem → 2.1rem), 0.16em, uppercase): the three craft titles.
 - **Title** (Bodoni Moda 500, clamp(1.2rem → 1.45rem), 0.14em, uppercase): H3s.
-- **Program Name** (Bodoni Moda 500, clamp(1.1rem → 1.3rem), 1.25, 0.14em, uppercase): event card names.
+- **Program Name** (Bodoni Moda 500, clamp(1.1rem → 1.3rem), 1.25, 0.14em, uppercase): event card and schedule row names.
+- **Schedule Day** (Bodoni Moda 500, clamp(1.5rem → 2.1rem), lining numerals, 0.04em; 1.5rem below 52rem): the date column of schedule rows, over a 0.75rem tracked month and year.
 - **Product Name** (Bodoni Moda 500, 1.05rem at 0.12em; 0.95rem at 0.06em below 36rem, uppercase): shop cards.
 - **Menu Link** (Bodoni Moda 500, clamp(1.6rem → 2.2rem), 0.14em, uppercase): full-screen mobile menu.
 - **Wordmark** (Bodoni Moda 500 at 0.3em over a Jost 500 sub at 0.5em): header name clamp(1.25rem → 1.7rem) with a 0.6rem sub; footer name 2rem with a 0.68rem sub.
@@ -332,9 +383,9 @@ Five owner-fixed brand colours (hexes are binding and never change) plus a small
 - **Body** (Jost 400, clamp(1rem → 1.0625rem), 1.65): running text, measure 66ch; section intros cap at 52ch, craft text at 34ch.
 - **Small** (Jost, clamp(0.8rem → 0.86rem)): footer base line.
 - **Caption** (Jost 400, 0.9375rem): secondary and caption text: product price, testimonial detail, service-area line, plate caption size.
-- **Label** (Jost 600, 0.8125rem, 0.24em, uppercase): buttons and arrow links.
+- **Label** (Jost 600, 0.8125rem, 0.24em, uppercase): buttons, arrow links, jump links and the Clear-filters link. Large buttons step up to 0.875rem; at 30rem and below they return to 0.8125rem with tracking tightened to 0.14em.
 - **Nav** (Jost 500, 0.78rem, 0.22em, uppercase): masthead and dropdown links; call-bar cells use the same size at 600 and 0.2em.
-- **Tag** (Jost 600, 0.75rem, 0.18em, uppercase): program tags; footer column titles use the same size at 0.3em.
+- **Tag** (Jost 600, 0.75rem, 0.18em, uppercase): program tags; footer column titles use the same size at 0.3em; filter labels and small section headings (Divisions covered, Photo removal requests) use it at 0.2–0.24em.
 - **Micro Label** (Jost 600, 0.6875rem, 0.22em, uppercase): tracked caps status lines: the program card's "Official photographer" and the product "Coming soon" stamp.
 
 The small Jost steps (0.6875, 0.75, 0.78, 0.8125, 0.9375rem) are deliberate fixed sizes for tracked caps and captions, not stray values; new small text picks one of them.
@@ -355,10 +406,15 @@ A single centered column system: `.wrap` is `min(100% − 2 × gutter, 76rem)`, 
 - **Plates:** a true full-bleed figure between sections, 21:9 (4:3 below 48rem): 1px gold rule, 6px of ivory, the image edge to edge, 6px, 1px gold rule; the caption aligns to the wrap edge.
 - **Event programs:** four columns on emerald, two below 68rem, and below 36rem a horizontal scroll-snap row at 78% card width that bleeds to the screen edge.
 - **About:** 5fr / 6fr portrait and copy, stacking below 48rem.
+- **Events index:** a centered head (script, H1, lede), then the ruled filter bar (search 2fr, two selects 1fr and 1.4fr, Clear filters), jump links with count chips, then groups. Each group opens with a left-aligned group head (Bodoni caps H2 at the title-lg size and a gold rule filling the rest of the line). The current group sits on an emerald band, the past group on ivory deep. Inside each group the shows are a ruled schedule list.
+- **Event page:** a centered program-page header, a full-bleed cover plate (1px gold rules, 6px gaps, 21:9, 4:3 below 40rem), then a 1fr / 18rem body (write-up and division list, stacking below 60rem), an even 3:2 preview grid (3 columns, 2 below 40rem), the photo-removal note, and More shows on ivory deep (program cards in 3 / 2 / 1 columns).
 - **Footer:** 1.4fr + three columns, two below 60rem, one below 36rem.
 - Below 68rem the full-screen forest menu replaces both nav halves and the call bar is fixed to the bottom; the footer reserves 4.5rem for it.
 
-Breakpoints in use: 30rem, 36rem, 48rem, 60rem, 68rem.
+Breakpoints in use: 30rem, 36rem, 40rem, 48rem, 52rem, 60rem, 68rem.
+
+### Named Rules
+**The Schedule Not Thumbnails Rule.** The Events index lists shows as ruled schedule rows, never as image cards. Program cards remain for Home and More shows.
 
 ## Elevation & Depth
 
@@ -388,6 +444,7 @@ Tracked, uppercase, square, confident.
 - **Ivory:** ivory with forest text (12.14:1) for actions on emerald or forest bands ("Notify me"); hover goes to white.
 - **Ghost:** forest outline and text on light grounds; fills forest with ivory text on hover.
 - **Ghost Light:** 70% ivory outline and ivory text on dark bands ("View all events"); fills ivory with forest text on hover.
+- **Large:** `.btn--lg` is 3.5rem tall with 2.4em side padding at 0.875rem; at 30rem and below it uses 1.2em padding, 0.14em tracking and 0.8125rem so long labels fit. It is used for the event gallery action.
 - **Arrow Link:** label type with a 1px currentColor underline and a drawn arrow that slides 4px on hover ("Shop all", "My story"). The craft panels use the same link with a gold underline.
 - **Focus:** 2px solid square ring (no radius), 3px offset, emerald on light surfaces, ivory inside `.on-dark` bands.
 
@@ -425,6 +482,39 @@ The signature card: a show program on its cloth.
 ### Hero Slideshow
 - Full-bleed slides crossfading over 1.6s, each easing from 1.06 to 1 scale over 7.5s; forest scrim layer; ivory script word, display headline and the primary-on-photo button. Diamond dots and a round pause button; pauses on hover and focus; reduced motion shows the first slide only.
 
+### Schedule Row
+The show schedule printed at the back of a program.
+- **Grid:** date (7.5rem) | 4:3 thumb (8rem, desktop only) | name and venue | status | arrow (1.5rem), gap 1.5rem, 1.5rem vertical padding, 1px rule under each row and above the list.
+- **Contents:** the date in schedule-day Bodoni over a tracked month and year; a thumb with a 60% gold outline at 3px offset; the show name in program-name Bodoni caps; venue · organizer at 0.9375rem in muted forest; the status tag with an optional "Official photographer" micro label in emerald; a drawn arrow that slides 4px on hover.
+- **Hover:** a faint wash (forest 4% on light, ivory 6% on emerald).
+- **Context variables:** `--rule`, `--row-hover`, `--row-muted` and `--row-accent` switch the row for its band. On ivory: a 20% forest rule, muted forest secondary text, emerald accent. On emerald: a 28% ivory rule, field-hint secondary text, ivory accent.
+- **Below 52rem:** the thumb and arrow drop out, the date narrows to 5.5rem at 1.5rem, and the status wraps under the name, left-aligned.
+
+### Filter Bar
+- **Style:** a ruled band with 1px forest rules above and below. Fields are underline-only (transparent, no box, 0 radius, 2.75rem tall) with tracked caps labels at 0.75rem (0.6875rem on phones) and muted forest placeholders. Selects use a drawn forest chevron.
+- **Focus:** the underline thickens to 2px emerald.
+- **Clear filters:** a tracked caps text button with a gold underline, shown only while a filter is active.
+- **Jump links:** tracked caps links to each group, each with a count chip (sage tag tint, forest tabular numerals, 1.7rem square; 1.5rem on phones); hover adds a gold underline.
+
+### Program-Page Header
+- A centered stack: crumbs (0.8125rem, 0.08em, muted forest with forest links), status tag, Bodoni caps H1 (max 18ch), a 3.5rem gold rule, dates (Jost 500 at the title step) over venue in muted forest, an optional "Official photographer" line in emerald, then the action: a large primary gallery button, the inline notify form, or an archived note.
+
+### Inline Notify Form
+- A tracked caps label over a 1px forest box holding a borderless transparent field (3.25rem, muted forest placeholder, emerald caret) joined to an emerald primary button. Focus draws a 2px emerald outline inset 4px.
+
+### Division List
+- A small tracked heading over a 1px forest rule, then ruled rows (18% forest hairlines, 0.7rem padding) with each division in Bodoni caps at 1.05rem, 0.12em.
+
+### Section Head with Rule
+- A left-aligned Bodoni caps H2 at the title-lg size followed by a gold rule filling the rest of the line, with an optional arrow link at the end. It is used for event groups, Preview and More shows; centered section heads stay the default for Home.
+
+### Preview Grid and Protected Image
+- An even grid of previews all cropped to 3:2 so the rows line up: 3 columns with 1rem gaps, 2 columns with 0.5rem below 40rem.
+- Each preview carries a light watermark: Bodoni tracked caps at 0.875rem (0.6875rem on phones), white at 72% with a soft forest text shadow (`0 1px 2px rgb(16 47 39 / 0.55)`), set bottom-right, `aria-hidden`. Right-click, drag and selection are disabled. This only discourages copying; it cannot prevent it.
+
+### Photo Removal Note
+- A 1px 70% gold-outlined box (1.5rem × 2.5rem padding, 1.5rem on phones) with a small tracked heading and 0.9375rem text. It is the one place a gold box frames text.
+
 ### Testimonial Slider
 - Centered italic Bodoni quote with typographic quote marks, tracked caps name, muted detail line; square 2.75rem forest-outline prev/next buttons that fill forest on hover, and a tabular counter.
 
@@ -443,6 +533,8 @@ The signature card: a show program on its cloth.
 - **Do** keep corners square and lines at 1px.
 - **Do** meet WCAG AA on every pairing and add new pairings to the /styleguide contrast report.
 - **Do** keep tap targets at 2.75rem or larger and honour reduced motion.
+- **Do** list shows on the Events index as ruled schedule rows, and keep program cards for Home and More shows.
+- **Do** crop preview grids to one ratio (3:2) so the rows line up.
 
 ### Don't:
 - **Don't** set gold text on ivory (2.68:1) or emerald (2.62:1); gold on emerald is decoration only.
@@ -453,4 +545,5 @@ The signature card: a show program on its cloth.
 - **Don't** build the photographer-template grid of floating thumbnails or a dark-moody "luxury" splash page.
 - **Don't** round buttons, fields, cards or panels.
 - **Don't** add hard offset shadows or shadows at rest.
+- **Don't** use image cards on the Events index.
 - **Don't** invent testimonials, client names, publications or show credits; use a labelled placeholder.

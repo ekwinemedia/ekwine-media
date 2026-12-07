@@ -1,6 +1,6 @@
 # EKWINE Media website: progress
 
-_Last updated: 2026-12-07, end of Stage 2._
+_Last updated: 2026-12-07, end of Stage 3._
 
 ## How to preview
 1. Open Terminal (or VS Code's terminal) in `Documents/ekwine-media`.
@@ -32,15 +32,27 @@ _Last updated: 2026-12-07, end of Stage 2._
   - content files for events, products and testimonials, all clearly marked as samples
   - Home page text in `src/data/home.json`
   - a design review with every fix applied, and DESIGN.md
+- [x] **Stage 3, Events:**
+  - `/events` is a ruled show schedule grouped Current / Upcoming / Past, sorted automatically from the dates
+  - search by name, plus Year and Location filters
+  - each show has its own page at `/events/<file-name>`, e.g. `/events/winter-classic-2026`
+  - each show page has the program-style header and one big "View & Purchase Photos" button (it opens Pixieset)
+  - each show page also has: the divisions covered, a watermarked preview grid with right-click turned off (the page explains this only discourages copying), a photo-removal note for junior riders, "More shows", and search-engine event data
+  - upcoming shows have a "Notify me" email form at the top of their page
+  - design review: every fix applied (verdict: ship), and DESIGN.md updated
 
 ## Next
-- [ ] **Stage 3, Events:** the Upcoming / Current / Past views, search and filters, a page for each event with watermarked preview images, "View & Purchase Photos", and "Notify me".
 - [ ] Stage 4: Portfolio (grids, lightbox, video, design mockups)
 - [ ] Stage 5: Services & Booking, Client Galleries, About
 - [ ] Stage 6: Shop with the on/off switch
 - [ ] Stage 7: Legal pages, SEO, accessibility and image protection
 - [ ] Stage 8: Editing panel and README guides
 - [ ] Stage 9: Going live (GitHub, Netlify, DNS)
+
+## How to add an event (until the editing panel arrives in Stage 8)
+1. Copy a file in `src/content/events/` and rename it, e.g. `spring-classic-2027.md`. The file name becomes the web address.
+2. Change the name, the dates (YYYY-MM-DD), the location and the gallery link (leave `galleryUrl: ''` until the gallery is live).
+3. Delete the `sample: true` line. Delete the sample event files when you no longer need them.
 
 ## Needed from you (any time before launch)
 - [ ] Service region / area served
@@ -52,4 +64,5 @@ _Last updated: 2026-12-07, end of Stage 2._
 - [ ] Hero photos or video, portfolio images, headshot and bio
 - [ ] Testimonials and published-work credits (real ones only)
 - [ ] Old Pixieset page addresses to redirect
+- [ ] Your real show list (name, dates, venue, organizer, Pixieset gallery link, divisions) and cover or preview photos
 - [ ] GitHub account (Stage 9)

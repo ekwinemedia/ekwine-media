@@ -1,0 +1,261 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Placeholder from '../../components/Placeholder.astro';
+import ProtectedImage from '../../components/ProtectedImage.astro';
+import EventCard from '../../components/EventCard.astro';
+import Icon from '../../components/Icon.astro';
+import { statusOf, tagOf, dateRange, sortForHome, type Ev } from '../../lib/events';
+import { site } from '../../config/site';
+
+export async function getStaticPaths() {
+  const events = await getCollection('events');
+  return events.map((event) => ({ params: { id: event.id }, props: { event, all: events } }));
+}
+
+interface Props { event: Ev; all: Ev[] }
+const { event, all } = Astro.props;
+const d = event.data;
+const { Content } = await render(event);
+const status = statusOf(event);
+const tag = tagOf(event);
+const when = dateRange(d.start, d.end);
+const hasGallery = Boolean(d.galleryUrl);
+const previewSlots = d.previews.length ? d.previews : Array.from({ length: 6 }, () => undefined);
+const more = sortForHome(all.filter((e) => e.id !== event.id)).slice(0, 3);
+const year = d.start.getUTCFullYear();
+
+const description = `${d.name} ${year} horse show photos by ${site.name}. ${when} at ${d.location}.${hasGallery ? ' View and purchase your photos.' : ''}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: d.name,
+  startDate: d.start.toISOString().slice(0, 10),
+  endDate: (d.end ?? d.start).toISOString().slice(0, 10),
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  location: { '@type': 'Place', name: d.location, address: d.location },
+  ...(d.organizer ? { organizer: { '@type': 'Organization', name: d.organizer } } : {}),
+  ...(d.summary ? { description: d.summary } : {}),
+};
+---
+<Base title={`${d.name} ${year} Photos`} description={description} image={d.cover?.src}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+
+  <article>
+    <header class="ev-head wrap">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/events">Events</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{d.name}</span>
+      </nav>
+      <span class="tag">{tag}</span>
+      <h1>{d.name}</h1>
+      <span class="ev-rule" aria-hidden="true"></span>
+      <p class="ev-meta">
+        <time datetime={d.start.toISOString().slice(0, 10)}>{when}</time>
+        <span>{d.location}</span>
+        {d.organizer && <span>{d.organizer}</span>}
+      </p>
+      {d.official && <p class="official">Official photographer</p>}
+
+      <div class="ev-action">
+        {hasGallery ? (
+          <a class="btn btn--primary btn--lg" href={d.galleryUrl} target="_blank" rel="noopener">
+            View &amp; Purchase Photos <Icon name="external" size={16} />
+            <span class="visually-hidden">(opens the gallery in a new tab)</span>
+          </a>
+        ) : status === 'past' ? (
+          <p class="note">The gallery for this show is no longer online. <a href="/booking">Get in touch</a> about a specific photo.</p>
+        ) : (
+          <form class="notify" id="notify" name="event-notify" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="company">
+            <input type="hidden" name="form-name" value="event-notify" />
+            <input type="hidden" name="event" value={`${d.name} ${year}`} />
+            <p class="visually-hidden"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+            <label class="notify__label" for="notify-email">Email me when photos are live</label>
+            <div class="notify__row">
+              <input id="notify-email" class="notify__field" type="email" name="email" required autocomplete="email" placeholder="Your email address" />
+              <button class="btn btn--primary" type="submit">Notify me</button>
+            </div>
+          </form>
+        )}
+      </div>
+    </header>
+
+    <div class="cover">
+      {d.cover
+        ? <Image src={d.cover} alt={d.coverAlt} widths={[800, 1400, 2000]} sizes="100vw" class="cover__img" loading="eager" />
+        : <Placeholder label="Event cover photo, full width" ratio="21 / 9" class="cover__img" />}
+    </div>
+
+    <div class="wrap body">
+      <div class="prose writeup">
+        {d.summary && <p class="summary">{d.summary}</p>}
+        <Content />
+      </div>
+      {d.divisions.length > 0 && (
+        <aside class="classes" aria-labelledby="classes-title">
+          <h2 id="classes-title">Divisions covered</h2>
+          <ul>
+            {d.divisions.map((c) => <li>{c}</li>)}
+          </ul>
+        </aside>
+      )}
+    </div>
+
+    {status !== 'upcoming' && (
+      <section class="previews wrap" aria-labelledby="prev-title">
+        <div class="sec-head">
+          <h2 id="prev-title">Preview</h2>
+          <span class="sec-rule" aria-hidden="true"></span>
+        </div>
+        <ul class="pgrid">
+          {previewSlots.map((img, i) => (
+            <li><ProtectedImage src={img} alt={`Preview photo ${i + 1} from ${d.name}`} label={`Preview photo ${i + 1}`} ratio="3 / 2" /></li>
+          ))}
+        </ul>
+        <p class="fine">
+          Previews are low-resolution and watermarked. Right-click saving is turned off, which discourages copying but can't fully prevent it.
+          {hasGallery && <> Full-resolution photos and prints are in the <a href={d.galleryUrl} target="_blank" rel="noopener">gallery</a>.</>}
+        </p>
+        {hasGallery && (
+          <div class="center">
+            <a class="btn btn--primary btn--lg" href={d.galleryUrl} target="_blank" rel="noopener">
+              View &amp; Purchase Photos <Icon name="external" size={16} />
+              <span class="visually-hidden">(opens the gallery in a new tab)</span>
+            </a>
+          </div>
+        )}
+      </section>
+    )}
+
+    <aside class="removal wrap" aria-labelledby="removal-title">
+      <h2 id="removal-title">Photo removal requests</h2>
+      <p>
+        If you'd like a photo of you, your child or your horse taken out of a public gallery, email{' '}
+        <a href={`mailto:${site.email}?subject=${encodeURIComponent(`Photo removal: ${d.name} ${year}`)}`}>{site.email}</a>{' '}
+        with the show and photo number. Requests for junior riders are handled first.
+      </p>
+    </aside>
+  </article>
+
+  {more.length > 0 && (
+    <section class="more" aria-labelledby="more-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="more-title">More shows</h2>
+          <span class="sec-rule" aria-hidden="true"></span>
+          <a class="link-arrow" href="/events">All events <Icon name="arrow" size={16} /></a>
+        </div>
+        <ul class="more__grid">
+          {more.map((e) => <li><EventCard event={e} /></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .ev-head { display: grid; justify-items: center; text-align: center; gap: var(--space-s); padding-block: var(--space-l) var(--space-xl); }
+  .crumbs { display: flex; gap: 0.6rem; font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--forest-muted); margin-bottom: var(--space-s); }
+  .crumbs a { color: var(--forest); }
+  h1 { font-size: var(--step-4); max-width: 18ch; }
+  .ev-rule { width: 3.5rem; height: 1px; background: var(--gold); }
+  .ev-meta { display: grid; gap: 0.15rem; }
+  .ev-meta time { font-weight: 500; font-size: var(--step-1); letter-spacing: 0.03em; }
+  .ev-meta span { color: var(--forest-muted); }
+  .official { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--emerald); }
+  .ev-action { margin-top: var(--space-s); }
+  .note { color: var(--forest-muted); max-width: 44ch; }
+
+  .cover { border-block: 1px solid var(--gold); padding-block: 6px; }
+  .cover :global(.cover__img) { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    gap: var(--space-xl);
+    padding-block: var(--space-xl);
+    align-items: start;
+  }
+  .summary { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); line-height: 1.45; margin-bottom: var(--space-s); }
+
+  /* Class list, ruled like a program */
+  .classes h2 { font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.24em; padding-bottom: var(--space-xs); border-bottom: 1px solid var(--forest); }
+  .classes ul { list-style: none; margin: 0; padding: 0; }
+  .classes li {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgb(16 47 39 / 0.18);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .sec-head { display: flex; align-items: center; gap: var(--space-m); margin-bottom: var(--space-l); }
+  .sec-head h2 { font-size: var(--step-2); flex: none; }
+  .sec-rule { flex: 1; height: 1px; background: var(--gold); }
+
+  .previews { padding-block: var(--space-l) var(--space-xl); }
+  /* Even tiles: every preview is cropped to 3:2 so rows line up */
+  .pgrid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-s);
+  }
+  .pgrid :global(img), .pgrid :global(.ph) { aspect-ratio: 3 / 2; object-fit: cover; }
+  @media (max-width: 40rem) {
+    .pgrid { grid-template-columns: 1fr 1fr; gap: var(--space-2xs); }
+    .pgrid :global(.ph__label) { font-size: 0.6875rem; letter-spacing: 0.12em; padding: 0.3em 0.5em; }
+    .pgrid :global(.wm) { font-size: 0.6875rem; right: 0.5rem; bottom: 0.4rem; letter-spacing: 0.16em; }
+  }
+
+  /* Inline notify form (upcoming shows) */
+  .notify { display: grid; gap: var(--space-2xs); width: min(100%, 30rem); text-align: left; }
+  .notify__label { text-wrap: balance; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+  .notify__row { display: flex; border: 1px solid var(--forest); }
+  .notify__field {
+    flex: 1;
+    min-width: 0;
+    min-height: 3.25rem;
+    padding: 0 1rem;
+    background: transparent;
+    border: 0;
+    color: var(--forest);
+    font: inherit;
+    caret-color: var(--emerald);
+  }
+  .notify__field::placeholder { color: var(--forest-muted); opacity: 1; }
+  .notify__field:focus-visible { outline: 2px solid var(--emerald); outline-offset: -4px; }
+  .notify .btn { min-height: 3.25rem; flex: none; }
+  .fine { margin-top: var(--space-m); font-size: 0.9375rem; color: var(--forest-muted); max-width: 70ch; }
+  .center { display: flex; justify-content: center; margin-top: var(--space-l); }
+
+  .removal {
+    margin-bottom: var(--space-2xl);
+    padding: var(--space-m) var(--space-l);
+    border: 1px solid rgb(176 138 79 / 0.7);
+    max-width: calc(var(--wrap) - 0rem);
+  }
+  .removal h2 { font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.24em; margin-bottom: var(--space-2xs); }
+  .removal p { font-size: 0.9375rem; max-width: 80ch; }
+
+  .more { background: var(--ivory-deep); padding-block: var(--space-xl) var(--space-2xl); }
+  .more__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-m); }
+  .more :global(.program__link) { box-shadow: 0 0 0 1px rgb(16 47 39 / 0.12); --focus: var(--emerald); }
+
+  @media (max-width: 60rem) {
+    .body { grid-template-columns: 1fr; }
+    .more__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 40rem) {
+    .more__grid { grid-template-columns: 1fr; }
+    .removal { padding: var(--space-m); }
+    .cover :global(.cover__img) { aspect-ratio: 4 / 3; }
+    .sec-head { flex-wrap: wrap; }
+  }
+</style>

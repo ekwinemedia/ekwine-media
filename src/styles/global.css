@@ -300,3 +300,9 @@ main:focus { outline: none; }
 /* Ivory button for emerald/forest bands: forest text 12.14:1 */
 .btn--ivory { background: var(--ivory); color: var(--forest); }
 .btn--ivory:hover { background: var(--paper); }
+
+/* Large action button: tighter tracking on phones so the label fits one line */
+.btn--lg { min-height: 3.5rem; padding-inline: 2.4em; font-size: 0.875rem; }
+@media (max-width: 30rem) {
+  .btn--lg { padding-inline: 1.2em; letter-spacing: 0.14em; font-size: 0.8125rem; }
+}
