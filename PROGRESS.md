@@ -102,6 +102,7 @@ _Last updated: 2026-12-08, Stage 8 (editing panel)._
 
 ## Next
 - [ ] Stage 9: Going live (GitHub, Netlify, DNS). Prepared: **[LAUNCH.md](LAUNCH.md)** has the step-by-step for GoDaddy + Zoho; `netlify.toml` (build settings) and the daily rebuild (`.github/workflows/daily-rebuild.yml`) are in place. Domain is at GoDaddy and stays there; only the website A and `www` records change, and the Zoho email records stay as they are
+- [x] **Link check:** every link, image and #jump link on all 27 pages checked (`npm run check-links`). Fixed: shop collection links from product pages (now `/shop/#prints` etc., and they also work when the shop is already open); bare instagram.com / facebook.com links are hidden until real profile links are entered. Still to do by you: a real phone number (Call and Text links use the 555 placeholder), and click the Pixieset link once (it blocks automated checks)
 
 ## How to add an event by hand (the editing panel does this for you; see EDITING-GUIDE.md)
 1. Copy a file in `src/content/events/` and rename it, e.g. `spring-classic-2027.md`. The file name becomes the web address.

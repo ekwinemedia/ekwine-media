@@ -16,6 +16,7 @@ The website for EKWINE Media (EK White Photo Design LLC): equine photography, fi
 | `npm run dev` | Preview at http://localhost:4321 |
 | `npm run build` | Build the site into `dist/` |
 | `npm run preview` | Preview the built site |
+| `npm run check-links` | After a build: check every link, image and #jump link; lists outside links to click by hand |
 
 ## Where things live
 

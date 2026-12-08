@@ -82,8 +82,10 @@ const groups = collectionOrder
       show(slug);
       history.replaceState(null, '', slug === 'all' ? location.pathname : `#${slug}`);
     }));
-    // Links like /shop#prints (from a product page) open on that collection
+    // Links like /shop/#prints (from a product page) open on that collection,
+    // including when the shop page is already open
     show(location.hash.slice(1) || 'all');
+    addEventListener('hashchange', () => show(location.hash.slice(1) || 'all'));
   });
 </script>
 

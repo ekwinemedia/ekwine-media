@@ -27,7 +27,7 @@ const ext = (item: object) => ('external' in item && item.external ? { target: '
 ---
 <header class="mast" data-mast>
   <div class="mast__top">
-    <ul class="mast__social" aria-label="Social">
+    <ul class="mast__social" aria-label={socials.length ? "Social" : undefined}>
       {socials.map(([icon, label, url]) => (
         <li><a href={url} target="_blank" rel="noopener" aria-label={`${label} (opens in a new tab)`}><Icon name={icon} size={18} /></a></li>
       ))}

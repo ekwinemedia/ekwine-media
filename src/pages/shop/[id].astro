@@ -55,7 +55,7 @@ const jsonLd = p.sample ? null : {
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/shop">Shop</a>
         <span aria-hidden="true">/</span>
-        <a href={`/shop#${collectionSlug(p.collection)}`}>{p.collection}</a>
+        <a href={`/shop/#${collectionSlug(p.collection)}`}>{p.collection}</a>
       </nav>
       <h1>{p.name}</h1>
       <p class="pd__price">{priceLabel(product)}</p>

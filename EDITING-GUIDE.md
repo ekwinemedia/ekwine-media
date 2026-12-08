@@ -58,6 +58,9 @@ Open the show, paste the Pixieset link into **Pixieset gallery link**, add a few
 ### Remove the sample content
 Every placeholder show, product, portfolio piece and testimonial has **Sample** switched on. Delete each one once your real content is in (open it, then **Delete**).
 
+### Add your social links
+**Settings → Contact, links & switches → Social links.** Paste the full address of your profile, e.g. `https://instagram.com/yourname`. The icon appears in the header and footer once it's a real profile link; a bare `instagram.com` is ignored.
+
 ## Tips
 - **Describe every photo.** Each photo has a description field. Write one plain sentence about what's in the photo.
 - **Photo sizes:** about 2400px wide for page photos, about 2000px for previews and portfolio. Bigger files are fine; the site resizes them.

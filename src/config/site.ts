@@ -8,6 +8,16 @@ import settings from '../data/settings.json';
 
 const s = settings;
 
+/** A social link only counts once it points at a profile (e.g.
+ *  instagram.com/ekwinemedia), not the bare site, so unfinished links
+ *  never show as icons. */
+const isProfile = (url: string) => {
+  try { return new URL(url).pathname.replace(/\/+$/, '').length > 0; } catch { return false; }
+};
+const social = Object.fromEntries(
+  Object.entries(s.social).map(([k, url]) => [k, isProfile(url) ? url : '']),
+) as typeof s.social;
+
 export const site = {
   // ── Brand (fixed) ────────────────────────────────────────────
   name: 'EKWINE Media',
@@ -17,7 +27,7 @@ export const site = {
 
   // ── From settings.json ──────────────────────────────────────
   ...s.contact,
-  social: s.social,
+  social,
   galleries: s.galleries,
   protection: s.protection,
   booking: { provider: 'Pixieset Studio Manager', ...s.booking },

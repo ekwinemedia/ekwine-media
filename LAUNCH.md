@@ -69,4 +69,5 @@ The rebuild runs every morning (`.github/workflows/daily-rebuild.yml`). To test 
 - [ ] Fill in the three policy pages and switch off **Draft**
 - [ ] Old Pixieset addresses in `public/_redirects`, so old links still work
 - [ ] Submit `https://ekwinemedia.com/sitemap.xml` in Google Search Console (optional, helps Google find the site)
+- [ ] Run `npm run build` then `npm run check-links` (or ask Claude), and click the outside links it lists
 - [ ] Send a test inquiry from your phone and check it arrives
