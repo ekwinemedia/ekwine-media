@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T22:26:55+00:00",
+  "generatedAt": "2026-12-08T00:37:40+00:00",
   "title": "Design System: EKWINE Media",
   "extensions": {
     "colorMeta": {
@@ -66,7 +66,7 @@
       },
       "antique-gold": {
         "role": "secondary",
-        "displayName": "Antique Gold Foil",
+        "displayName": "Antique Gold",
         "canonical": "oklch(65.7% 0.090 77.2)",
         "tonalRamp": [
           "#160700",
@@ -77,6 +77,21 @@
           "#C39E67",
           "#E5C392",
           "#FFEABD"
+        ]
+      },
+      "gold-lit": {
+        "role": "secondary",
+        "displayName": "Gold Lit",
+        "canonical": "oklch(71.5% 0.088 77.2)",
+        "tonalRamp": [
+          "#150800",
+          "#332102",
+          "#543D18",
+          "#785C30",
+          "#9D7C49",
+          "#C49E64",
+          "#E6C38F",
+          "#FFE9BB"
         ]
       },
       "sage-tag": {
@@ -92,6 +107,36 @@
           "#95AC98",
           "#BBD0BD",
           "#E2F4E4"
+        ]
+      },
+      "ivory-deep": {
+        "role": "neutral",
+        "displayName": "Ivory Deep",
+        "canonical": "oklch(90.9% 0.026 84.6)",
+        "tonalRamp": [
+          "#0D0B07",
+          "#27251F",
+          "#45423A",
+          "#656157",
+          "#888276",
+          "#ABA496",
+          "#D0C8B8",
+          "#F6EEDC"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0C0B08",
+          "#272521",
+          "#44423C",
+          "#64615A",
+          "#868279",
+          "#AAA49A",
+          "#CFC8BC",
+          "#F5EEE0"
         ]
       },
       "forest-muted": {
@@ -124,49 +169,19 @@
           "#EEF0E5"
         ]
       },
-      "ivory-deep": {
+      "field-hint": {
         "role": "neutral",
-        "displayName": "Ivory Deep",
-        "canonical": "oklch(90.9% 0.026 84.6)",
+        "displayName": "Field Hint",
+        "canonical": "#C6CEBE",
         "tonalRamp": [
-          "#0D0B07",
-          "#27251F",
-          "#45423A",
-          "#656157",
-          "#888276",
-          "#ABA496",
-          "#D0C8B8",
-          "#F6EEDC"
-        ]
-      },
-      "placeholder-stone": {
-        "role": "neutral",
-        "displayName": "Placeholder Stone",
-        "canonical": "oklch(84.3% 0.013 86.8)",
-        "tonalRamp": [
-          "#0C0B09",
-          "#262522",
-          "#44423D",
-          "#63615C",
-          "#85827B",
-          "#A8A59D",
-          "#CDC9C0",
-          "#F2EEE6"
-        ]
-      },
-      "gold-lit": {
-        "role": "secondary",
-        "displayName": "Gold Lit",
-        "canonical": "oklch(71.5% 0.088 77.2)",
-        "tonalRamp": [
-          "#150800",
-          "#332102",
-          "#543D18",
-          "#785C30",
-          "#9D7C49",
-          "#C49E64",
-          "#E6C38F",
-          "#FFE9BB"
+          "#060E07",
+          "#1D281F",
+          "#38463A",
+          "#556757",
+          "#748977",
+          "#95AC98",
+          "#BBD0BD",
+          "#E2F4E4"
         ]
       },
       "forest-scrim": {
@@ -184,34 +199,19 @@
           "#E4F2ED"
         ]
       },
-      "paper": {
+      "placeholder-stone": {
         "role": "neutral",
-        "displayName": "Paper",
-        "canonical": "#FFFFFF",
+        "displayName": "Placeholder Stone",
+        "canonical": "oklch(84.3% 0.013 86.8)",
         "tonalRamp": [
-          "#0C0B08",
-          "#272521",
-          "#44423C",
-          "#64615A",
-          "#868279",
-          "#AAA49A",
-          "#CFC8BC",
-          "#F5EEE0"
-        ]
-      },
-      "field-hint": {
-        "role": "neutral",
-        "displayName": "Field Hint",
-        "canonical": "#C6CEBE",
-        "tonalRamp": [
-          "#060E07",
-          "#1D281F",
-          "#38463A",
-          "#556757",
-          "#748977",
-          "#95AC98",
-          "#BBD0BD",
-          "#E2F4E4"
+          "#0C0B09",
+          "#262522",
+          "#44423D",
+          "#63615C",
+          "#85827B",
+          "#A8A59D",
+          "#CDC9C0",
+          "#F2EEE6"
         ]
       },
       "alert": {
@@ -231,160 +231,135 @@
       }
     },
     "typographyMeta": {
+      "masthead": {
+        "displayName": "Masthead",
+        "purpose": "EKWINE on the ivory masthead."
+      },
       "display": {
         "displayName": "Display",
-        "purpose": "Page H1 and hero headline, max 15ch."
+        "purpose": "Largest department heads in capitals (In this issue)."
+      },
+      "display-italic": {
+        "displayName": "Display Italic",
+        "purpose": "Italic mixed-case department head (Photo galleries)."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section H2s."
+        "purpose": "Spread titles in capitals (feature)."
       },
-      "title-lg": {
-        "displayName": "Title Lg",
-        "purpose": "Craft panel titles."
+      "headline-italic": {
+        "displayName": "Headline Italic",
+        "purpose": "Italic mixed-case spread title (From the shop)."
+      },
+      "headline-sentence": {
+        "displayName": "Headline Sentence",
+        "purpose": "Sentence-case head for direct asks (sign-up band)."
+      },
+      "cover-line": {
+        "displayName": "Cover Line",
+        "purpose": "Cover lines over the cover scrim."
+      },
+      "contents-title": {
+        "displayName": "Contents Title",
+        "purpose": "Departments in the contents list."
+      },
+      "issue-line": {
+        "displayName": "Issue Line",
+        "purpose": "The cover H1."
+      },
+      "cover-name": {
+        "displayName": "Cover Name",
+        "purpose": "Show names on show covers."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "H3s, program and product names."
+        "purpose": "H3s and product names."
       },
-      "quote": {
-        "displayName": "Quote",
-        "purpose": "Testimonials and plate captions, italic."
+      "spine": {
+        "displayName": "Spine",
+        "purpose": "Vertical department label on the feature."
+      },
+      "pull-quote": {
+        "displayName": "Pull Quote",
+        "purpose": "Home testimonial."
+      },
+      "folio": {
+        "displayName": "Folio",
+        "purpose": "Gold-on-forest season folio."
+      },
+      "drop-cap": {
+        "displayName": "Drop Cap",
+        "purpose": "First letter of the feature text."
       },
       "script": {
         "displayName": "Script",
-        "purpose": "One Pinyon word above a section title; never more than one per section."
+        "purpose": "One Pinyon word per spread."
+      },
+      "script-cover": {
+        "displayName": "Script Cover",
+        "purpose": "The cover script word."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Contents deck."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text, 66ch measure."
+        "purpose": "Running text."
+      },
+      "long-read": {
+        "displayName": "Long Read",
+        "purpose": "Feature text."
+      },
+      "deck": {
+        "displayName": "Deck",
+        "purpose": "Cover-line decks and arrow links."
       },
       "small": {
         "displayName": "Small",
         "purpose": "Footer base line."
       },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Buttons and arrow links (0.8125rem)."
+      "button": {
+        "displayName": "Button",
+        "purpose": "All buttons."
       },
       "nav": {
         "displayName": "Nav",
-        "purpose": "Masthead and dropdown links (0.78rem)."
+        "purpose": "Masthead and slim bar links."
       },
       "tag": {
         "displayName": "Tag",
-        "purpose": "Program tags and footer column titles (0.75rem)."
+        "purpose": "Event tags."
       },
-      "micro-label": {
-        "displayName": "Micro Label",
-        "purpose": "0.6875rem tracked caps: Official photographer, Coming soon."
+      "call-bar": {
+        "displayName": "Call Bar",
+        "purpose": "Phone call bar cells."
       },
-      "caption": {
-        "displayName": "Caption",
-        "purpose": "0.9375rem secondary and caption text."
-      },
-      "program-name": {
-        "displayName": "Program Name",
-        "purpose": "Event card names."
-      },
-      "product-name": {
-        "displayName": "Product Name",
-        "purpose": "Shop card names."
-      },
-      "product-name-phone": {
-        "displayName": "Product Name Phone",
-        "purpose": "Shop card names below 36rem."
-      },
-      "menu-link": {
-        "displayName": "Menu Link",
-        "purpose": "Full-screen mobile menu links."
-      },
-      "plate-number": {
-        "displayName": "Plate Number",
-        "purpose": "Plate I catalogue number."
-      },
-      "wordmark-header": {
-        "displayName": "Wordmark Header",
-        "purpose": "Header wordmark name."
-      },
-      "wordmark-header-sub": {
-        "displayName": "Wordmark Header Sub",
-        "purpose": "Header wordmark MEDIA line."
-      },
-      "wordmark-footer": {
-        "displayName": "Wordmark Footer",
-        "purpose": "Footer wordmark name."
-      },
-      "wordmark-footer-sub": {
-        "displayName": "Wordmark Footer Sub",
-        "purpose": "Footer wordmark MEDIA line."
-      },
-      "schedule-day": {
-        "displayName": "Schedule Day",
-        "purpose": "Schedule row date column, lining numerals."
-      },
-      "label-lg": {
-        "displayName": "Label Lg",
-        "purpose": "Large button label (.btn--lg)."
-      },
-      "numeral": {
-        "displayName": "Numeral",
-        "purpose": "Booking and gallery step numbers; the Rather talk? phone number at 0.04em."
-      },
-      "step-title": {
-        "displayName": "Step Title",
-        "purpose": "Titles of booking and gallery steps."
-      },
-      "price": {
-        "displayName": "Price",
-        "purpose": "Prize-list prices at the end of dotted gold leaders."
-      },
-      "drop-cap": {
-        "displayName": "Drop Cap",
-        "purpose": "Emerald first letter of the About story."
-      },
-      "field-label": {
-        "displayName": "Field Label",
-        "purpose": "Entry-blank field labels; the optional marker is Jost 400 at 0.08em, plain case, muted forest."
-      },
-      "question": {
-        "displayName": "Question",
-        "purpose": "FAQ disclosure questions."
-      },
-      "long-read": {
-        "displayName": "Long Read",
-        "purpose": "The About story, measure 66ch."
-      },
-      "venue": {
-        "displayName": "Venue",
-        "purpose": "The About service-area line, gold middle-dot separators."
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Product Coming soon stamp."
       }
     },
     "shadows": [
       {
-        "name": "masthead-scrolled",
+        "name": "slim-bar",
         "value": "0 10px 28px -18px rgb(16 47 39 / 0.85)",
-        "purpose": "Masthead after 8px of scroll."
+        "purpose": "Slim emerald bar while shown."
       },
       {
         "name": "dropdown",
         "value": "0 18px 40px -20px rgb(16 47 39 / 0.6)",
-        "purpose": "Ivory submenu panel."
+        "purpose": "White dropdown panel."
       },
       {
-        "name": "program-rest",
-        "value": "0 1px 0 rgb(16 47 39 / 0.08)",
-        "purpose": "Program card baseline at rest."
-      },
-      {
-        "name": "program-hover",
-        "value": "0 22px 40px -26px rgb(16 47 39 / 0.9)",
-        "purpose": "Program card hover, with a 4px lift."
+        "name": "show-cover-hover",
+        "value": "0 24px 40px -24px rgb(8 24 20 / 0.75)",
+        "purpose": "Show cover hover, with a 6px lift."
       },
       {
         "name": "book-now-hover",
         "value": "0 6px 18px -8px rgb(16 47 39 / 0.55)",
-        "purpose": "Gold Book Now hover."
+        "purpose": "Book Now hover."
       }
     ],
     "motion": [
@@ -394,44 +369,54 @@
         "purpose": "The one easing for every transition."
       },
       {
-        "name": "state",
-        "value": "0.2s–0.25s",
-        "purpose": "Colour, border and background state changes."
+        "name": "cover-entrance",
+        "value": "opacity 0 + translateY(18px) -> none; 1s / 1.1s; delay i*130ms + 300ms",
+        "purpose": "The only entrance: script word, cover lines, button, issue line and controls rise in order."
       },
       {
-        "name": "reveal",
-        "value": "0.3s–0.45s",
-        "purpose": "Underline draws, card lift, dropdown, mobile menu top-down clip reveal."
+        "name": "cover-settle",
+        "value": "scale 1.06 -> 1 over 9s cubic-bezier(0.25, 0.1, 0.25, 1); 1.8s crossfade every 7s",
+        "purpose": "Cover slideshow."
       },
       {
-        "name": "image-zoom",
-        "value": "0.8s–0.9s",
-        "purpose": "Image scale 1.03–1.04 on card and craft hover."
+        "name": "unveil",
+        "value": "clip-path inset(12% 0 0 0) -> inset(0) 1.4s; inner scale 1.08 -> 1 1.8s; triggers at -12% bottom root margin",
+        "purpose": "data-unveil photographs (contents frame, feature photo)."
       },
       {
-        "name": "hero-crossfade",
-        "value": "1.6s",
-        "purpose": "Slide crossfade; slides advance every 6s."
+        "name": "parallax",
+        "value": "translateY(-5%) -> translateY(5%), animation-timeline: view(), photo inset -8%",
+        "purpose": "Feature photograph drift."
       },
       {
-        "name": "viewer-fade",
-        "value": "0.35s",
-        "purpose": "Gallery viewer fade-in."
+        "name": "contents-swap",
+        "value": "opacity 0.7s + scale 1.04 -> 1 1.2s; title translateX(10px) 0.55s",
+        "purpose": "Contents list hover/focus photo swap."
       },
       {
-        "name": "hero-settle",
-        "value": "7.5s linear",
-        "purpose": "Active slide eases from scale 1.06 to 1."
+        "name": "drag-scroll",
+        "value": "pointer drag on mouse, snap released while dragging; arrows scroll one cover smoothly",
+        "purpose": "Show cover track."
+      },
+      {
+        "name": "slim-bar",
+        "value": "translateY(-105%) -> 0, 0.55s",
+        "purpose": "Slim bar slides in when the masthead leaves the screen."
+      },
+      {
+        "name": "view-transition",
+        "value": "root crossfade 0.45s",
+        "purpose": "Cross-document page transitions."
+      },
+      {
+        "name": "menu",
+        "value": "clip-path inset(0 0 100% 0) -> inset(0), 0.45s",
+        "purpose": "Mobile menu opens top-down."
       },
       {
         "name": "reduced-motion",
-        "value": "0.01ms",
-        "purpose": "All animation and transition collapsed; hero shows the first slide only."
-      },
-      {
-        "name": "disclosure-turn",
-        "value": "0.35s rotate 180deg + 0.25s stroke fade",
-        "purpose": "FAQ plus icon turns and loses its vertical stroke to become a minus."
+        "value": "all animation, transition and view transitions off; slideshow paused",
+        "purpose": "prefers-reduced-motion: reduce."
       }
     ],
     "breakpoints": [
@@ -444,20 +429,8 @@
         "value": "36rem"
       },
       {
-        "name": "grid-sm",
-        "value": "40rem"
-      },
-      {
         "name": "md",
-        "value": "48rem"
-      },
-      {
-        "name": "row",
         "value": "52rem"
-      },
-      {
-        "name": "film",
-        "value": "60rem (min-width)"
       },
       {
         "name": "footer",
@@ -466,6 +439,10 @@
       {
         "name": "lg",
         "value": "68rem"
+      },
+      {
+        "name": "short",
+        "value": "max-height 56rem"
       }
     ]
   },
@@ -474,247 +451,144 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Emerald with ivory text; every main action that is not Book Now.",
-      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Book a Session</a>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:3rem;padding:.85em 1.9em;border:1px solid transparent;border-radius:0;font-family:var(--font-body,'Jost',sans-serif);font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;line-height:1.2;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1),border-color .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1);} .ds-btn-primary{background:#185844;color:#F2EBDD;} .ds-btn-primary:hover{background:#102F27;} .ds-btn:focus-visible{outline:2px solid #185844;outline-offset:3px;}"
+      "description": "Main action: emerald with ivory text; hover deepens to forest.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Book a Session</a>",
+      "css": ".ds-btn-primary{font-family: Karla, 'Helvetica Neue', Arial, sans-serif; display:inline-flex; align-items:center; justify-content:center; min-height:3rem; padding:0.85em 1.9em; border:1px solid transparent; border-radius:0; font-size:0.8125rem; font-weight:600; letter-spacing:0.24em; text-transform:uppercase; text-decoration:none; cursor:pointer; transition: background-color .25s cubic-bezier(0.16,1,0.3,1), color .25s, box-shadow .25s; background:#185844; color:#F2EBDD;} .ds-btn-primary:hover{background:#102F27;} .ds-btn-primary:focus-visible{ outline:2px solid #185844; outline-offset:3px;}"
     },
     {
       "name": "Book Now Button",
       "kind": "button",
       "refersTo": "button-book-now",
-      "description": "The only gold fill: header, phone call bar and mobile menu Book Now.",
-      "html": "<div class=\"ds-band\"><a class=\"ds-btn ds-btn-gold\" href=\"#\">Book Now</a></div>",
-      "css": ".ds-band{background:#185844;padding:24px;}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:3rem;padding:.85em 1.9em;border:1px solid transparent;border-radius:0;font-family:var(--font-body,'Jost',sans-serif);font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;line-height:1.2;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1),border-color .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1);} .ds-btn-gold{background:#B08A4F;color:#102F27;} .ds-btn-gold:hover{background:var(--gold-lit,#C29C62);box-shadow:0 6px 18px -8px rgb(16 47 39 / .55);} .ds-btn:focus-visible{outline:2px solid #F2EBDD;outline-offset:3px;}"
+      "description": "The only gold fill on the site; always labelled Book Now.",
+      "html": "<a class=\"ds-btn-book\" href=\"#\">Book Now</a>",
+      "css": ".ds-btn-book{font-family: Karla, 'Helvetica Neue', Arial, sans-serif; display:inline-flex; align-items:center; justify-content:center; min-height:3rem; padding:0.85em 1.9em; border:1px solid transparent; border-radius:0; font-size:0.8125rem; font-weight:600; letter-spacing:0.24em; text-transform:uppercase; text-decoration:none; cursor:pointer; transition: background-color .25s cubic-bezier(0.16,1,0.3,1), color .25s, box-shadow .25s; min-height:2.6rem; padding:0.7em 1.4em; font-size:0.75rem; background:#B08A4F; color:#102F27;} .ds-btn-book:hover{background:#C29C62; box-shadow:0 6px 18px -8px rgb(16 47 39 / 0.55);} .ds-btn-book:focus-visible{ outline:2px solid #185844; outline-offset:3px;}"
     },
     {
-      "name": "Ivory Button on Band",
+      "name": "Ivory Button on Emerald",
       "kind": "button",
       "refersTo": "button-ivory",
-      "description": "Ivory with forest text for actions on emerald or forest bands.",
-      "html": "<div class=\"ds-band\"><button class=\"ds-btn ds-btn-ivory\" type=\"button\">Notify me</button></div>",
-      "css": ".ds-band{background:#185844;padding:24px;}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:3rem;padding:.85em 1.9em;border:1px solid transparent;border-radius:0;font-family:var(--font-body,'Jost',sans-serif);font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;line-height:1.2;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1),border-color .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1);} .ds-btn-ivory{background:#F2EBDD;color:#102F27;} .ds-btn-ivory:hover{background:var(--paper,#FFFFFF);} .ds-btn:focus-visible{outline:2px solid #F2EBDD;outline-offset:3px;}"
+      "description": "Action on emerald or forest bands.",
+      "html": "<div class=\"ds-band\"><button class=\"ds-btn-ivory\">Notify me</button></div>",
+      "css": ".ds-band{background:#185844; padding:1.5rem;} .ds-btn-ivory{font-family: Karla, 'Helvetica Neue', Arial, sans-serif; display:inline-flex; align-items:center; justify-content:center; min-height:3rem; padding:0.85em 1.9em; border:1px solid transparent; border-radius:0; font-size:0.8125rem; font-weight:600; letter-spacing:0.24em; text-transform:uppercase; text-decoration:none; cursor:pointer; transition: background-color .25s cubic-bezier(0.16,1,0.3,1), color .25s, box-shadow .25s; min-height:3.5rem; background:#F2EBDD; color:#102F27;} .ds-btn-ivory:hover{background:#FFFFFF;} .ds-btn-ivory:focus-visible{outline:2px solid #F2EBDD; outline-offset:3px;}"
     },
     {
-      "name": "Ghost Light Button",
-      "kind": "button",
-      "refersTo": "button-ghost-light",
-      "description": "Ivory outline on dark bands; fills ivory on hover.",
-      "html": "<div class=\"ds-band\"><a class=\"ds-btn ds-btn-ghost-light\" href=\"#\">View all events</a></div>",
-      "css": ".ds-band{background:#185844;padding:24px;}.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:3rem;padding:.85em 1.9em;border:1px solid transparent;border-radius:0;font-family:var(--font-body,'Jost',sans-serif);font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;line-height:1.2;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1),border-color .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1);} .ds-btn-ghost-light{border-color:rgb(242 235 221 / .7);color:#F2EBDD;} .ds-btn-ghost-light:hover{background:#F2EBDD;color:#102F27;border-color:#F2EBDD;} .ds-btn:focus-visible{outline:2px solid #F2EBDD;outline-offset:3px;}"
-    },
-    {
-      "name": "Ghost Button",
-      "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "Forest outline on light grounds; fills forest on hover.",
-      "html": "<a class=\"ds-btn ds-btn-ghost\" href=\"#\">Find a show</a>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:3rem;padding:.85em 1.9em;border:1px solid transparent;border-radius:0;font-family:var(--font-body,'Jost',sans-serif);font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;line-height:1.2;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1),border-color .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1);} .ds-btn-ghost{border-color:#102F27;color:#102F27;} .ds-btn-ghost:hover{background:#102F27;color:#F2EBDD;} .ds-btn:focus-visible{outline:2px solid #185844;outline-offset:3px;}"
-    },
-    {
-      "name": "Program Tag",
+      "name": "Event Tag",
       "kind": "chip",
-      "refersTo": "program-tag",
-      "description": "Event status on the sage tag tint, forest text 5.19:1.",
+      "refersTo": "event-tag",
+      "description": "Show status on a show cover.",
       "html": "<span class=\"ds-tag\">Photos Live</span>",
-      "css": ".ds-tag{display:inline-block;padding:.3em .85em;background:#8AA18D;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.4;}"
-    },
-    {
-      "name": "Section Head with Gold Divider",
-      "kind": "custom",
-      "description": "Centered script word, tracked Bodoni caps title and the gold rule-and-lozenge divider.",
-      "html": "<header class=\"ds-sh\"><p class=\"ds-sh-script\" aria-hidden=\"true\">Crafted</p><h2 class=\"ds-sh-title\">One studio, three crafts</h2><div class=\"ds-divider\" aria-hidden=\"true\"><span></span><svg width=\"11\" height=\"11\" viewBox=\"0 0 11 11\" aria-hidden=\"true\"><path d=\"M5.5 0.6 10.4 5.5 5.5 10.4 0.6 5.5Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\"/><path d=\"M5.5 3.4 7.6 5.5 5.5 7.6 3.4 5.5Z\" fill=\"currentColor\"/></svg><span></span></div><p class=\"ds-sh-intro\">Photography, film and design from someone who knows horses.</p></header>",
-      "css": ".ds-sh{display:grid;justify-items:center;text-align:center;gap:1rem;background:#F2EBDD;color:#102F27;padding:40px 24px;font-family:var(--font-body,'Jost',sans-serif);} .ds-sh-script{margin:0 0 -.1em;font-family:var(--font-script,'Pinyon Script',cursive);font-size:clamp(2.6rem,2rem + 3vw,4.8rem);line-height:1;color:#185844;} .ds-sh-title{margin:0;font-family:var(--font-display,'Bodoni Moda',serif);font-weight:500;font-size:clamp(1.9rem,1.5rem + 1.8vw,3.1rem);line-height:1.12;letter-spacing:.16em;text-transform:uppercase;} .ds-divider{display:flex;align-items:center;gap:.9rem;width:min(15rem,70%);color:#B08A4F;} .ds-divider span{flex:1;height:1px;background:currentColor;} .ds-sh-intro{margin:.5rem 0 0;max-width:52ch;line-height:1.65;}"
-    },
-    {
-      "name": "Program Card",
-      "kind": "card",
-      "refersTo": "program-card",
-      "description": "Event card styled as a show program: ivory on emerald, inset gold frame, tag on its edge.",
-      "html": "<div class=\"ds-band\"><a class=\"ds-program\" href=\"#\"><div class=\"ds-program-media\">Event cover photo</div><div class=\"ds-program-body\"><span class=\"ds-tag\">Coming Soon</span><h3 class=\"ds-program-name\">Spring Classic</h3><span class=\"ds-program-rule\"></span><p class=\"ds-program-meta\"><time>May 2 – 5</time><span>Show grounds</span></p></div></a></div>",
-      "css": ".ds-band{background:#185844;padding:32px;} .ds-program{display:flex;flex-direction:column;max-width:280px;background:#F2EBDD;color:#102F27;text-decoration:none;box-shadow:0 1px 0 rgb(16 47 39 / .08);transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s cubic-bezier(.16,1,.3,1);font-family:var(--font-body,'Jost',sans-serif);} .ds-program:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgb(16 47 39 / .9);} .ds-program:focus-visible{outline:2px solid #F2EBDD;outline-offset:3px;} .ds-program-media{aspect-ratio:4/3;display:grid;place-items:center;background:#CFCBC2;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;} .ds-program-body{display:grid;justify-items:center;gap:.75rem;margin:-1.65rem .75rem .75rem;padding:1.5rem 1rem;position:relative;background:#F2EBDD;border:1px solid rgb(176 138 79 / .7);text-align:center;} .ds-tag{display:inline-block;margin-top:-2.05rem;padding:.3em .85em;background:#8AA18D;color:#102F27;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.4;} .ds-program-name{margin:.5rem 0 0;font-family:var(--font-display,'Bodoni Moda',serif);font-weight:500;font-size:1.2rem;letter-spacing:.14em;line-height:1.25;text-transform:uppercase;} .ds-program-rule{width:2.5rem;height:1px;background:#B08A4F;} .ds-program-meta{display:grid;gap:.1rem;margin:0;font-size:.875rem;line-height:1.5;} .ds-program-meta time{font-weight:500;letter-spacing:.04em;} .ds-program-meta span{color:#54675E;}"
+      "css": ".ds-tag{font-family: Karla, 'Helvetica Neue', Arial, sans-serif; display:inline-block; padding:0.3em 0.85em; background:#8AA18D; color:#102F27; font-size:0.75rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; line-height:1.4;}"
     },
     {
       "name": "Masthead",
       "kind": "nav",
       "refersTo": "masthead",
-      "description": "Emerald band, split menu, centered tracked wordmark, gold Book Now, gold bottom edge.",
-      "html": "<header class=\"ds-mast\"><nav class=\"ds-mast-nav\"><a href=\"#\" aria-current=\"page\">Portfolio</a><a href=\"#\">Events</a></nav><a class=\"ds-mark\" href=\"#\"><span class=\"ds-mark-name\">EKWINE</span><span class=\"ds-mark-sub\"><i></i>Media<i></i></span></a><div class=\"ds-mast-nav ds-mast-right\"><a href=\"#\">About</a><a class=\"ds-book\" href=\"#\">Book Now</a></div></header>",
-      "css": ".ds-mast{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1.5rem;height:5.5rem;padding-inline:2rem;background:#185844;border-bottom:1px solid rgb(176 138 79 / .55);font-family:var(--font-body,'Jost',sans-serif);} .ds-mast-nav{display:flex;align-items:center;gap:1.6rem;} .ds-mast-right{justify-self:end;} .ds-mast-nav a:not(.ds-book){padding-block:.6rem;font-size:.78rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:#F2EBDD;background-image:linear-gradient(#F2EBDD,#F2EBDD);background-size:0 1px;background-position:0 85%;background-repeat:no-repeat;transition:background-size .35s cubic-bezier(.16,1,.3,1);} .ds-mast-nav a:not(.ds-book):hover,.ds-mast-nav a[aria-current=page]{background-size:100% 1px;} .ds-mast a:focus-visible{outline:2px solid #F2EBDD;outline-offset:3px;} .ds-mark{display:inline-flex;flex-direction:column;align-items:center;line-height:1;color:#F2EBDD;text-decoration:none;} .ds-mark-name{font-family:var(--font-display,'Bodoni Moda',serif);font-weight:500;font-size:1.6rem;letter-spacing:.3em;margin-right:-.3em;} .ds-mark-sub{display:flex;align-items:center;gap:.6em;margin-top:.5em;padding-left:.5em;font-size:.6rem;font-weight:500;letter-spacing:.5em;text-transform:uppercase;} .ds-mark-sub i{width:1.4em;height:1px;background:#B08A4F;} .ds-book{display:inline-flex;align-items:center;min-height:2.6rem;padding:.7em 1.4em;background:#B08A4F;color:#102F27;font-size:.75rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;transition:background-color .25s,box-shadow .25s;} .ds-book:hover{background:var(--gold-lit,#C29C62);box-shadow:0 6px 18px -8px rgb(16 47 39 / .55);}"
+      "description": "Ivory masthead: very wide Spectral wordmark over a hairline-separated menu row.",
+      "html": "<header class=\"ds-mast\"><a class=\"ds-mast__name\" href=\"#\">EKWINE</a><span class=\"ds-mast__sub\">Media</span><nav><a href=\"#\">Portfolio</a><a href=\"#\">Events</a><a href=\"#\">Shop</a><a href=\"#\">About</a></nav></header>",
+      "css": ".ds-mast{display:grid; justify-items:center; background:#F2EBDD; color:#102F27; padding:1rem 1rem 0; border-bottom:1px solid #102F27;} .ds-mast__name{font-family: Spectral, Georgia, serif; font-size:3rem; font-weight:500; letter-spacing:0.42em; margin-right:-0.42em; line-height:1; color:inherit; text-decoration:none;} .ds-mast__sub{font-family: Karla, 'Helvetica Neue', Arial, sans-serif; margin-top:0.55rem; font-size:0.75rem; letter-spacing:0.9em; margin-right:-0.9em; text-transform:uppercase;} .ds-mast nav{display:flex; margin-top:1rem; padding-bottom:0.4rem;} .ds-mast nav a{font-family: Karla, 'Helvetica Neue', Arial, sans-serif; padding:0.55rem 1.2rem; font-size:0.8125rem; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; color:inherit; text-decoration:none; background-image:linear-gradient(currentColor,currentColor); background-size:0 1px; background-position:50% 88%; background-repeat:no-repeat; transition:background-size .35s cubic-bezier(0.16,1,0.3,1);} .ds-mast nav a + a{border-left:1px solid rgb(16 47 39 / 0.45);} .ds-mast nav a:hover{background-size:calc(100% - 2.4em) 1px;} .ds-mast a:focus-visible{ outline:2px solid #185844; outline-offset:3px;}"
     },
     {
-      "name": "Sign-up Field",
+      "name": "Slim Bar",
+      "kind": "nav",
+      "refersTo": "slim-bar",
+      "description": "Emerald sticky bar that replaces the masthead on scroll.",
+      "html": "<div class=\"ds-bar\"><a href=\"#\">Portfolio</a><span class=\"ds-bar__brand\">EKWINE</span><a class=\"ds-bar__book\" href=\"#\">Book Now</a></div>",
+      "css": ".ds-bar{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:1.5rem; height:4.5rem; padding:0 1.5rem; background:#185844; color:#F2EBDD; border-bottom:1px solid rgb(176 138 79 / 0.55); box-shadow:0 10px 28px -18px rgb(16 47 39 / 0.85);} .ds-bar a{font-family: Karla, 'Helvetica Neue', Arial, sans-serif; font-size:0.75rem; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; color:inherit; text-decoration:none;} .ds-bar__brand{font-family: Spectral, Georgia, serif; font-size:1.6rem; font-weight:500; letter-spacing:0.36em; margin-right:-0.36em;} .ds-bar__book{justify-self:end; padding:0.65em 1.3em; background:#B08A4F; color:#102F27 !important; font-weight:600 !important;} .ds-bar__book:hover{background:#C29C62;} .ds-bar a:focus-visible{outline:2px solid #F2EBDD; outline-offset:3px;}"
+    },
+    {
+      "name": "Cover Lines",
+      "kind": "custom",
+      "refersTo": "cover-lines",
+      "description": "Script word and linked capitals cover lines with decks over the forest scrim.",
+      "html": "<div class=\"ds-cover\"><p class=\"ds-cover__script\">Grace</p><a href=\"#\"><span class=\"ds-cover__t\">In the show ring</span><span class=\"ds-cover__d\">This season’s galleries →</span></a><a href=\"#\"><span class=\"ds-cover__t\">Barn branding</span><span class=\"ds-cover__d\">Logos, signage &amp; show ads →</span></a></div>",
+      "css": ".ds-cover{display:grid; gap:0.5rem; padding:2rem; background:linear-gradient(rgb(16 47 39 / 0.86), rgb(16 47 39 / 0.86)), #6b5a43; color:#F2EBDD;} .ds-cover__script{font-family:\"Pinyon Script\", \"Snell Roundhand\", cursive; font-size:4rem; line-height:1; margin:0 0 -0.15em;} .ds-cover a{display:grid; gap:0.3rem; padding-block:1rem; color:inherit; text-decoration:none;} .ds-cover__t{font-family: Spectral, Georgia, serif; font-size:1.8rem; font-weight:500; letter-spacing:0.12em; text-transform:uppercase; line-height:1.1; transition:transform .5s cubic-bezier(0.16,1,0.3,1);} .ds-cover a:hover .ds-cover__t{transform:translateX(6px);} .ds-cover__d{font-family: Karla, 'Helvetica Neue', Arial, sans-serif; font-size:0.9375rem; font-weight:500; letter-spacing:0.02em;} .ds-cover a:focus-visible{outline:2px solid #F2EBDD; outline-offset:3px;}"
+    },
+    {
+      "name": "Contents Row",
+      "kind": "custom",
+      "refersTo": "contents-row",
+      "description": "Ruled contents list; hover slides the title and turns it emerald (and swaps the frame photo).",
+      "html": "<ul class=\"ds-toc\"><li><a href=\"#\"><span><span class=\"ds-toc__t\">Photography</span><span class=\"ds-toc__d\">Show coverage, portraits and sale horses</span></span><span class=\"ds-toc__a\">→</span></a></li><li><a href=\"#\"><span><span class=\"ds-toc__t\">Design</span><span class=\"ds-toc__d\">Logos, barn branding and show ads</span></span><span class=\"ds-toc__a\">→</span></a></li></ul>",
+      "css": ".ds-toc{list-style:none; margin:0; padding:0; border-top:1px solid #102F27; background:#F2EBDD; color:#102F27;} .ds-toc li{border-bottom:1px solid rgb(16 47 39 / 0.22);} .ds-toc a{display:grid; grid-template-columns:1fr auto; align-items:center; gap:1.5rem; padding-block:1.5rem; color:inherit; text-decoration:none;} .ds-toc a > span:first-child{display:grid; gap:0.35rem;} .ds-toc__t{font-family: Spectral, Georgia, serif; font-size:2rem; font-weight:500; letter-spacing:0.1em; text-transform:uppercase; line-height:1.05; transition:transform .55s cubic-bezier(0.16,1,0.3,1), color .3s;} .ds-toc__d{font-family: Karla, 'Helvetica Neue', Arial, sans-serif; font-size:0.9375rem; color:#54675E;} .ds-toc__a{color:#185844; opacity:0; transform:translateX(-10px); transition:opacity .4s, transform .5s cubic-bezier(0.16,1,0.3,1);} .ds-toc a:hover .ds-toc__t, .ds-toc a:focus-visible .ds-toc__t{transform:translateX(10px); color:#185844;} .ds-toc a:hover .ds-toc__a, .ds-toc a:focus-visible .ds-toc__a{opacity:1; transform:none;} .ds-toc a:focus-visible{ outline:2px solid #185844; outline-offset:3px;}"
+    },
+    {
+      "name": "Show Cover",
+      "kind": "card",
+      "refersTo": "show-cover",
+      "description": "A show gallery as a 3:4 magazine cover with top and bottom forest scrims.",
+      "html": "<a class=\"ds-sc\" href=\"#\"><span class=\"ds-sc__top\"><span class=\"ds-sc__mast\">EKWINE</span><span class=\"ds-sc__name\">Winter Classic</span></span><span class=\"ds-sc__bot\"><span class=\"ds-sc__tag\">Photos Live</span><span class=\"ds-sc__when\">December 4–6, 2026</span><span class=\"ds-sc__where\">Sample Show Grounds</span></span></a>",
+      "css": ".ds-sc{position:relative; display:grid; grid-template-rows:auto 1fr auto; width:16rem; aspect-ratio:3/4; color:#F2EBDD; text-decoration:none; background:linear-gradient(to bottom, rgb(16 47 39 / 0.82) 0%, rgb(16 47 39 / 0.76) 28%, rgb(16 47 39 / 0) 46%), linear-gradient(to top, rgb(16 47 39 / 0.86) 0%, rgb(16 47 39 / 0.76) 22%, rgb(16 47 39 / 0) 44%), linear-gradient(160deg, #3f3a2d, #24332a 55%, #142820); transition:transform .6s cubic-bezier(0.16,1,0.3,1), box-shadow .6s;} .ds-sc:hover{transform:translateY(-6px); box-shadow:0 24px 40px -24px rgb(8 24 20 / 0.75);} .ds-sc__top{display:grid; gap:0.4rem; padding:1.1rem 1.2rem 0; text-align:center;} .ds-sc__mast{font-family: Spectral, Georgia, serif; font-size:0.75rem; letter-spacing:0.6em; margin-right:-0.6em; color:#BABCB0;} .ds-sc__name{font-family: Spectral, Georgia, serif; font-size:1.5rem; font-weight:500; letter-spacing:0.12em; line-height:1.15; text-transform:uppercase;} .ds-sc__bot{grid-row:3; display:grid; justify-items:start; gap:0.35rem; padding:0 1.2rem 1.2rem; font-family: Karla, 'Helvetica Neue', Arial, sans-serif; font-size:0.875rem;} .ds-sc__tag{padding:0.3em 0.85em; background:#8AA18D; color:#102F27; font-size:0.75rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase;} .ds-sc__when{font-weight:500; letter-spacing:0.06em;} .ds-sc:focus-visible{outline:2px solid #F2EBDD; outline-offset:3px;}"
+    },
+    {
+      "name": "Round Carousel Control",
+      "kind": "button",
+      "refersTo": "round-control",
+      "description": "Round arrow for the show-cover track; round shapes are for carousel and media controls only.",
+      "html": "<div class=\"ds-dark\"><button class=\"ds-round\" aria-label=\"More shows\">→</button></div>",
+      "css": ".ds-dark{background:#102F27; padding:1rem;} .ds-round{display:grid; place-items:center; width:3rem; height:3rem; background:none; border:1px solid rgb(242 235 221 / 0.45); border-radius:50%; color:#F2EBDD; cursor:pointer; transition:background-color .3s, color .3s;} .ds-round:hover{background:#F2EBDD; color:#102F27;} .ds-round:focus-visible{outline:2px solid #F2EBDD; outline-offset:3px;}"
+    },
+    {
+      "name": "Sign-up Band",
       "kind": "input",
       "refersTo": "signup-field",
-      "description": "Hairline ivory field joined to the ivory submit on an emerald band.",
-      "html": "<div class=\"ds-band\"><form class=\"ds-form\" onsubmit=\"return false\"><label class=\"ds-vh\" for=\"ds-email\">Email address</label><input id=\"ds-email\" class=\"ds-field\" type=\"email\" placeholder=\"Your email address\"><button class=\"ds-submit\" type=\"submit\">Notify me</button></form></div>",
-      "css": ".ds-band{background:#185844;padding:32px;} .ds-form{display:flex;max-width:34rem;border:1px solid rgb(242 235 221 / .6);font-family:var(--font-body,'Jost',sans-serif);} .ds-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);} .ds-field{flex:1;min-width:0;min-height:3.25rem;padding:0 1.1rem;background:transparent;border:0;color:#F2EBDD;font:inherit;caret-color:#B08A4F;} .ds-field::placeholder{color:var(--field-hint,#C6CEBE);opacity:1;} .ds-field:focus-visible{outline:2px solid #F2EBDD;outline-offset:-4px;} .ds-submit{min-height:3.25rem;padding:.85em 1.9em;border:0;border-radius:0;background:#F2EBDD;color:#102F27;font:600 .8125rem/1.2 inherit;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;} .ds-submit:hover{background:var(--paper,#FFFFFF);} .ds-submit:focus-visible{outline:2px solid #F2EBDD;outline-offset:3px;}"
-    },
-    {
-      "name": "Schedule Row",
-      "kind": "custom",
-      "refersTo": "schedule-row",
-      "description": "Ruled show-schedule entry: date | thumb | name & venue | status | arrow. Events index only.",
-      "html": "<ul class=\"ds-sched\"><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-row-date\"><span class=\"ds-row-days\">2–5</span><span class=\"ds-row-month\">May 2027</span></span><span class=\"ds-row-thumb\" aria-hidden=\"true\"></span><span class=\"ds-row-main\"><span class=\"ds-row-name\">Spring Classic</span><span class=\"ds-row-venue\">Show grounds · Organizer</span></span><span class=\"ds-row-status\"><span class=\"ds-tag\">Photos Live</span><span class=\"ds-row-official\">Official photographer</span></span><svg class=\"ds-row-arrow\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15\"/><path d=\"m14 7 5 5-5 5\"/></svg></a></li></ul>",
-      "css": ".ds-sched{list-style:none;margin:0;padding:0 24px;background:#F2EBDD;color:#102F27;border-top:1px solid rgb(16 47 39 / .2);font-family:var(--font-body,'Jost',sans-serif);} .ds-row{display:grid;grid-template-columns:7.5rem 8rem minmax(0,1fr) auto 1.5rem;align-items:center;gap:1.5rem;padding-block:1.5rem;border-bottom:1px solid rgb(16 47 39 / .2);color:inherit;text-decoration:none;transition:background-color .3s cubic-bezier(.16,1,.3,1);} .ds-row:hover{background:rgb(16 47 39 / .04);} .ds-row:focus-visible{outline:2px solid #185844;outline-offset:3px;} .ds-row-date{display:grid;line-height:1.1;} .ds-row-days{font-family:var(--font-display,'Bodoni Moda',serif);font-size:clamp(1.5rem,1.3rem + .9vw,2.1rem);font-weight:500;font-variant-numeric:lining-nums;letter-spacing:.04em;} .ds-row-month{margin-top:.3rem;font-size:.75rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;} .ds-row-thumb{display:block;aspect-ratio:4/3;background:#CFCBC2;outline:1px solid rgb(176 138 79 / .6);outline-offset:3px;} .ds-row-main{display:grid;gap:.25rem;min-width:0;} .ds-row-name{font-family:var(--font-display,'Bodoni Moda',serif);font-size:clamp(1.1rem,1rem + .35vw,1.3rem);font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.25;} .ds-row-venue{font-size:.9375rem;color:#54675E;} .ds-row-status{display:grid;justify-items:end;gap:.35rem;text-align:right;} .ds-tag{display:inline-block;padding:.3em .85em;background:#8AA18D;color:#102F27;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;line-height:1.4;} .ds-row-official{font-size:.6875rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#185844;} .ds-row-arrow{transition:transform .3s cubic-bezier(.16,1,.3,1);} .ds-row:hover .ds-row-arrow{transform:translateX(4px);}"
-    },
-    {
-      "name": "Filter Bar",
-      "kind": "input",
-      "refersTo": "filter-field",
-      "description": "Ruled band of underline fields with tracked caps labels, jump links with count chips.",
-      "html": "<form class=\"ds-filters\" onsubmit=\"return false\"><div class=\"ds-ff\"><label for=\"ds-q\">Search</label><input id=\"ds-q\" type=\"search\" placeholder=\"Show name or venue\"></div><div class=\"ds-ff\"><label for=\"ds-m\">Month</label><select id=\"ds-m\"><option>All months</option></select></div><button class=\"ds-reset\" type=\"reset\">Clear filters</button></form><nav class=\"ds-jump\"><a href=\"#\">Current <span class=\"ds-count\">3</span></a><a href=\"#\">Upcoming <span class=\"ds-count\">5</span></a></nav>",
-      "css": ".ds-filters{display:grid;grid-template-columns:2fr 1fr auto;gap:1.5rem;align-items:end;padding-block:1.5rem;border-block:1px solid #102F27;background:#F2EBDD;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-ff{display:grid;gap:.3rem;min-width:0;} .ds-ff label{font-size:.75rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;} .ds-ff input,.ds-ff select{width:100%;min-height:2.75rem;padding:.4rem 0;background:transparent;border:0;border-bottom:1px solid #54675E;border-radius:0;color:#102F27;font:inherit;caret-color:#185844;appearance:none;} .ds-ff input::placeholder{color:#54675E;opacity:1;} .ds-ff input:focus-visible,.ds-ff select:focus-visible{outline:none;border-bottom:2px solid #185844;} .ds-reset{min-height:2.75rem;padding:0 .25rem;background:none;border:0;border-bottom:1px solid #B08A4F;color:#102F27;font:600 .8125rem/1.2 var(--font-body,'Jost',sans-serif);letter-spacing:.24em;text-transform:uppercase;cursor:pointer;} .ds-reset:focus-visible{outline:2px solid #185844;outline-offset:3px;} .ds-jump{display:flex;gap:2.5rem;padding-block:1rem;background:#F2EBDD;font-family:var(--font-body,'Jost',sans-serif);} .ds-jump a{display:inline-flex;align-items:center;gap:.6rem;padding-block:.4rem;color:#102F27;font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;} .ds-jump a:hover{text-decoration:underline;text-decoration-color:#B08A4F;} .ds-count{display:inline-grid;place-items:center;min-width:1.7rem;height:1.7rem;padding-inline:.3rem;background:#8AA18D;color:#102F27;font-size:.75rem;letter-spacing:0;font-variant-numeric:tabular-nums;}"
-    },
-    {
-      "name": "Inline Notify Form",
-      "kind": "input",
-      "refersTo": "notify-field",
-      "description": "Forest 1px box, borderless field and an emerald button, on ivory.",
-      "html": "<form class=\"ds-notify\" onsubmit=\"return false\"><label class=\"ds-notify-label\" for=\"ds-n\">Get one email when the photos are live</label><div class=\"ds-notify-row\"><input id=\"ds-n\" class=\"ds-notify-field\" type=\"email\" placeholder=\"Your email address\"><button class=\"ds-notify-btn\" type=\"submit\">Notify me</button></div></form>",
-      "css": ".ds-notify{display:grid;gap:.5rem;width:min(100%,30rem);padding:24px;background:#F2EBDD;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-notify-label{font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;} .ds-notify-row{display:flex;border:1px solid #102F27;} .ds-notify-field{flex:1;min-width:0;min-height:3.25rem;padding:0 1rem;background:transparent;border:0;color:#102F27;font:inherit;caret-color:#185844;} .ds-notify-field::placeholder{color:#54675E;opacity:1;} .ds-notify-field:focus-visible{outline:2px solid #185844;outline-offset:-4px;} .ds-notify-btn{min-height:3.25rem;padding:.85em 1.9em;border:0;border-radius:0;background:#185844;color:#F2EBDD;font:600 .8125rem/1.2 inherit;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1);} .ds-notify-btn:hover{background:#102F27;} .ds-notify-btn:focus-visible{outline:2px solid #185844;outline-offset:3px;}"
-    },
-    {
-      "name": "Gallery Filter Chips",
-      "kind": "chip",
-      "refersTo": "filter-chip",
-      "description": "Square tracked-caps chips; pressed chip fills forest.",
-      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">All</button><button class=\"ds-chip\" aria-pressed=\"false\">Show ring</button><button class=\"ds-chip\" aria-pressed=\"false\">Portraits</button></div>",
-      "css": ".ds-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;padding:24px;background:#F2EBDD;} .ds-chip{min-height:2.5rem;padding:0 1.1rem;background:transparent;border:1px solid rgb(16 47 39 / .35);border-radius:0;color:#102F27;font:600 .75rem/1 var(--font-body,'Jost',sans-serif);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1),border-color .25s cubic-bezier(.16,1,.3,1);} .ds-chip:hover{border-color:#102F27;} .ds-chip[aria-pressed=true]{background:#102F27;border-color:#102F27;color:#F2EBDD;} .ds-chip:focus-visible{outline:2px solid #185844;outline-offset:3px;}"
-    },
-    {
-      "name": "Portfolio Tabs",
-      "kind": "nav",
-      "refersTo": "portfolio-tab",
-      "description": "Centered tracked-caps tabs; current tab forest with a gold underline.",
-      "html": "<nav class=\"ds-tabs\"><a href=\"#\">All work</a><a href=\"#\" aria-current=\"page\">Photography</a><a href=\"#\">Videography</a><a href=\"#\">Design</a></nav>",
-      "css": ".ds-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2rem;padding:16px;background:#F2EBDD;font-family:var(--font-body,'Jost',sans-serif);} .ds-tabs a{display:inline-block;padding-block:.7rem;font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:#54675E;border-bottom:1px solid transparent;transition:color .25s cubic-bezier(.16,1,.3,1),border-color .25s cubic-bezier(.16,1,.3,1);} .ds-tabs a:hover{color:#102F27;} .ds-tabs a[aria-current=page]{color:#102F27;border-bottom-color:#B08A4F;} .ds-tabs a:focus-visible{outline:2px solid #185844;outline-offset:3px;}"
-    },
-    {
-      "name": "Film Strip",
-      "kind": "custom",
-      "refersTo": "film-strip",
-      "description": "Forest strip with SVG sprocket holes; frames are buttons, current frame outlined gold.",
-      "html": "<div class=\"ds-strip\"><ul class=\"ds-frames\"><li><button class=\"ds-frame\" aria-current=\"true\"><span class=\"ds-frame-img\"></span><span class=\"ds-frame-title\">Sale video</span><span class=\"ds-frame-dur\">1:42</span></button></li><li><button class=\"ds-frame\"><span class=\"ds-frame-img\"></span><span class=\"ds-frame-title\">Show reel</span><span class=\"ds-frame-dur\">2:10</span></button></li></ul></div>",
-      "css": ".ds-strip{--hole:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='14'%3E%3Crect x='7' y='3' width='12' height='8' rx='2' fill='%23F2EBDD'/%3E%3C/svg%3E\");position:relative;padding-block:22px;background:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-strip::before,.ds-strip::after{content:'';position:absolute;left:0;right:0;height:14px;background:var(--hole) repeat-x;opacity:.9;} .ds-strip::before{top:4px;} .ds-strip::after{bottom:4px;} .ds-frames{list-style:none;margin:0;padding:.4rem 24px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(12.5rem,1fr);gap:1rem;overflow-x:auto;} .ds-frame{display:grid;gap:.45rem;width:100%;padding:0;background:none;border:0;color:#F2EBDD;text-align:left;cursor:pointer;} .ds-frame-img{display:block;aspect-ratio:16/9;background:rgb(242 235 221 / .12);outline:1px solid rgb(242 235 221 / .25);transition:outline-color .25s cubic-bezier(.16,1,.3,1);} .ds-frame:hover .ds-frame-img{outline-color:#F2EBDD;} .ds-frame[aria-current=true] .ds-frame-img{outline:2px solid #B08A4F;outline-offset:2px;} .ds-frame:focus-visible{outline:2px solid #F2EBDD;outline-offset:3px;} .ds-frame-title{font-size:.8125rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;} .ds-frame-dur{margin-top:-.3rem;font-size:.8125rem;color:#BABCB0;font-variant-numeric:tabular-nums;}"
-    },
-    {
-      "name": "Design Spread",
-      "kind": "card",
-      "refersTo": "design-spec-row",
-      "description": "Mockup plate between gold rules beside a title, caption and ruled spec rows.",
-      "html": "<article class=\"ds-spread\"><div class=\"ds-spread-plate\"><div class=\"ds-spread-img\">Design mockup</div></div><div class=\"ds-spread-text\"><h3 class=\"ds-spread-title\">Barn identity</h3><span class=\"ds-spread-rule\"></span><p class=\"ds-spread-cap\">Logo, stall signage and show ads.</p><dl class=\"ds-spec\"><div><dt>Client</dt><dd>Client name</dd></div><div><dt>Deliverables</dt><dd>Logo, signage</dd></div><div><dt>Year</dt><dd>2026</dd></div></dl></div></article>",
-      "css": ".ds-spread{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2.5rem;align-items:center;padding:24px;background:#F2EBDD;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-spread-plate{border-block:1px solid #B08A4F;padding-block:6px;} .ds-spread-img{aspect-ratio:4/3;display:grid;place-items:center;background:#CFCBC2;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;} .ds-spread-text{display:grid;gap:1rem;} .ds-spread-title{margin:0;font-family:var(--font-display,'Bodoni Moda',serif);font-weight:500;font-size:clamp(1.5rem,1.3rem + .9vw,2.1rem);letter-spacing:.16em;line-height:1.12;text-transform:uppercase;} .ds-spread-rule{width:3rem;height:1px;background:#B08A4F;} .ds-spread-cap{margin:0;color:#54675E;max-width:44ch;} .ds-spec{margin:.75rem 0 0;border-top:1px solid #102F27;} .ds-spec div{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding-block:.7rem;border-bottom:1px solid rgb(16 47 39 / .18);} .ds-spec dt{font-size:.75rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding-top:.15rem;} .ds-spec dd{margin:0;}"
-    },
-    {
-      "name": "Entry Blank on Paper Sheet",
-      "kind": "input",
-      "refersTo": "entry-field",
-      "description": "White paper sheet in a double gold hairline frame holding underline fields with tracked caps labels, optional markers, emerald focus and alert invalid rules.",
-      "html": "<div class=\"ds-sheet\"><h3 class=\"ds-blank-title\">Send an inquiry</h3><form class=\"ds-blank\" onsubmit=\"return false\"><div class=\"ds-f\"><label for=\"ds-n\">Name</label><input id=\"ds-n\" required></div><div class=\"ds-f\"><label for=\"ds-p\">Phone <span class=\"ds-opt\">optional</span></label><input id=\"ds-p\" type=\"tel\"></div><div class=\"ds-f\"><label for=\"ds-s\">Service</label><select id=\"ds-s\"><option>Choose one</option></select></div><div class=\"ds-f\"><label for=\"ds-l\">Location <span class=\"ds-opt\">optional</span></label><input id=\"ds-l\" placeholder=\"Barn, town or show grounds\"></div><div class=\"ds-f ds-f--full\"><label for=\"ds-m\">Message</label><textarea id=\"ds-m\" rows=\"4\" required></textarea></div><div class=\"ds-foot\"><button class=\"ds-send\">Send inquiry</button><p>No payment is taken on this site.</p></div></form></div>",
-      "css": ".ds-sheet{background:#FFFFFF;border:1px solid rgb(176 138 79 / .75);outline:1px solid rgb(176 138 79 / .35);outline-offset:-7px;padding:clamp(1.5rem,.9rem + 2.4vw,3rem);color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-blank-title{margin:0 0 1.5rem;font:500 clamp(1.2rem,1.1rem + .45vw,1.45rem)/1.12 var(--font-display,'Bodoni Moda',serif);letter-spacing:.2em;text-transform:uppercase;} .ds-blank{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.5rem;} .ds-f{display:grid;gap:.3rem;align-content:start;} .ds-f--full{grid-column:1/-1;} .ds-f label{font-size:.75rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;} .ds-opt{font-weight:400;letter-spacing:.08em;text-transform:none;color:#54675E;margin-left:.3em;} .ds-f input,.ds-f select,.ds-f textarea{width:100%;min-height:2.9rem;padding:.55rem .1rem;background:transparent;border:0;border-bottom:1px solid #54675E;border-radius:0;color:#102F27;font:inherit;caret-color:#B08A4F;transition:border-color .2s cubic-bezier(.16,1,.3,1),box-shadow .2s cubic-bezier(.16,1,.3,1);} .ds-f select{appearance:none;} .ds-f textarea{min-height:8rem;border:1px solid #54675E;padding:.7rem .8rem;resize:vertical;} .ds-f input::placeholder{color:#54675E;opacity:1;} .ds-f :is(input,select,textarea):hover{border-color:#102F27;} .ds-f :is(input,select):focus-visible{outline:none;border-color:#185844;box-shadow:0 1px 0 0 #185844;} .ds-f textarea:focus-visible{outline:none;border-color:#185844;box-shadow:inset 0 0 0 1px #185844;} .ds-f :is(input,select):user-invalid{border-color:#8A2B1E;box-shadow:0 1px 0 0 #8A2B1E;} .ds-f textarea:user-invalid{border-color:#8A2B1E;box-shadow:inset 0 0 0 1px #8A2B1E;} .ds-foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;} .ds-foot p{margin:0;font-size:.875rem;color:#54675E;} .ds-send{min-height:3.5rem;padding:.85em 2.4em;border:0;border-radius:0;background:#185844;color:#F2EBDD;font:600 .875rem/1.2 var(--font-body,'Jost',sans-serif);letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:background-color .25s;} .ds-send:hover{background:#102F27;} .ds-send:focus-visible{outline:2px solid #185844;outline-offset:3px;}"
-    },
-    {
-      "name": "Rather Talk Column",
-      "kind": "custom",
-      "refersTo": "talk-number",
-      "description": "Contact column beside the entry blank: Bodoni phone number, ghost Call and Text, gold rule, email, reply time (config replyTime) and region.",
-      "html": "<aside class=\"ds-talk\"><h3>Rather talk?</h3><p>Most bookings start with a quick call.</p><a class=\"ds-talk-num\" href=\"#\">(555) 555-0123</a><div class=\"ds-talk-act\"><a class=\"ds-ghost\" href=\"#\">Call</a><a class=\"ds-ghost\" href=\"#\">Text</a></div><span class=\"ds-talk-rule\"></span><a class=\"ds-talk-mail\" href=\"#\">hello@example.com</a><p class=\"ds-talk-muted\">Replies within one business day</p><p class=\"ds-talk-muted\">Serving Your Region</p></aside>",
-      "css": ".ds-talk{display:grid;justify-items:start;gap:.75rem;padding:24px;background:#F2EBDD;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-talk h3{margin:0;font:500 clamp(1.5rem,1.3rem + .9vw,2.1rem)/1.12 var(--font-display,'Bodoni Moda',serif);letter-spacing:.16em;text-transform:uppercase;} .ds-talk p{margin:0;} .ds-talk-num{margin-top:.5rem;font:500 clamp(1.9rem,1.5rem + 1.8vw,3.1rem)/1.1 var(--font-display,'Bodoni Moda',serif);font-variant-numeric:lining-nums;letter-spacing:.04em;color:#102F27;text-decoration:none;transition:color .2s;} .ds-talk-num:hover{color:#185844;} .ds-talk-act{display:flex;gap:.75rem;margin-top:.5rem;} .ds-ghost{display:inline-flex;align-items:center;min-height:3rem;padding:.85em 1.9em;border:1px solid #102F27;color:#102F27;font-size:.8125rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;transition:background-color .25s,color .25s;} .ds-ghost:hover{background:#102F27;color:#F2EBDD;} .ds-ghost:focus-visible,.ds-talk-num:focus-visible{outline:2px solid #185844;outline-offset:3px;} .ds-talk-rule{width:3.5rem;height:1px;background:#B08A4F;margin-block:1rem .5rem;} .ds-talk-mail{font-size:.9375rem;color:#102F27;text-decoration:none;} .ds-talk-mail:hover{text-decoration:underline;} .ds-talk-muted{font-size:.9375rem;color:#54675E;}"
-    },
-    {
-      "name": "Prize List",
-      "kind": "custom",
-      "refersTo": "prize-row",
-      "description": "Services and starting prices: names joined to Bodoni prices by dotted gold leaders, notes beneath, ruled rows.",
-      "html": "<div class=\"ds-prizes\"><h3>Photography</h3><ul><li class=\"ds-prize\"><span class=\"ds-pn\">Portrait session</span><span class=\"ds-pl\"></span><span class=\"ds-pp\">From $—</span><span class=\"ds-pnote\">At your barn or on location</span></li><li class=\"ds-prize\"><span class=\"ds-pn\">Horse show coverage</span><span class=\"ds-pl\"></span><span class=\"ds-pp\">Per show</span><span class=\"ds-pnote\">Riders buy photos from the show gallery</span></li></ul></div>",
-      "css": ".ds-prizes{padding:24px;background:#E9E0CE;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-prizes h3{margin:0;padding-bottom:1rem;border-bottom:1px solid #B08A4F;font:500 clamp(1.5rem,1.3rem + .9vw,2.1rem)/1.12 var(--font-display,'Bodoni Moda',serif);letter-spacing:.14em;text-transform:uppercase;} .ds-prizes ul{list-style:none;margin:0;padding:0;} .ds-prize{display:grid;grid-template-columns:auto minmax(1.5rem,1fr) auto;align-items:baseline;column-gap:.5rem;padding-block:1rem;border-bottom:1px solid rgb(16 47 39 / .14);} .ds-pn{font-weight:500;} .ds-pl{border-bottom:1px dotted #B08A4F;transform:translateY(-.3em);} .ds-pp{font-family:var(--font-display,'Bodoni Moda',serif);font-weight:500;font-variant-numeric:lining-nums;letter-spacing:.06em;white-space:nowrap;} .ds-pnote{grid-column:1/-1;font-size:.875rem;color:#54675E;margin-top:.15rem;}"
-    },
-    {
-      "name": "Order of Go",
-      "kind": "custom",
-      "refersTo": "order-step-number",
-      "description": "Booking steps on emerald: boxed ivory Bodoni numerals strung on one gold rule; vertical at 68rem and below.",
-      "html": "<div class=\"ds-order\"><ol class=\"ds-steps\"><li><span class=\"ds-no\">1</span><h4>Inquire</h4><p>Send the form or call.</p></li><li><span class=\"ds-no\">2</span><h4>Proposal</h4><p>A tailored proposal and contract.</p></li><li><span class=\"ds-no\">3</span><h4>Deposit</h4><p>A deposit holds your date.</p></li></ol></div>",
-      "css": ".ds-order{padding:32px 24px;background:#185844;color:#F2EBDD;font-family:var(--font-body,'Jost',sans-serif);} .ds-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;position:relative;} .ds-steps::before{content:'';position:absolute;left:0;right:0;top:2.3rem;height:1px;background:rgb(176 138 79 / .8);} .ds-steps li{position:relative;display:grid;align-content:start;gap:.75rem;} .ds-no{justify-self:start;display:grid;place-items:center;width:4.6rem;height:4.6rem;background:#185844;border:1px solid rgb(176 138 79 / .8);font:500 clamp(1.9rem,1.5rem + 1.8vw,3.1rem)/1 var(--font-display,'Bodoni Moda',serif);font-variant-numeric:lining-nums;margin-bottom:.5rem;} .ds-steps h4{margin:0;font:500 1.05rem/1.12 var(--font-display,'Bodoni Moda',serif);letter-spacing:.14em;text-transform:uppercase;} .ds-steps p{margin:0;font-size:.9375rem;opacity:.88;} @media (max-width:68rem){.ds-steps{grid-template-columns:minmax(0,1fr);gap:2.5rem;} .ds-steps::before{left:2.3rem;right:auto;top:0;bottom:0;width:1px;height:auto;} .ds-steps li{grid-template-columns:4.6rem minmax(0,1fr);column-gap:1.5rem;} .ds-no{grid-row:1/3;margin:0;} .ds-steps h4{align-self:end;}}"
-    },
-    {
-      "name": "Gallery Steps",
-      "kind": "custom",
-      "refersTo": "gallery-step-number",
-      "description": "Ruled steps on ivory deep: gold top rule, emerald Bodoni numeral, step title, muted text.",
-      "html": "<ol class=\"ds-gsteps\"><li><span class=\"ds-gno\">1</span><h4>Watch for the email</h4><p>Your gallery link arrives by email.</p></li><li><span class=\"ds-gno\">2</span><h4>Favorite &amp; share</h4><p>Mark favorites and share the link.</p></li></ol>",
-      "css": ".ds-gsteps{list-style:none;margin:0;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5rem clamp(1.5rem,.5rem + 3vw,3.5rem);background:#E9E0CE;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-gsteps li{display:grid;align-content:start;gap:.75rem;padding-top:1rem;border-top:1px solid #B08A4F;} .ds-gno{font:500 clamp(1.9rem,1.5rem + 1.8vw,3.1rem)/1 var(--font-display,'Bodoni Moda',serif);font-variant-numeric:lining-nums;color:#185844;} .ds-gsteps h4{margin:0;font:500 1.05rem/1.12 var(--font-display,'Bodoni Moda',serif);letter-spacing:.14em;text-transform:uppercase;} .ds-gsteps p{margin:0;font-size:.9375rem;color:#54675E;}"
-    },
-    {
-      "name": "FAQ Disclosure Row",
-      "kind": "custom",
-      "refersTo": "faq-row",
-      "description": "Ruled details rows; a drawn emerald plus turns and loses its vertical stroke to become a minus.",
-      "html": "<div class=\"ds-faq\"><details class=\"ds-qa\"><summary><span>How do I download my photos?</span><svg class=\"ds-qi\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" aria-hidden=\"true\"><path class=\"ds-qv\" d=\"M12 4.5v15\"/><path d=\"M4.5 12h15\"/></svg></summary><p>Open your gallery and use the download arrow on a single image.</p></details><details class=\"ds-qa\"><summary><span>How do I order prints?</span><svg class=\"ds-qi\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" aria-hidden=\"true\"><path class=\"ds-qv\" d=\"M12 4.5v15\"/><path d=\"M4.5 12h15\"/></svg></summary><p>Choose an image, then select Buy.</p></details></div>",
-      "css": ".ds-faq{padding:24px;background:#F2EBDD;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);border-top:1px solid rgb(16 47 39 / .2);} .ds-qa{border-bottom:1px solid rgb(16 47 39 / .2);} .ds-qa summary{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:1.5rem;cursor:pointer;list-style:none;font-size:1.125rem;font-weight:500;transition:background-color .3s cubic-bezier(.16,1,.3,1);} .ds-qa summary::-webkit-details-marker{display:none;} .ds-qa summary:hover{background:rgb(16 47 39 / .04);} .ds-qa summary:focus-visible{outline:2px solid #185844;outline-offset:3px;} .ds-qi{flex:none;color:#185844;transition:transform .35s cubic-bezier(.16,1,.3,1);} .ds-qv{transition:opacity .25s cubic-bezier(.16,1,.3,1);} .ds-qa[open] .ds-qi{transform:rotate(180deg);} .ds-qa[open] .ds-qv{opacity:0;} .ds-qa p{margin:0;max-width:62ch;padding-bottom:1.5rem;color:#54675E;}"
-    },
-    {
-      "name": "About Profile and Credo",
-      "kind": "card",
-      "refersTo": "portrait-plate",
-      "description": "Gold-framed portrait plate with italic caption beside a story opened by an emerald drop cap, a draft note, and the gold-divided credo.",
-      "html": "<div class=\"ds-profile\"><figure class=\"ds-portrait\"><div class=\"ds-pframe\"><div class=\"ds-pimg\">Your portrait</div></div><figcaption>Caption: you and your horse, where and when.</figcaption></figure><div class=\"ds-story\"><p class=\"ds-story-text\">My name is [your name]: the rider, photographer, filmmaker and designer behind the studio.</p><p class=\"ds-draft\">Draft: replace this story with your own words.</p></div></div><ul class=\"ds-credo\"><li><h4>I know horses</h4><p>Calm sessions, timed shutter.</p></li><li><h4>One eye, three crafts</h4><p>Photo, film and design.</p></li><li><h4>Edited like editorial</h4><p>Finished by hand.</p></li></ul>",
-      "css": ".ds-profile{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2.5rem;padding:24px;background:#F2EBDD;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-portrait{margin:0;} .ds-pframe{padding:10px;border:1px solid rgb(176 138 79 / .75);} .ds-pimg{aspect-ratio:4/5;display:grid;place-items:center;background:#CFCBC2;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;} .ds-portrait figcaption{margin-top:1rem;font:italic 400 .9375rem/1.5 var(--font-display,'Bodoni Moda',serif);color:#54675E;} .ds-story{display:grid;gap:1rem;align-content:start;} .ds-story-text{margin:0;font-size:1.0625rem;line-height:1.75;} .ds-story-text::first-letter{float:left;font:500 4.4em/.82 var(--font-display,'Bodoni Moda',serif);margin:.06em .12em 0 0;color:#185844;} .ds-draft{margin:0;font:italic 400 .9375rem/1.5 var(--font-display,'Bodoni Moda',serif);color:#54675E;} .ds-credo{list-style:none;margin:0;padding:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#E9E0CE;color:#102F27;font-family:var(--font-body,'Jost',sans-serif);} .ds-credo li{display:grid;align-content:start;gap:1rem;padding:.75rem clamp(1.25rem,.5rem + 2.5vw,3rem);} .ds-credo li+li{border-left:1px solid rgb(176 138 79 / .7);} .ds-credo h4{margin:0;font:500 clamp(1.2rem,1.1rem + .45vw,1.45rem)/1.12 var(--font-display,'Bodoni Moda',serif);letter-spacing:.14em;text-transform:uppercase;} .ds-credo p{margin:0;color:#54675E;}"
+      "description": "Sentence-case head on emerald and a hairline bar joining field and ivory button.",
+      "html": "<section class=\"ds-su\"><h2>Get notified when show photos go live</h2><form><input type=\"email\" placeholder=\"Your email address\" aria-label=\"Email address\"><button type=\"submit\">Notify me</button></form></section>",
+      "css": ".ds-su{display:grid; gap:1rem; padding:2rem; background:#185844; color:#F2EBDD;} .ds-su h2{font-family: Spectral, Georgia, serif; font-size:2rem; font-weight:500; line-height:1.12; letter-spacing:0; margin:0; max-width:18ch;} .ds-su form{display:flex; border:1px solid rgb(242 235 221 / 0.6);} .ds-su input{flex:1; min-width:0; min-height:3.5rem; padding:0 1.1rem; background:transparent; border:0; color:#F2EBDD; caret-color:#B08A4F; font-family: Karla, 'Helvetica Neue', Arial, sans-serif; font-size:1rem;} .ds-su input::placeholder{color:#C6CEBE; opacity:1;} .ds-su input:focus-visible{outline:2px solid #F2EBDD; outline-offset:-4px;} .ds-su button{font-family: Karla, 'Helvetica Neue', Arial, sans-serif; display:inline-flex; align-items:center; justify-content:center; min-height:3rem; padding:0.85em 1.9em; border:1px solid transparent; border-radius:0; font-size:0.8125rem; font-weight:600; letter-spacing:0.24em; text-transform:uppercase; text-decoration:none; cursor:pointer; transition: background-color .25s cubic-bezier(0.16,1,0.3,1), color .25s, box-shadow .25s; min-height:3.5rem; background:#F2EBDD; color:#102F27;} .ds-su button:hover{background:#FFFFFF;}"
     }
   ],
   "narrative": {
-    "northStar": "The Saddlery Show Program",
-    "overview": "The site is a bound horse-show catalogue printed for a fine saddlery. Pages are ivory paper; menus and feature sections are emerald cloth bands; ink is forest, never black. Antique gold behaves like foil stamping: hairline rules with a centered lozenge, a gold edge under the masthead, tiny drawn icons, and exactly one gold-filled button, Book Now. Titles are set in tracked Bodoni Moda capitals, everything a visitor reads or presses is Jost, and each section may carry one Pinyon Script word above its title like a calligrapher's flourish.\n\nComposition is centered and ruled, the way a program page is. Section heads stack script word, caps title and gold divider on the center axis; photography arrives as full plates (the hero slideshow, the framed \"Plate I\" figure with its catalogue caption) rather than as a wall of floating thumbnails. Density is generous: sections breathe on a fluid 4.5–8rem vertical rhythm, and the work carries the page while the interface recedes. The world refuses the photographer-template grid of floating thumbnails and the dark-moody \"luxury\" splash; dark surfaces here are emerald and forest bands set into an ivory book, not a black page.\n\nEverything is square-cornered and flat at rest. Depth comes from colour bands and hairlines; soft forest-tinted shadows appear only as a response to scroll or hover. Phones get the same book, plus a sticky Call / Text / Book bar, because most bookings begin with a phone call.",
+    "northStar": "The Glossy",
+    "overview": "The site is the current issue of a glossy equestrian magazine. The home page is the cover: a wide ivory masthead with EKWINE set in very widely tracked Spectral capitals, a full-bleed cover photograph, and cover lines stacked over a forest scrim that open the site. Below the cover each department gets its own spread with its own head: a capitals contents list with a photograph that changes on hover, a forest band of show galleries set as magazine covers, a half-and-half feature spread with a vertical spine and a drop cap, an italic \"From the shop\" page, a pull quote with an oversized quotation mark, and a sentence-case sign-up band. No two spreads open the same way.\n\nPhotography carries the issue. Photographs run full-bleed or as large crops, never as a template grid of floating thumbnails. Type has three voices: Spectral for the editorial voice (capitals for the masthead, cover lines and contents, italic for department titles, sentence case for direct asks), Karla for everything a visitor reads at length or presses, and one Pinyon Script word per spread. Gold is a print accent: the Book Now fill, hairlines and folio marks, and gold type only on forest.\n\nMotion is editorial and sparing: one orchestrated cover entrance, photographs that unveil with a clip-path as they enter, a slow parallax on the feature photograph, the contents photo swap, drag-scroll show covers and cross-document view transitions. Each spread moves in its own way, and reduced motion turns all of it off. The owner rejected the earlier \"show program\" world (the gold rule-with-diamond divider, one centered head of title, divider and small tracked caps on every section, and the same fade-up on every section), and none of it returns.",
     "keyCharacteristics": [
-      "Ivory paper ground (~60%), emerald bands, forest ink, gold as foil only.",
-      "Tracked Bodoni Moda capitals for titles; Jost for text, labels and controls; one Pinyon Script word per section at most.",
-      "Centered section heads closed by the gold rule-and-lozenge divider.",
-      "Square corners on every container, button, field and tag.",
-      "Flat at rest; soft forest shadows only on scroll or hover.",
-      "Photography as full plates; every unsupplied image is a visibly labelled placeholder.",
-      "WCAG AA on every text pairing, with the ratios recorded on /styleguide.",
-      "One white paper sheet in a double gold hairline frame per page for its main task; ruled lists with gold leaders and Bodoni numerals elsewhere."
+      "Ivory paper masthead and reading spreads; full-bleed photography for the cover and spreads; forest as the deep band; emerald for the slim bar and the sign-up band.",
+      "Spectral as the editorial voice, Karla for text and controls, one Pinyon Script word per spread.",
+      "A different head on every spread: capitals, Spectral italic or sentence case, chosen per department.",
+      "Tracked Karla capitals only on navigation, buttons, event tags and the call bar.",
+      "Square corners. Round shapes only on carousel and media controls.",
+      "Flat at rest; soft forest-tinted shadows only on scroll or hover.",
+      "Each spread moves differently, and reduced motion turns all motion off.",
+      "WCAG AA on every pairing, including text over photographs."
     ],
     "rules": [
       {
-        "name": "The Foil Rule",
-        "body": "Gold is foil, not ink. It draws rules, lozenges, edges, frames, dotted price leaders and tiny icons. It is never text on ivory or emerald; on emerald it is decoration only. Gold text appears only on forest, in small tracked caps.",
+        "name": "The Gold On Forest Rule",
+        "body": "Gold type and gold icons only go on forest (4.52:1): the folio line, footer icons and link underlines. Never gold text on ivory (2.68:1) or emerald (2.62:1). On ivory and emerald, gold only appears as hairlines or as the Book Now fill.",
         "section": "colors"
       },
       {
-        "name": "The One Gold Button Rule",
-        "body": "A gold fill is reserved for Book Now: the header button, the phone call bar's Book cell and the mobile menu button. Every other main button is emerald with ivory text, or ivory with forest text on a dark band.",
+        "name": "The One Gold Fill Rule",
+        "body": "Only Book Now gets a gold fill. Every other main button is emerald with ivory text, or ivory with forest text on a dark band. A gold button never carries any other label.",
         "section": "colors"
       },
       {
         "name": "The Sage Stock Rule",
-        "body": "Never ivory or white on sage. Forest on plain sage (4.35:1) is for large text only; small tags use the sage tag tint (#8AA18D, 5.19:1).",
+        "body": "Never ivory or white on sage. Small text on sage uses the sage tag tint with forest text.",
         "section": "colors"
       },
       {
         "name": "The Forest Ink Rule",
-        "body": "There is no black. Text, dark grounds, shadows and overlays are all forest or forest at an alpha.",
+        "body": "There is no black. Text, dark grounds, scrims and shadows are forest or forest at an alpha.",
         "section": "colors"
       },
       {
         "name": "The Scrim Rule",
-        "body": "Text over a photograph always sits on a forest scrim of 72% or more at that text's position, so ivory text keeps at least 4.96:1 over a white highlight.",
+        "body": "Ivory text over a photograph sits on a forest scrim of at least 72% at the text's position (4.95:1 over a white highlight). Muted ivory is dimmer and needs at least 84% (4.52:1). Where the scrim is thinner, secondary text stays full ivory. Scrims are gradients that must still meet these floors at the text's position on every viewport width.",
         "section": "colors"
       },
       {
-        "name": "The One Script Word Rule",
-        "body": "At most one Pinyon Script word per section, used sparingly (the home page uses Grace, Crafted, Ringside, Hello; the shop and sign-up sections use none). Never a phrase, never body copy, never a button.",
+        "name": "The Own Head Rule",
+        "body": "Each spread gets its own head. Capitals: the contents list and the cover lines. Spectral italic mixed case: \"Photo galleries\" and \"From the shop\". Sentence case: the sign-up band. A new spread gets a head that is different from its neighbors, never a shared template.",
         "section": "typography"
       },
       {
         "name": "The Tracked Caps Rule",
-        "body": "Every Bodoni title is uppercase and tracked (0.1em for display, 0.12–0.16em below it); Jost labels are uppercase at 0.18–0.3em. Lowercase Bodoni appears only in italic quotes, captions and draft notes, and in numerals (step numbers, prices, the phone number).",
+        "body": "Tracked Karla capitals appear only on navigation, buttons, event tags and the call bar (plus the tiny product stamp). Never use them as a label above a heading or as a section kicker.",
         "section": "typography"
       },
       {
-        "name": "The Schedule Not Thumbnails Rule",
-        "body": "The Events index lists shows as ruled schedule rows, never as image cards. Program cards remain for Home and More shows.",
-        "section": "layout"
+        "name": "The One Script Word Rule",
+        "body": "At most one Pinyon Script word per spread (Home: Grace on the cover, Hello on the feature). Never a phrase, never body text, never a button. Most spreads have none.",
+        "section": "typography"
       },
       {
         "name": "The Paper At Rest Rule",
@@ -723,36 +597,30 @@
       }
     ],
     "dos": [
-      "**Do** use the owner's exact hexes: Ivory #F2EBDD, Forest #102F27, Emerald #185844, Sage #78947F, Antique Gold #B08A4F.",
-      "**Do** keep ivory as the ground for about 60% of every page, with emerald and forest as bands.",
-      "**Do** reserve the gold fill for Book Now (header, phone call bar, mobile menu); make every other main button emerald with ivory text, or ivory with forest text on a dark band.",
-      "**Do** use the sage tag tint #8AA18D (5.19:1) for small tags with forest text; forest on plain sage (4.35:1) only for large text.",
-      "**Do** put every line of text over a photo on a forest scrim of 72% or more.",
-      "**Do** open sections with the centered script / caps title / gold divider stack, with at most one script word per section.",
-      "**Do** keep corners square and lines at 1px.",
-      "**Do** meet WCAG AA on every pairing and add new pairings to the /styleguide contrast report.",
-      "**Do** keep tap targets at 2.75rem or larger and honour reduced motion.",
-      "**Do** list shows on the Events index as ruled schedule rows, and keep program cards for Home and More shows.",
-      "**Do** crop preview grids to one ratio (3:2) so the rows line up.",
-      "**Do** load video iframes only on click, through youtube-nocookie.com or Vimeo with `dnt=1`.",
-      "Do set a page's main task on one paper sheet in the double gold hairline frame.",
-      "Do give form fields an underline-only rule, tracked caps labels, an \"optional\" marker instead of required asterisks, a 2px emerald focus rule and an alert rule only after interaction.",
-      "Do join list names to prices with dotted gold leaders and set the prices in Bodoni lining numerals."
+      "Do use the owner's exact hexes: Ivory #F2EBDD, Forest #102F27, Emerald #185844, Sage #78947F, Antique Gold #B08A4F.",
+      "Do give every spread its own head: capitals for contents and cover lines, Spectral italic mixed case for department titles like \"Photo galleries\" and \"From the shop\", sentence case for direct asks like the sign-up band.",
+      "Do run photographs full-bleed or as large crops, and give each a named photo slot.",
+      "Do put ivory text over photographs on a forest scrim of at least 72%, and muted ivory on at least 84%, at the text's position on every viewport width.",
+      "Do keep gold type on forest only (the folio line, footer icons).",
+      "Do reserve the gold fill for Book Now.",
+      "Do give each spread its own motion from the grammar (cover entrance, clip-path unveil, parallax, hover photo swap, drag-scroll, view transitions) and turn all of it off under reduced motion.",
+      "Do meet WCAG AA on every pairing, keep tap targets at 2.75rem or larger, and keep the square focus ring.",
+      "Do keep corners square, and keep round shapes for carousel and media controls."
     ],
     "donts": [
-      "**Don't** set gold text on ivory (2.68:1) or emerald (2.62:1); gold on emerald is decoration only.",
-      "**Don't** put ivory or white on sage, plain or tinted.",
-      "**Don't** use a second gold-filled button, or label a gold button anything but Book Now.",
-      "**Don't** use more than one script word in a section, or set script as a phrase, label or button.",
-      "**Don't** use black; ink, dark grounds and shadows are forest.",
-      "**Don't** build the photographer-template grid of floating thumbnails or a dark-moody \"luxury\" splash page.",
-      "**Don't** round buttons, fields, cards or panels.",
-      "**Don't** add hard offset shadows or shadows at rest.",
-      "**Don't** use image cards on the Events index.",
-      "**Don't** add a scrimless text treatment over photos beyond the watermark, which is still awaiting the owner's decision.",
-      "**Don't** invent testimonials, client names, publications or show credits; use a labelled placeholder.",
-      "Don't set pricing as a row of pricing cards; it is a ruled prize list.",
-      "Don't put a shadow under the paper sheet; the frame and the white stock carry it."
+      "Don't bring back the gold rule-with-diamond divider.",
+      "Don't repeat one centered head of heading, divider and small tracked caps on every section.",
+      "Don't use one identical fade-up on every section.",
+      "Don't set tracked caps outside navigation, buttons, event tags and the call bar, and never as a kicker above a heading.",
+      "Don't set gold text on ivory (2.68:1) or emerald (2.62:1).",
+      "Don't put ivory or white on sage.",
+      "Don't use a second gold-filled button, or label a gold button anything but Book Now.",
+      "Don't use more than one script word per spread, or set script as a phrase, label or button.",
+      "Don't use black; ink, dark grounds, scrims and shadows are forest.",
+      "Don't build a photographer-template slideshow-plus-thumbnail-grid.",
+      "Don't add hard offset shadows or shadows at rest.",
+      "Don't copy patterns from Portfolio, Events, Booking, Galleries or About until they are converted to this system.",
+      "Don't invent testimonials, client names or show credits; use a labelled placeholder."
     ]
   }
 }

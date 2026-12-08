@@ -1,0 +1,237 @@
+---
+/**
+ * Home cover: the photo full-bleed (a slow crossfading slideshow with a
+ * pause button), cover lines on the right that open the site, and the
+ * issue line as the page's H1. Reduced motion shows the first photo only.
+ */
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+
+interface Slide { name: string; label: string; alt: string; focus?: string }
+interface Line { title: string; deck: string; href: string }
+interface Props { slides: Slide[]; scriptWord: string; headline: string; lines: Line[]; buttonLabel: string; buttonHref: string }
+const { slides, scriptWord, headline, lines, buttonLabel, buttonHref } = Astro.props;
+---
+<section class="cover on-dark" aria-roledescription="carousel" aria-label="Featured work" data-hero>
+  <div class="cover__slides">
+    {slides.map((s, i) => (
+      <div
+        class:list={['slide', { 'is-active': i === 0 }]}
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${i + 1} of ${slides.length}`}
+        aria-hidden={i === 0 ? undefined : 'true'}
+        style={s.focus ? `--focus:${s.focus}` : undefined}
+        data-slide
+      >
+        <Photo name={s.name} label={s.label} alt={s.alt} eager={i === 0} class="slide__media" />
+      </div>
+    ))}
+  </div>
+  <div class="cover__scrim" aria-hidden="true"></div>
+
+  <div class="cover__body">
+    <h1 class="cover__title" data-rise style="--i:4">{headline}</h1>
+
+    <div class="cover__lines">
+      <p class="script" aria-hidden="true" data-rise style="--i:0">{scriptWord}</p>
+      <ul>
+        {lines.map((l, i) => (
+          <li data-rise style={`--i:${i + 1}`}>
+            <a href={l.href}>
+              <span class="line__title">{l.title}</span>
+              <span class="line__deck">{l.deck} <Icon name="arrow" size={14} /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="btn btn--primary btn--on-photo" href={buttonHref} data-rise style="--i:4">{buttonLabel}</a>
+    </div>
+
+    {slides.length > 1 && (
+      <div class="cover__controls" data-rise style="--i:5">
+        <ol class="dots" aria-label="Choose photo">
+          {slides.map((_, i) => (
+            <li>
+              <button type="button" data-dot={i} aria-label={`Show photo ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}><span aria-hidden="true"></span></button>
+            </li>
+          ))}
+        </ol>
+        <button type="button" class="pause" data-pause aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" class="i-pause"><path d="M4 2v10M10 2v10" stroke="currentColor" stroke-width="1.6" /></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" class="i-play"><path d="M3.5 2 12 7l-8.5 5Z" fill="currentColor" /></svg>
+          <span class="visually-hidden" data-pause-label>Pause slideshow</span>
+        </button>
+      </div>
+    )}
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-hero]');
+  if (root) {
+    requestAnimationFrame(() => root.classList.add('is-ready'));
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-pause]');
+    const pauseLabel = root.querySelector('[data-pause-label]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let i = 0;
+    let timer: number | undefined;
+    let userPaused = reduce.matches;
+    let hover = false;
+
+    const show = (n: number) => {
+      slides[i].classList.remove('is-active');
+      slides[i].setAttribute('aria-hidden', 'true');
+      dots[i]?.removeAttribute('aria-current');
+      i = (n + slides.length) % slides.length;
+      slides[i].classList.add('is-active');
+      slides[i].removeAttribute('aria-hidden');
+      dots[i]?.setAttribute('aria-current', 'true');
+    };
+    const stop = () => { window.clearInterval(timer); timer = undefined; };
+    const start = () => {
+      stop();
+      if (userPaused || hover || slides.length < 2) return;
+      timer = window.setInterval(() => show(i + 1), 7000);
+    };
+    const syncPause = () => {
+      pauseBtn?.setAttribute('aria-pressed', String(userPaused));
+      root.classList.toggle('is-paused', userPaused);
+      if (pauseLabel) pauseLabel.textContent = userPaused ? 'Play slideshow' : 'Pause slideshow';
+    };
+    dots.forEach((d) => d.addEventListener('click', () => { show(Number(d.dataset.dot)); start(); }));
+    pauseBtn?.addEventListener('click', () => { userPaused = !userPaused; syncPause(); start(); });
+    root.addEventListener('focusin', () => { hover = true; stop(); });
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node)) { hover = false; start(); } });
+    document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+    syncPause();
+    start();
+  }
+</script>
+
+<style>
+  .cover {
+    position: relative;
+    min-height: max(32rem, calc(100svh - 15.75rem));
+    display: grid;
+    overflow: hidden;
+    background: var(--forest);
+    isolation: isolate;
+  }
+  .cover__slides { position: absolute; inset: 0; z-index: -2; }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.8s var(--ease-out); }
+  .slide.is-active { opacity: 1; }
+  .slide :global(.slide__media) { transform: scale(1.06); transition: transform 9s cubic-bezier(0.25, 0.1, 0.25, 1); }
+  .slide.is-active :global(.slide__media) { transform: scale(1); }
+  .slide :global(img.slide__media) { object-position: var(--focus, 50% 50%); }
+  .slide :global(.photo__label) { top: 1rem; bottom: auto; left: auto; right: 1rem; }
+
+  /* Forest scrim behind the cover lines (right) and the issue line (bottom left): ivory stays >= 4.5:1 */
+  .cover__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to left, rgb(16 47 39 / 0.86) 0%, rgb(16 47 39 / 0.8) max(38%, 30rem + 6vw), rgb(16 47 39 / 0) max(64%, 30rem + 6vw + 22vw)),
+      linear-gradient(to top, rgb(16 47 39 / 0.86) 0%, rgb(16 47 39 / 0.78) 20%, rgb(16 47 39 / 0) 36%);
+  }
+
+  .cover__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 30rem);
+    grid-template-rows: 1fr auto;
+    gap: var(--space-l) clamp(2rem, 1rem + 4vw, 6rem);
+    width: min(100% - 2 * var(--gutter), 90rem);
+    margin-inline: auto;
+    padding-block: var(--space-l) var(--space-m);
+  }
+  .cover__lines { grid-column: 2; grid-row: 1; align-self: center; display: grid; justify-items: start; gap: var(--space-s); }
+  .cover__lines .script { color: var(--ivory); font-size: clamp(3.4rem, 1.8rem + 4vw, 6.5rem); line-height: 1; margin-bottom: -0.15em; }
+  .cover__lines ul { list-style: none; margin: 0; padding: 0; width: 100%; }
+  .cover__lines a:not(.btn) { display: grid; gap: 0.3rem; padding-block: var(--space-s); text-decoration: none; }
+  .line__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 1rem + 1.2vw, 2.1rem);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    line-height: 1.1;
+    transition: transform 0.5s var(--ease-out);
+  }
+  .line__deck {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ivory);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .cover__lines li:first-child .line__title { font-size: clamp(1.75rem, 1.1rem + 1.7vw, 2.75rem); letter-spacing: 0.06em; }
+  .line__deck :global(svg) { opacity: 0; transform: translateX(-6px); transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out); }
+  .cover__lines a:hover .line__title { transform: translateX(6px); }
+  .cover__lines a:hover .line__deck :global(svg) { opacity: 1; transform: none; }
+  .cover__lines .btn { margin-top: var(--space-s); }
+
+  .cover__title {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    max-width: 40rem;
+    font-size: clamp(1.1rem, 0.8rem + 0.9vw, 1.5rem);
+    letter-spacing: 0.2em;
+    line-height: 1.4;
+    color: var(--ivory);
+  }
+  .cover__controls { grid-column: 2; grid-row: 2; align-self: end; justify-self: end; display: flex; align-items: center; gap: var(--space-s); }
+  .dots { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+  .dots button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; background: none; border: 0; cursor: pointer; }
+  .dots span { width: 1.6rem; height: 2px; background: rgb(242 235 221 / 0.45); transition: background-color 0.4s var(--ease-out), width 0.4s var(--ease-out); }
+  .dots button[aria-current='true'] span { background: var(--ivory); width: 2.4rem; }
+  .pause { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: none; border: 1px solid rgb(242 235 221 / 0.45); border-radius: 50%; color: var(--ivory); cursor: pointer; }
+  .pause:hover { border-color: var(--ivory); }
+  .i-play { display: none; }
+  .cover.is-paused .i-play { display: block; }
+  .cover.is-paused .i-pause { display: none; }
+
+  /* One orchestrated entrance */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .cover [data-rise] { opacity: 0; transform: translateY(18px); }
+    .cover.is-ready [data-rise] {
+      opacity: 1;
+      transform: none;
+      transition: opacity 1s var(--ease-out), transform 1.1s var(--ease-out);
+      transition-delay: calc(var(--i) * 130ms + 300ms);
+    }
+  }
+
+  /* Shorter laptop screens: tighten the cover lines so the issue line stays above the fold */
+  @media (min-width: 52.01rem) and (max-height: 56rem) {
+    .cover__body { padding-block: var(--space-m) var(--space-s); }
+    .cover__lines { gap: var(--space-2xs); }
+    .cover__lines .script { font-size: clamp(3rem, 1.6rem + 2.6vw, 4.6rem); }
+    .cover__lines a:not(.btn) { padding-block: 0.55rem; }
+    .cover__lines .btn { margin-top: var(--space-2xs); }
+  }
+
+  /* Phones: the photo is the cover image on top; the cover lines sit on forest below it */
+  @media (max-width: 52rem) {
+    .cover { display: block; min-height: 0; }
+    .cover__slides { position: relative; inset: auto; z-index: 0; aspect-ratio: 4 / 5; max-height: 64svh; width: 100%; }
+    .cover__scrim {
+      inset: 0 0 auto;
+      z-index: 1;
+      aspect-ratio: 4 / 5;
+      max-height: 64svh;
+      background: linear-gradient(to top, rgb(16 47 39 / 1) 0%, rgb(16 47 39 / 0.82) 14%, rgb(16 47 39 / 0) 38%);
+    }
+    .cover__body { position: relative; z-index: 2; margin-top: -4.5rem; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; padding-block: 0 var(--space-l); gap: var(--space-m); }
+    .cover__lines { grid-column: 1; grid-row: 1; align-self: end; }
+    .cover__title { grid-row: 2; font-size: 0.9375rem; letter-spacing: 0.22em; padding-top: var(--space-s); border-top: 1px solid rgb(242 235 221 / 0.3); }
+    .cover__controls { display: none; }
+    .cover__lines a:not(.btn) { padding-block: 0.55rem; }
+    .cover__lines .script { font-size: 3.2rem; }
+  }
+</style>

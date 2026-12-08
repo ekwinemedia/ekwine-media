@@ -1,0 +1,41 @@
+---
+/**
+ * The EKWINE Media logo, from the owner's files in public/brand/.
+ * variant: horizontal (name + tagline), name (name only), stacked
+ * (horse above the name), mark (horse only), monogram (horse + E).
+ * tone: green on ivory grounds, ivory on forest/emerald grounds.
+ * The source files live in brand-source/; to update a logo, replace
+ * the file there and rerun the steps in brand-source/README.md.
+ */
+interface Props {
+  variant?: 'horizontal' | 'name' | 'stacked' | 'mark' | 'monogram';
+  tone?: 'green' | 'ivory';
+  alt?: string;
+  class?: string;
+  eager?: boolean;
+}
+const { variant = 'horizontal', tone = 'green', alt = 'EKWINE Media', class: cls, eager = false } = Astro.props;
+// Pixel size of each trimmed file, so the browser reserves the space
+const sizes = {
+  horizontal: [586, 86],
+  name: [586, 64],
+  stacked: [604, 239],
+  mark: [280, 437],
+  monogram: [345, 386],
+} as const;
+const [w, h] = sizes[variant];
+---
+<img
+  src={`/brand/${variant}-${tone}.png`}
+  width={w}
+  height={h}
+  alt={alt}
+  class:list={['logo', `logo--${variant}`, cls]}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  draggable="false"
+/>
+
+<style>
+  .logo { display: block; height: auto; max-width: 100%; }
+</style>

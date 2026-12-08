@@ -42,7 +42,7 @@ One equine specialist covering photography, videography and design, so a barn or
 
 - Name: **EKWINE Media** as the public brand; "EK White Photo Design LLC" appears in the footer and legal pages.
 - Character requested by owner: unique, creative, professional, upscale, timeless, very easy to navigate.
-- Binding palette, fonts and signature details are specified in the owner's brief (see DESIGN.md once written): Ivory, Forest, Emerald, Sage, Antique Gold; serif capitals, one script accent, clean sans; gold rule-with-diamond dividers; show-program event cards; film-strip video row.
+- Binding palette and fonts are specified in the owner's brief (see DESIGN.md): Ivory, Forest, Emerald, Sage, Antique Gold; Spectral for headings and display, Karla for body, menu and buttons (owner's choice, December 2026), plus one Pinyon Script accent. Since December 2026 the look is an equestrian glossy magazine (owner's choice, "The Glossy"): the gold rule-with-diamond divider and the identical centered-heading pattern on every section were rejected by the owner and must not return. Film-strip video row stays.
 - References for structure only (no copying): shop-saddlethreads.com, nationalhorseman.com, theeqguide.com (menu ideas only).
 
 ## Evidence on Hand

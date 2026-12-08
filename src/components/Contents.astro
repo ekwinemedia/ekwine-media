@@ -1,0 +1,101 @@
+---
+/**
+ * "In this issue": the magazine's contents. Hovering (or focusing) a
+ * department brings its photograph up in the frame beside the list.
+ * On phones each department shows its own small photo instead.
+ */
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+interface Item { title: string; deck: string; href: string; photo: string; label: string }
+interface Props { heading: string; deck: string; items: Item[] }
+const { heading, deck, items } = Astro.props;
+---
+<section class="inside" aria-labelledby="inside-title" data-inside>
+  <div class="wrap inside__grid">
+    <div class="inside__list">
+      <h2 id="inside-title">{heading}</h2>
+      <p class="inside__deck">{deck}</p>
+      <ul class="toc">
+        {items.map((it, i) => (
+          <li style={`--d:${i + 2}`}>
+            <a href={it.href} data-toc={i}>
+              <span class="toc__thumb" aria-hidden="true"><Photo name={it.photo} label={it.label} sizes="5rem" widths={[160, 320]} /></span>
+              <span class="toc__text">
+                <span class="toc__title">{it.title}</span>
+                <span class="toc__deck">{it.deck}</span>
+              </span>
+              <Icon name="arrow" size={20} class="toc__arrow" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="inside__frame" aria-hidden="true" data-unveil>
+      <div class="frame__stack">
+        {items.map((it, i) => (
+          <div class:list={['frame__img', { 'is-active': i === 0 }]} data-frame={i}>
+            <Photo name={it.photo} label={it.label} sizes="(max-width: 52rem) 0px, 40vw" widths={[600, 900, 1300]} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-inside]').forEach((root) => {
+    const frames = [...root.querySelectorAll<HTMLElement>('[data-frame]')];
+    const set = (n: number) => frames.forEach((f, i) => f.classList.toggle('is-active', i === n));
+    root.querySelectorAll<HTMLElement>('[data-toc]').forEach((a) => {
+      const n = Number(a.dataset.toc);
+      a.addEventListener('mouseenter', () => set(n));
+      a.addEventListener('focus', () => set(n));
+    });
+  });
+</script>
+
+<style>
+  .inside { padding-block: var(--space-2xl); }
+  .inside__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 1rem + 5vw, 7rem); align-items: start; }
+  .inside h2 { font-size: var(--step-4); letter-spacing: 0.08em; }
+  .inside__deck { max-width: 50ch; margin-top: var(--space-m); color: var(--forest-muted); font-size: var(--step-1); line-height: 1.5; }
+  .toc { list-style: none; margin: var(--space-xl) 0 0; padding: 0; border-top: 1px solid var(--forest); }
+  .toc li { border-bottom: 1px solid rgb(16 47 39 / 0.22); }
+  .toc a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-m);
+    padding-block: var(--space-m);
+    text-decoration: none;
+  }
+  .toc__thumb { display: none; }
+  .toc__text { display: grid; gap: 0.35rem; }
+  .toc__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.6rem);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.05;
+    transition: transform 0.55s var(--ease-out), color 0.3s var(--ease-out);
+  }
+  .toc__deck { color: var(--forest-muted); font-size: 0.9375rem; }
+  .toc :global(.toc__arrow) { color: var(--emerald); opacity: 0; transform: translateX(-10px); transition: opacity 0.4s var(--ease-out), transform 0.5s var(--ease-out); }
+  .toc a:hover .toc__title, .toc a:focus-visible .toc__title { transform: translateX(10px); color: var(--emerald); }
+  .toc a:hover :global(.toc__arrow), .toc a:focus-visible :global(.toc__arrow) { opacity: 1; transform: none; }
+
+  .inside__frame { position: sticky; top: calc(var(--header-h) + var(--space-l)); }
+  .frame__stack { position: relative; aspect-ratio: 3 / 4; overflow: hidden; }
+  .frame__img { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity 0.7s var(--ease-out), transform 1.2s var(--ease-out); }
+  .frame__img.is-active { opacity: 1; transform: none; }
+
+  @media (max-width: 52rem) {
+    .inside__grid { grid-template-columns: minmax(0, 1fr); }
+    .inside__frame { display: none; }
+    .toc a { grid-template-columns: 5rem minmax(0, 1fr) auto; }
+    .toc__thumb { display: block; width: 5rem; aspect-ratio: 1; overflow: hidden; }
+    .toc :global(.toc__arrow) { opacity: 1; transform: none; }
+    .toc__thumb :global(.photo__label) { display: none; }
+  }
+</style>

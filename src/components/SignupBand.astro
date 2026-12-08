@@ -5,7 +5,6 @@
  * site is on Netlify; entries appear in Netlify > Forms).
  */
 import { site } from '../config/site';
-import Divider from './Divider.astro';
 interface Props { script?: string; title?: string; text?: string; formName?: string; eventName?: string }
 const {
   script = '',
@@ -18,41 +17,40 @@ const embed = site.newsletter.embed.trim();
 ---
 <section class="signup on-dark" aria-labelledby={`${formName}-title`}>
   <div class="wrap inner">
-    {script && <p class="script" aria-hidden="true">{script}</p>}
-    <h2 id={`${formName}-title`}>{title}</h2>
-    <Divider />
-    <p class="lede">{text}</p>
-    {embed
-      ? <div class="embed" set:html={embed} />
-      : (
-        <form class="form" name={formName} method="POST" action="/thanks" data-netlify="true" netlify-honeypot="company">
-          <input type="hidden" name="form-name" value={formName} />
-          {eventName && <input type="hidden" name="event" value={eventName} />}
-          <p class="visually-hidden"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></p>
-          <label class="visually-hidden" for={`${formName}-email`}>Email address</label>
-          <input id={`${formName}-email`} class="field" type="email" name="email" required autocomplete="email" placeholder="Your email address" />
-          <button class="btn btn--ivory" type="submit">Notify me</button>
-        </form>
-      )}
+    <div class="copy">
+      {script && <p class="script" aria-hidden="true">{script}</p>}
+      <h2 id={`${formName}-title`}>{title}</h2>
+      <p class="lede">{text}</p>
+    </div>
+    <div class="action">
+      {embed
+        ? <div class="embed" set:html={embed} />
+        : (
+          <form class="form" name={formName} method="POST" action="/thanks" data-netlify="true" netlify-honeypot="company">
+            <input type="hidden" name="form-name" value={formName} />
+            {eventName && <input type="hidden" name="event" value={eventName} />}
+            <p class="visually-hidden"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+            <label class="visually-hidden" for={`${formName}-email`}>Email address</label>
+            <input id={`${formName}-email`} class="field" type="email" name="email" required autocomplete="email" placeholder="Your email address" />
+            <button class="btn btn--ivory" type="submit">Notify me</button>
+          </form>
+        )}
+    </div>
   </div>
 </section>
 
 <style>
-  .signup { background: var(--emerald); color: var(--ivory); padding-block: var(--space-2xl); }
-  .inner { display: grid; justify-items: center; text-align: center; gap: var(--space-s); }
+  .signup { background: var(--emerald); color: var(--ivory); padding-block: var(--space-xl); }
+  .inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--space-l) clamp(2rem, 1rem + 5vw, 7rem); }
+  .copy { display: grid; gap: var(--space-s); }
   .script { color: var(--ivory); margin-bottom: -0.1em; }
-  h2 { max-width: 20ch; }
-  .lede { color: var(--ivory); opacity: 0.9; }
-  .form {
-    display: flex;
-    width: min(100%, 34rem);
-    margin-top: var(--space-s);
-    border: 1px solid rgb(242 235 221 / 0.6);
-  }
+  h2 { font-size: var(--step-3); max-width: 18ch; text-transform: none; letter-spacing: 0; }
+  .lede { color: var(--ivory); opacity: 0.9; max-width: 44ch; }
+  .form { display: flex; width: 100%; border: 1px solid rgb(242 235 221 / 0.6); }
   .field {
     flex: 1;
     min-width: 0;
-    min-height: 3.25rem;
+    min-height: 3.5rem;
     padding: 0 1.1rem;
     background: transparent;
     border: 0;
@@ -62,7 +60,10 @@ const embed = site.newsletter.embed.trim();
   }
   .field::placeholder { color: var(--field-hint); opacity: 1; }
   .field:focus-visible { outline: 2px solid var(--ivory); outline-offset: -4px; }
-  .form .btn { min-height: 3.25rem; flex: none; }
+  .form .btn { min-height: 3.5rem; flex: none; }
+  @media (max-width: 52rem) {
+    .inner { grid-template-columns: minmax(0, 1fr); }
+  }
   @media (max-width: 30rem) {
     .form { flex-direction: column; border: 0; gap: var(--space-xs); }
     .field { border: 1px solid rgb(242 235 221 / 0.6); }

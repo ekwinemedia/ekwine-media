@@ -26,3 +26,9 @@ pnpm-debug.log*
 # Impeccable local cache
 .impeccable/hook.cache.json
 .impeccable/review/
+
+# Owner's original photos (sorted and resized into src/assets/photos)
+photos-inbox/
+
+# Screenshots of other sites used as design inspiration (not ours to publish)
+.impeccable/reference/

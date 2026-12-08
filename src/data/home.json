@@ -1,56 +1,94 @@
 {
-  "hero": {
+  "cover": {
     "scriptWord": "Grace",
     "headline": "Equine photography, film & design",
     "buttonLabel": "Book a Session",
     "slides": [
       {
-        "label": "Hero photo 1: horse & rider, wide landscape",
-        "alt": ""
+        "name": "hero-1",
+        "label": "golden-hour conformation",
+        "alt": "A dark bay filly stands square on a gravel lane at sunset, framed by wooden fencing.",
+        "focus": "38% 50%"
       },
       {
-        "label": "Hero photo 2: portrait at the barn",
-        "alt": ""
+        "name": "hero-2",
+        "label": "show ring",
+        "alt": "A black horse trots out in a sawdust show ring as a handler runs alongside and the crowd watches from the stands.",
+        "focus": "46% 50%"
       },
       {
-        "label": "Hero photo 3: jumping, show ring",
-        "alt": ""
+        "name": "hero-3",
+        "label": "foal on the farm",
+        "alt": "A dark bay foal stands on a farm lane under a clear blue sky, black board fencing behind.",
+        "focus": "40% 50%"
+      }
+    ],
+    "lines": [
+      {
+        "title": "In the show ring",
+        "deck": "This season's galleries",
+        "href": "/events"
+      },
+      {
+        "title": "The sale horse",
+        "deck": "Photos and film that sell",
+        "href": "/portfolio/videography"
+      },
+      {
+        "title": "Barn branding",
+        "deck": "Logos, signage & show ads",
+        "href": "/portfolio/design"
       }
     ]
   },
-  "intro": {
-    "scriptWord": "Crafted",
-    "heading": "One studio, three crafts",
-    "text": "Photography, film and design from someone who knows horses, so your barn, your brand and your horse look like themselves everywhere they appear.",
-    "panels": [
+  "contents": {
+    "heading": "In this issue",
+    "deck": "Photography, film and design from someone who knows horses, so your barn, your brand and your horse look like themselves everywhere they appear.",
+    "items": [
       {
         "title": "Photography",
-        "text": "Show coverage, portraits and sale-horse sessions with an editorial eye.",
+        "deck": "Show coverage, portraits and sale horses with an editorial eye",
         "href": "/portfolio/photography",
-        "label": "Photography sample image"
+        "photo": "craft-photography",
+        "label": "photography"
       },
       {
         "title": "Videography",
-        "text": "Short films, sale videos and show reels, shot and edited in-house.",
+        "deck": "Short films, sale videos and show reels, shot and edited in-house",
         "href": "/portfolio/videography",
-        "label": "Videography still"
+        "photo": "craft-videography",
+        "label": "a film still"
       },
       {
         "title": "Design",
-        "text": "Logos, barn branding and show ads that match your photography.",
+        "deck": "Logos, barn branding and show ads that match your photos",
         "href": "/portfolio/design",
-        "label": "Design mockup"
+        "photo": "craft-design",
+        "label": "a design piece"
+      },
+      {
+        "title": "Show galleries",
+        "deck": "Find your show and order your photos",
+        "href": "/events",
+        "photo": "craft-events",
+        "label": "a show moment"
+      },
+      {
+        "title": "The shop",
+        "deck": "Prints, downloads and barn design kits",
+        "href": "/shop",
+        "photo": "craft-shop",
+        "label": "a print or product",
+        "shop": true
       }
     ]
   },
-  "about": {
+  "feature": {
     "scriptWord": "Hello",
     "heading": "Rider first, then photographer",
-    "text": "Draft: replace with your own words. I'm [your name], the rider, photographer and designer behind EKWINE Media. Because I ride, I know the moment that matters: the ear flick before a fence, the quiet at the in-gate. I photograph, film and design for barns, brands and owners who want images that feel as good as the horse does."
-  },
-  "plate": {
-    "label": "Full-width plate: your signature image",
-    "plate": "Plate I",
-    "caption": "Caption: the horse, the place, the moment (replace with your own)."
+    "text": "Draft: replace with your own words. I'm [your name], the rider, photographer and designer behind EKWINE Media. Because I ride, I know the moment that matters: the ear flick before a fence, the quiet at the in-gate. I photograph, film and design for barns, brands and owners who want images that feel as good as the horse does.",
+    "photo": "feature",
+    "label": "a portrait (swap in one of you with a horse)",
+    "alt": "A glossy bay horse stands in late-afternoon light, half framed by an ivy-covered tree trunk."
   }
 }

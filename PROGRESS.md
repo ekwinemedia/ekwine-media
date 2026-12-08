@@ -1,6 +1,6 @@
 # EKWINE Media website: progress
 
-_Last updated: 2026-12-07, end of Stage 3._
+_Last updated: 2026-12-07, Home redesign ("The Glossy")._
 
 ## How to preview
 1. Open Terminal (or VS Code's terminal) in `Documents/ekwine-media`.
@@ -12,7 +12,8 @@ _Last updated: 2026-12-07, end of Stage 3._
 - **Galleries:** Pixieset (client galleries, print and download sales).
 - **Booking:** most clients book by phone, so there's a tap-to-call bar on phones. Pixieset Studio Manager is recommended for contracts, invoices, deposits and Google Calendar sync (owner to confirm).
 - **Brand:** "EKWINE Media" publicly; "EK White Photo Design LLC" in the footer and legal pages.
-- **Fonts:** Bodoni Moda (headings, spaced capitals), Pinyon Script (one accent word per section), Jost (body, menu, buttons). All self-hosted in `public/fonts/`.
+- **Fonts:** Spectral (headings), Karla (body, menu, buttons), Pinyon Script (one accent word per spread). All self-hosted in `public/fonts/`. Changed from Bodoni Moda + Jost at your request.
+- **Look:** "The Glossy", an equestrian magazine, chosen after the first design felt too AI. The gold diamond divider and the same centered heading on every section are retired.
 - **Contrast:** every pairing checked. See the `/styleguide` page. Small event tags use a lighter sage (`#8AA18D`), which gives forest text 5.19:1.
 - **Design records:** `PRODUCT.md` (business facts), `DESIGN.md` (the design system: colors, type, components, rules) and `.impeccable/surfaces/` (the design direction).
 - **Gold buttons:** gold fill is only for **Book Now**. Every other main button is emerald, or ivory on dark bands.
@@ -56,8 +57,19 @@ _Last updated: 2026-12-07, end of Stage 3._
   - `/about`: portrait, story, "How I work", areas served, testimonials
   - page text lives in `src/data/booking.json`, `galleries.json` and `about.json`
   - design review: every fix applied (verdict: ship), and DESIGN.md updated
+- [x] **Home redesign, "The Glossy":**
+  - a magazine masthead (very wide EKWINE, menu below); on scroll it shrinks to a slim emerald bar
+  - a full-width cover photo slideshow with magazine cover lines; on phones, the photo sits on top and the lines sit below it
+  - "In this issue": hover a department and its photo swaps in beside the list
+  - Photo galleries: each show is a magazine cover you can drag or arrow through. The season line (e.g. "Winter 2026–27") comes from your next show
+  - a feature spread with a gently moving photo, then the shop, a pull quote and the sign-up
+  - your logo everywhere: the full logo at the top, the name in the phone header and scroll bar, the stacked logo in the footer, the horse on each show cover, and the E monogram as the browser-tab icon. Logo files and how to update them: `brand-source/README.md`
+  - your own photos throughout. To change one, drop a JPG named after its slot into `src/assets/photos/` (see the README there)
+  - motion is elegant and subtle, and turns off for visitors who ask their device for reduced motion
+  - design review: every fix applied, and DESIGN.md rewritten for the new look
 
 ## Next
+- [ ] **Your approval of the new Home**, then the same look on Portfolio, Events, Booking, Client Galleries and About
 - [ ] Stage 6: Shop with the on/off switch
 - [ ] Stage 7: Legal pages, SEO, accessibility and image protection
 - [ ] Stage 8: Editing panel and README guides
@@ -74,8 +86,12 @@ _Last updated: 2026-12-07, end of Stage 3._
 - [ ] Instagram / Facebook / YouTube / Vimeo links
 - [ ] Confirm Pixieset Studio Manager for booking, contracts and invoices
 - [ ] Email sign-up provider (Flodesk or MailerLite suggested)
-- [ ] Logo files (a text wordmark is used until then)
-- [ ] Hero photos or video, portfolio images, headshot and bio
+- [x] Logo files
+- [ ] Optional: an SVG or 2000px+ version of the logo, for extra-sharp screens (the current files are 640px)
+- [ ] A design sample (logo, barn branding) for the Design spot on Home
+- [ ] Product photos for the barn brand kit and the cap
+- [ ] A photo of you with a horse for the Home feature spread (a horse portrait stands in for now)
+- [ ] Portfolio images, headshot and bio
 - [ ] Testimonials and published-work credits (real ones only)
 - [ ] Old Pixieset page addresses to redirect
 - [ ] Your real show list (name, dates, venue, organizer, Pixieset gallery link, divisions) and cover or preview photos

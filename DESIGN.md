@@ -1,202 +1,174 @@
 ---
 name: EKWINE Media
-description: Equine photography, film and design, set like a bound horse-show program printed for a fine saddlery.
+description: Equine photography, film and design, set as the current issue of a glossy equestrian magazine.
 colors:
   ivory: "#F2EBDD"
   forest: "#102F27"
   emerald: "#185844"
   sage: "#78947F"
   antique-gold: "#B08A4F"
+  gold-lit: "#C29C62"
   sage-tag: "#8AA18D"
+  ivory-deep: "#E9E0CE"
+  paper: "#FFFFFF"
   forest-muted: "#54675E"
   ivory-muted: "#BABCB0"
-  ivory-deep: "#E9E0CE"
-  placeholder-stone: "#CFCBC2"
-  forest-scrim: "rgb(16 47 39 / 0.78)"
-  gold-lit: "#C29C62"
-  paper: "#FFFFFF"
   field-hint: "#C6CEBE"
+  forest-scrim: "rgb(16 47 39 / 0.78)"
+  placeholder-stone: "#CFCBC2"
   alert: "#8A2B1E"
 typography:
+  masthead:
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
+    fontSize: "clamp(2.6rem, 1.2rem + 4.6vw, 5.6rem)"
+    fontWeight: 500
+    lineHeight: 1
+    letterSpacing: "0.42em"
   display:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "clamp(1.9rem, 1.1rem + 3.6vw, 4.6rem)"
     fontWeight: 500
     lineHeight: 1.12
-    letterSpacing: "0.1em"
+    letterSpacing: "0.08em"
+  display-italic:
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
+    fontSize: "clamp(1.9rem, 1.1rem + 3.6vw, 4.6rem)"
+    fontWeight: 500
+    lineHeight: 1.12
+    letterSpacing: "0em"
   headline:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "clamp(1.9rem, 1.5rem + 1.8vw, 3.1rem)"
     fontWeight: 500
     lineHeight: 1.12
     letterSpacing: "0.16em"
-  title-lg:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
-    fontSize: "clamp(1.5rem, 1.3rem + 0.9vw, 2.1rem)"
+  headline-italic:
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
+    fontSize: "clamp(1.9rem, 1.5rem + 1.8vw, 3.1rem)"
     fontWeight: 500
     lineHeight: 1.12
-    letterSpacing: "0.16em"
+    letterSpacing: "0em"
+  headline-sentence:
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
+    fontSize: "clamp(1.9rem, 1.5rem + 1.8vw, 3.1rem)"
+    fontWeight: 500
+    lineHeight: 1.12
+    letterSpacing: "0em"
+  cover-line:
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
+    fontSize: "clamp(1.45rem, 1rem + 1.2vw, 2.1rem)"
+    fontWeight: 500
+    lineHeight: 1.1
+    letterSpacing: "0.12em"
+  contents-title:
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
+    fontSize: "clamp(1.6rem, 1.1rem + 1.6vw, 2.6rem)"
+    fontWeight: 500
+    lineHeight: 1.05
+    letterSpacing: "0.1em"
+  issue-line:
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
+    fontSize: "clamp(1.1rem, 0.8rem + 0.9vw, 1.5rem)"
+    fontWeight: 500
+    lineHeight: 1.4
+    letterSpacing: "0.2em"
+  cover-name:
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
+    fontSize: "clamp(1.35rem, 1.1rem + 0.6vw, 1.7rem)"
+    fontWeight: 500
+    lineHeight: 1.15
+    letterSpacing: "0.12em"
   title:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
     fontSize: "clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem)"
     fontWeight: 500
     lineHeight: 1.12
     letterSpacing: "0.14em"
-  quote:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
-    fontSize: "clamp(1.25rem, 1.05rem + 0.8vw, 1.65rem)"
+  spine:
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
+    fontSize: "clamp(1.6rem, 1rem + 2vw, 3rem)"
     fontWeight: 400
-    lineHeight: 1.45
+    letterSpacing: "0.3em"
+  pull-quote:
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
+    fontSize: "clamp(1.5rem, 1.1rem + 1.4vw, 2.3rem)"
+    fontWeight: 400
+    lineHeight: 1.35
+  folio:
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+  drop-cap:
+    fontFamily: "Spectral, Georgia, Times New Roman, serif"
+    fontSize: "4.2em"
+    fontWeight: 500
+    lineHeight: 0.82
   script:
     fontFamily: "Pinyon Script, Snell Roundhand, cursive"
     fontSize: "clamp(2.6rem, 2rem + 3vw, 4.8rem)"
     fontWeight: 400
     lineHeight: 1
     letterSpacing: "0em"
+  script-cover:
+    fontFamily: "Pinyon Script, Snell Roundhand, cursive"
+    fontSize: "clamp(3.4rem, 1.8rem + 4vw, 6.5rem)"
+    fontWeight: 400
+    lineHeight: 1
+  lead:
+    fontFamily: "Karla, Helvetica Neue, Arial, system-ui, sans-serif"
+    fontSize: "clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem)"
+    fontWeight: 400
+    lineHeight: 1.5
   body:
-    fontFamily: "Jost, Avenir Next, Futura, system-ui, sans-serif"
+    fontFamily: "Karla, Helvetica Neue, Arial, system-ui, sans-serif"
     fontSize: "clamp(1rem, 0.96rem + 0.2vw, 1.0625rem)"
     fontWeight: 400
     lineHeight: 1.65
+  long-read:
+    fontFamily: "Karla, Helvetica Neue, Arial, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.75
+  deck:
+    fontFamily: "Karla, Helvetica Neue, Arial, system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 500
+    letterSpacing: "0.02em"
   small:
-    fontFamily: "Jost, Avenir Next, Futura, system-ui, sans-serif"
+    fontFamily: "Karla, Helvetica Neue, Arial, system-ui, sans-serif"
     fontSize: "clamp(0.8rem, 0.78rem + 0.1vw, 0.86rem)"
     fontWeight: 400
     lineHeight: 1.65
-  label:
-    fontFamily: "Jost, Avenir Next, Futura, system-ui, sans-serif"
+  button:
+    fontFamily: "Karla, Helvetica Neue, Arial, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "0.24em"
   nav:
-    fontFamily: "Jost, Avenir Next, Futura, system-ui, sans-serif"
-    fontSize: "0.78rem"
+    fontFamily: "Karla, Helvetica Neue, Arial, system-ui, sans-serif"
+    fontSize: "0.8125rem"
     fontWeight: 500
-    letterSpacing: "0.22em"
+    letterSpacing: "0.2em"
   tag:
-    fontFamily: "Jost, Avenir Next, Futura, system-ui, sans-serif"
+    fontFamily: "Karla, Helvetica Neue, Arial, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 600
     lineHeight: 1.4
     letterSpacing: "0.18em"
-  micro-label:
-    fontFamily: "Jost, Avenir Next, Futura, system-ui, sans-serif"
+  call-bar:
+    fontFamily: "Karla, Helvetica Neue, Arial, system-ui, sans-serif"
+    fontSize: "0.78rem"
+    fontWeight: 600
+    letterSpacing: "0.2em"
+  stamp:
+    fontFamily: "Karla, Helvetica Neue, Arial, system-ui, sans-serif"
     fontSize: "0.6875rem"
-    fontWeight: 600
-    letterSpacing: "0.22em"
-  caption:
-    fontFamily: "Jost, Avenir Next, Futura, system-ui, sans-serif"
-    fontSize: "0.9375rem"
-    fontWeight: 400
-    lineHeight: 1.5
-  program-name:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
-    fontSize: "clamp(1.1rem, 1rem + 0.35vw, 1.3rem)"
-    fontWeight: 500
-    lineHeight: 1.25
-    letterSpacing: "0.14em"
-  product-name:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
-    fontSize: "1.05rem"
-    fontWeight: 500
-    lineHeight: 1.3
-    letterSpacing: "0.12em"
-  product-name-phone:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
-    fontSize: "0.95rem"
-    fontWeight: 500
-    lineHeight: 1.3
-    letterSpacing: "0.06em"
-  menu-link:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
-    fontSize: "clamp(1.6rem, 1.2rem + 2vw, 2.2rem)"
-    fontWeight: 500
-    letterSpacing: "0.14em"
-  plate-number:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
-    fontSize: "0.875rem"
-    fontWeight: 500
-    letterSpacing: "0.2em"
-  wordmark-header:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
-    fontSize: "clamp(1.25rem, 1rem + 0.9vw, 1.7rem)"
-    fontWeight: 500
-    lineHeight: 1
-    letterSpacing: "0.3em"
-  wordmark-header-sub:
-    fontFamily: "Jost, Avenir Next, Futura, system-ui, sans-serif"
-    fontSize: "0.6rem"
-    fontWeight: 500
-    letterSpacing: "0.5em"
-  wordmark-footer:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
-    fontSize: "2rem"
-    fontWeight: 500
-    lineHeight: 1
-    letterSpacing: "0.3em"
-  wordmark-footer-sub:
-    fontFamily: "Jost, Avenir Next, Futura, system-ui, sans-serif"
-    fontSize: "0.68rem"
-    fontWeight: 500
-    letterSpacing: "0.5em"
-  schedule-day:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
-    fontSize: "clamp(1.5rem, 1.3rem + 0.9vw, 2.1rem)"
-    fontWeight: 500
-    lineHeight: 1.1
-    letterSpacing: "0.04em"
-    fontFeature: "lnum"
-  label-lg:
-    fontFamily: "Jost, Avenir Next, Futura, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "0.24em"
-  numeral:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
-    fontSize: "clamp(1.9rem, 1.5rem + 1.8vw, 3.1rem)"
-    fontWeight: 500
-    lineHeight: 1
-    fontFeature: "lnum"
-  step-title:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
-    fontSize: "1.05rem"
-    fontWeight: 500
-    lineHeight: 1.12
-    letterSpacing: "0.14em"
-  price:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
-    fontSize: "clamp(1rem, 0.96rem + 0.2vw, 1.0625rem)"
-    fontWeight: 500
-    letterSpacing: "0.06em"
-    fontFeature: "lnum"
-  drop-cap:
-    fontFamily: "Bodoni Moda, Didot, Bodoni 72, Georgia, serif"
-    fontSize: "4.4em"
-    fontWeight: 500
-    lineHeight: 0.82
-  field-label:
-    fontFamily: "Jost, Avenir Next, Futura, system-ui, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 600
-    letterSpacing: "0.2em"
-  question:
-    fontFamily: "Jost, Avenir Next, Futura, system-ui, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 500
-  long-read:
-    fontFamily: "Jost, Avenir Next, Futura, system-ui, sans-serif"
-    fontSize: "1.0625rem"
-    fontWeight: 400
-    lineHeight: 1.75
-  venue:
-    fontFamily: "Jost, Avenir Next, Futura, system-ui, sans-serif"
-    fontSize: "0.8125rem"
     fontWeight: 600
     letterSpacing: "0.22em"
 rounded:
   none: "0px"
+  round: "50%"
 spacing:
   3xs: "0.25rem"
   2xs: "0.5rem"
@@ -211,75 +183,64 @@ components:
   button-primary:
     backgroundColor: "{colors.emerald}"
     textColor: "{colors.ivory}"
-    typography: "{typography.label}"
+    typography: "{typography.button}"
     rounded: "{rounded.none}"
     padding: "0.85em 1.9em"
     height: "3rem"
   button-primary-hover:
     backgroundColor: "{colors.forest}"
     textColor: "{colors.ivory}"
-  button-primary-lg:
-    backgroundColor: "{colors.emerald}"
-    textColor: "{colors.ivory}"
-    typography: "{typography.label-lg}"
-    rounded: "{rounded.none}"
-    padding: "0.85em 2.4em"
-    height: "3.5rem"
   button-book-now:
     backgroundColor: "{colors.antique-gold}"
     textColor: "{colors.forest}"
-    typography: "{typography.label}"
+    typography: "{typography.button}"
     rounded: "{rounded.none}"
-    padding: "0.85em 1.9em"
-    height: "3rem"
+    padding: "0.7em 1.4em"
+    height: "2.6rem"
   button-book-now-hover:
     backgroundColor: "{colors.gold-lit}"
     textColor: "{colors.forest}"
-  button-book-now-header:
-    backgroundColor: "{colors.antique-gold}"
-    textColor: "{colors.forest}"
-    padding: "0.7em 1.4em"
-    height: "2.6rem"
   button-ivory:
     backgroundColor: "{colors.ivory}"
     textColor: "{colors.forest}"
-    typography: "{typography.label}"
+    typography: "{typography.button}"
     rounded: "{rounded.none}"
     padding: "0.85em 1.9em"
-    height: "3rem"
+    height: "3.5rem"
   button-ivory-hover:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.forest}"
   button-ghost:
     textColor: "{colors.forest}"
-    typography: "{typography.label}"
+    typography: "{typography.button}"
     rounded: "{rounded.none}"
     padding: "0.85em 1.9em"
     height: "3rem"
   button-ghost-hover:
     backgroundColor: "{colors.forest}"
     textColor: "{colors.ivory}"
-  button-ghost-light:
+  round-control:
     textColor: "{colors.ivory}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "0.85em 1.9em"
-    height: "3rem"
-  button-ghost-light-hover:
+    rounded: "{rounded.round}"
+    size: "3rem"
+  round-control-hover:
     backgroundColor: "{colors.ivory}"
     textColor: "{colors.forest}"
-  program-tag:
+  event-tag:
     backgroundColor: "{colors.sage-tag}"
     textColor: "{colors.forest}"
     typography: "{typography.tag}"
     rounded: "{rounded.none}"
     padding: "0.3em 0.85em"
-  program-card:
+  masthead:
     backgroundColor: "{colors.ivory}"
     textColor: "{colors.forest}"
-    rounded: "{rounded.none}"
-    padding: "1.5rem 1rem"
-  masthead:
+    typography: "{typography.masthead}"
+  masthead-nav:
+    textColor: "{colors.forest}"
+    typography: "{typography.nav}"
+    padding: "0.55rem clamp(0.9rem, 0.2rem + 1.4vw, 1.8rem)"
+  slim-bar:
     backgroundColor: "{colors.emerald}"
     textColor: "{colors.ivory}"
     typography: "{typography.nav}"
@@ -287,300 +248,208 @@ components:
   call-bar:
     backgroundColor: "{colors.forest}"
     textColor: "{colors.ivory}"
-    typography: "{typography.nav}"
+    typography: "{typography.call-bar}"
     height: "3.5rem"
   call-bar-book:
     backgroundColor: "{colors.antique-gold}"
     textColor: "{colors.forest}"
-  mobile-menu:
+  cover-lines:
+    backgroundColor: "{colors.forest-scrim}"
+    textColor: "{colors.ivory}"
+    typography: "{typography.cover-line}"
+    width: "minmax(19rem, 30rem)"
+  contents-row:
+    textColor: "{colors.forest}"
+    typography: "{typography.contents-title}"
+    padding: "1.5rem 0"
+  contents-row-hover:
+    textColor: "{colors.emerald}"
+  show-cover:
     backgroundColor: "{colors.forest}"
     textColor: "{colors.ivory}"
+    typography: "{typography.cover-name}"
+    rounded: "{rounded.none}"
+    padding: "1.1rem 1.2rem 1.2rem"
+    width: "clamp(16rem, 12rem + 9vw, 22rem)"
+  galleries-band:
+    backgroundColor: "{colors.forest}"
+    textColor: "{colors.ivory}"
+    typography: "{typography.display-italic}"
+  shop-band:
+    backgroundColor: "{colors.ivory-deep}"
+    textColor: "{colors.forest}"
+    typography: "{typography.headline-italic}"
+  product-card:
+    backgroundColor: "{colors.placeholder-stone}"
+    textColor: "{colors.forest}"
+    typography: "{typography.title}"
+    rounded: "{rounded.none}"
+  product-stamp:
+    textColor: "{colors.forest}"
+    typography: "{typography.stamp}"
+    rounded: "{rounded.none}"
+    padding: "0.3em 0.9em"
+  signup-band:
+    backgroundColor: "{colors.emerald}"
+    textColor: "{colors.ivory}"
+    typography: "{typography.headline-sentence}"
   signup-field:
     textColor: "{colors.ivory}"
     typography: "{typography.body}"
     rounded: "{rounded.none}"
     padding: "0 1.1rem"
-    height: "3.25rem"
-  schedule-row:
+    height: "3.5rem"
+  pull-quote:
     textColor: "{colors.forest}"
-    typography: "{typography.program-name}"
-    padding: "1.5rem 0"
-  schedule-row-on-emerald:
-    backgroundColor: "{colors.emerald}"
-    textColor: "{colors.ivory}"
-  filter-chip:
-    textColor: "{colors.forest}"
-    typography: "{typography.tag}"
-    rounded: "{rounded.none}"
-    padding: "0 1.1rem"
-    height: "2.5rem"
-  filter-chip-active:
+    typography: "{typography.pull-quote}"
+  mobile-menu:
     backgroundColor: "{colors.forest}"
     textColor: "{colors.ivory}"
-  portfolio-tab:
-    textColor: "{colors.forest-muted}"
-    typography: "{typography.label}"
-    padding: "0.7rem 0"
-  portfolio-tab-current:
-    textColor: "{colors.forest}"
-  gallery-viewer:
-    backgroundColor: "{colors.forest}"
-    textColor: "{colors.ivory}"
-    padding: "4rem clamp(0.5rem, 0.2rem + 5vw, 6rem) 5rem"
-  film-strip:
-    backgroundColor: "{colors.forest}"
-    textColor: "{colors.ivory}"
-    typography: "{typography.label}"
-  film-play:
-    backgroundColor: "{colors.forest-scrim}"
-    textColor: "{colors.ivory}"
-    size: "5rem"
-  design-spec-row:
-    textColor: "{colors.forest}"
-    typography: "{typography.body}"
-    padding: "0.7rem 0"
-  protect-note:
-    textColor: "{colors.forest-muted}"
-    typography: "{typography.label}"
-  book-band:
-    backgroundColor: "{colors.emerald}"
-    textColor: "{colors.ivory}"
-  count-chip:
-    backgroundColor: "{colors.sage-tag}"
-    textColor: "{colors.forest}"
-    typography: "{typography.tag}"
-    rounded: "{rounded.none}"
-    size: "1.7rem"
-  filter-field:
-    textColor: "{colors.forest}"
-    typography: "{typography.body}"
-    rounded: "{rounded.none}"
-    padding: "0.4rem 0"
-    height: "2.75rem"
-  notify-field:
-    textColor: "{colors.forest}"
-    typography: "{typography.body}"
-    rounded: "{rounded.none}"
-    padding: "0 1rem"
-    height: "3.25rem"
-  removal-note:
-    textColor: "{colors.forest}"
-    typography: "{typography.caption}"
-    rounded: "{rounded.none}"
-    padding: "1.5rem 2.5rem"
-  program-name:
-    textColor: "{colors.forest}"
-    typography: "{typography.program-name}"
   footer:
     backgroundColor: "{colors.forest}"
     textColor: "{colors.ivory}"
-  image-placeholder:
-    backgroundColor: "{colors.placeholder-stone}"
-    textColor: "{colors.forest}"
-  page-head:
-    textColor: "{colors.forest}"
-    typography: "{typography.headline}"
-    padding: "1.5rem 0 2.5rem"
-  paper-sheet:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.forest}"
-    rounded: "{rounded.none}"
-    padding: "clamp(1.5rem, 0.9rem + 2.4vw, 3rem)"
-  entry-field:
-    textColor: "{colors.forest}"
     typography: "{typography.body}"
-    rounded: "{rounded.none}"
-    padding: "0.55rem 0.1rem"
-    height: "2.9rem"
-  entry-field-label:
-    textColor: "{colors.forest}"
-    typography: "{typography.field-label}"
-  entry-field-optional:
-    textColor: "{colors.forest-muted}"
-  talk-number:
-    textColor: "{colors.forest}"
-    typography: "{typography.numeral}"
-  talk-number-hover:
-    textColor: "{colors.emerald}"
-  prize-row:
-    textColor: "{colors.forest}"
-    typography: "{typography.body}"
-    padding: "1rem 0"
-  prize-price:
-    textColor: "{colors.forest}"
-    typography: "{typography.price}"
-  order-step-number:
-    backgroundColor: "{colors.emerald}"
-    textColor: "{colors.ivory}"
-    typography: "{typography.numeral}"
-    rounded: "{rounded.none}"
-    size: "4.6rem"
-  gallery-step-number:
-    textColor: "{colors.emerald}"
-    typography: "{typography.numeral}"
-  step-title:
-    typography: "{typography.step-title}"
-  faq-row:
-    textColor: "{colors.forest}"
-    typography: "{typography.question}"
-    padding: "1.5rem 0"
-  portrait-plate:
-    rounded: "{rounded.none}"
-    padding: "10px"
-  drop-cap:
-    textColor: "{colors.emerald}"
-    typography: "{typography.drop-cap}"
-  credo-entry:
-    textColor: "{colors.forest}"
-    padding: "0.75rem clamp(1.25rem, 0.5rem + 2.5vw, 3rem)"
-  venue-line:
-    textColor: "{colors.forest}"
-    typography: "{typography.venue}"
 ---
 
 # Design System: EKWINE Media
 
 ## Overview
 
-**Creative North Star: "The Saddlery Show Program"**
+**Creative North Star: "The Glossy"**
 
-The site is a bound horse-show catalogue printed for a fine saddlery. Pages are ivory paper; menus and feature sections are emerald cloth bands; ink is forest, never black. Antique gold behaves like foil stamping: hairline rules with a centered lozenge, a gold edge under the masthead, tiny drawn icons, and exactly one gold-filled button, Book Now. Titles are set in tracked Bodoni Moda capitals, everything a visitor reads or presses is Jost, and each section may carry one Pinyon Script word above its title like a calligrapher's flourish.
+The site is the current issue of a glossy equestrian magazine. The home page is the cover: a wide ivory masthead carrying the owner's horizontal logo, a full-bleed cover photograph, and cover lines stacked over a forest scrim that open the site. Below the cover each department gets its own spread with its own head: a capitals contents list with a photograph that changes on hover, a forest band of show galleries set as magazine covers, a half-and-half feature spread with a vertical spine and a drop cap, an italic "From the shop" page, a pull quote with an oversized quotation mark, and a sentence-case sign-up band. No two spreads open the same way.
 
-Composition is centered and ruled, the way a program page is. Section heads stack script word, caps title and gold divider on the center axis; photography arrives as full plates (the hero slideshow, the framed "Plate I" figure with its catalogue caption) rather than as a wall of floating thumbnails. Density is generous: sections breathe on a fluid 4.5–8rem vertical rhythm, and the work carries the page while the interface recedes. The world refuses the photographer-template grid of floating thumbnails and the dark-moody "luxury" splash; dark surfaces here are emerald and forest bands set into an ivory book, not a black page.
+Photography carries the issue. Photographs run full-bleed or as large crops, never as a template grid of floating thumbnails. Type has three voices: Spectral for the editorial voice (capitals for the masthead, cover lines and contents, italic for department titles, sentence case for direct asks), Karla for everything a visitor reads at length or presses, and one Pinyon Script word per spread. Gold is a print accent: the Book Now fill, hairlines and folio marks, and gold type only on forest.
 
-Everything is square-cornered and flat at rest. Depth comes from colour bands and hairlines; soft forest-tinted shadows appear only as a response to scroll or hover. Phones get the same book, plus a sticky Call / Text / Book bar, because most bookings begin with a phone call.
+Motion is editorial and sparing: one orchestrated cover entrance, photographs that unveil with a clip-path as they enter, a slow parallax on the feature photograph, the contents photo swap, drag-scroll show covers and cross-document view transitions. Each spread moves in its own way, and reduced motion turns all of it off. The owner rejected the earlier "show program" world (the gold rule-with-diamond divider, one centered head of title, divider and small tracked caps on every section, and the same fade-up on every section), and none of it returns.
+
+*Scope:* this file describes the target system shipped on Home and the shared shell (masthead, slim bar, mobile menu, call bar, footer). Portfolio, Events, Booking, Galleries and About still use the rejected world and will move to this system once the owner approves Home. Do not copy patterns from those pages.
 
 **Key Characteristics:**
-- Ivory paper ground (~60%), emerald bands, forest ink, gold as foil only.
-- Tracked Bodoni Moda capitals for titles; Jost for text, labels and controls; one Pinyon Script word per section at most.
-- Centered section heads closed by the gold rule-and-lozenge divider.
-- Square corners on every container, button, field and tag.
-- Flat at rest; soft forest shadows only on scroll or hover.
-- Photography as full plates; every unsupplied image is a visibly labelled placeholder.
-- WCAG AA on every text pairing, with the ratios recorded on /styleguide.
+- Ivory paper masthead and reading spreads; full-bleed photography for the cover and spreads; forest as the deep band; emerald for the slim bar and the sign-up band.
+- Spectral as the editorial voice, Karla for text and controls, one Pinyon Script word per spread.
+- A different head on every spread: capitals, Spectral italic or sentence case, chosen per department.
+- Tracked Karla capitals only on navigation, buttons, event tags and the call bar.
+- Square corners. Round shapes only on carousel and media controls.
+- Flat at rest; soft forest-tinted shadows only on scroll or hover.
+- Each spread moves differently, and reduced motion turns all motion off.
+- WCAG AA on every pairing, including text over photographs.
+
+
+### Logo
+The owner's logo is the brand's signature; the site never retypes it. Source files are in `brand-source/` (640px transparent PNGs, logo green #16422B); `node brand-source/make-logos.mjs` writes trimmed green and ivory copies to `public/brand/` and the icons. Use the `Logo` component (`variant`, `tone`):
+- **horizontal** (name, horse and "by EKWHITE Photo & Design LLC"): the desktop masthead, at most 586px wide (its native size).
+- **name** (name and horse, no tagline): the phone masthead (green), the slim bar and the mobile menu (ivory).
+- **stacked** (horse above the name): the footer, in ivory, 15rem.
+- **mark** (horse only): the small mast on each show cover, ivory, 1.6rem tall.
+- **monogram** (horse and E): favicon and home-screen icon on ivory.
+Green on ivory grounds, ivory on forest and emerald. No other colors, outlines, effects or re-spacing. A vector or 2000px+ file is still owed by the owner for sharper high-density screens.
 
 ## Colors
 
-Five owner-fixed brand colours (hexes are binding and never change) plus a small set of derived tints, each checked for AA.
+Five owner-fixed brand colors (the hexes never change) and a small set of derived tints, each checked for WCAG AA.
 
 ### Primary
-- **Emerald Cloth** (#185844): the signature. Masthead band, section bands (events, sign-up), main buttons, the script word on ivory, focus ring on light surfaces, `theme-color`. Ivory on emerald is 7.03:1; emerald on ivory is 7.03:1.
+- **Emerald Cloth** (#185844): the slim sticky bar, the sign-up band, main buttons, the script word and drop cap on ivory, contents hover color, the pull-quote mark, focus ring on light surfaces, `theme-color`. Ivory on emerald is 7.03:1 both ways.
 
 ### Secondary
-- **Antique Gold Foil** (#B08A4F): decoration and one fill. Hairline rules, the divider lozenge, the masthead's bottom edge, the program-card inset frame, the active slideshow diamond, small drawn icons on forest, and the Book Now fill. Forest on gold is 4.52:1. Gold text is permitted only on forest (4.52:1, footer column labels and icons), never on ivory (2.68:1) or emerald (2.62:1).
+- **Antique Gold** (#B08A4F): the Book Now fill (masthead, slim bar, mobile menu, call bar cell), the slim bar and call bar hairlines, the feature spine's rule, the wordmark's rules, the dropdown's top edge, and gold type and icons on forest (folio line, footer icons and link underlines). Forest on gold, and gold on forest, are 4.52:1.
 - **Gold Lit** (#C29C62): Book Now hover only. Forest on it is 5.64:1.
 
 ### Tertiary
-- **Sage** (#78947F): the owner's program-card stock. In the shipped build it is held in reserve and appears only as the scrollbar thumb; forest on plain sage is 4.35:1, so it carries large text only, and ivory or white never sits on it (2.79:1).
-- **Sage Tag Tint** (#8AA18D): sage plus 15% ivory. The stock for small program tags ("Photos Live", "Coming Soon") and dropdown hover rows. Forest on it is 5.19:1.
+- **Sage** (#78947F): held back. Appears only as the scrollbar thumb. Ivory on sage is 2.79:1, so ivory never sits on it.
+- **Sage Tag Tint** (#8AA18D): sage plus 15% ivory, the face of the event tags on the show covers. Forest on it is 5.19:1.
 
 ### Neutral
-- **Ivory Paper** (#F2EBDD): page ground, program-card face, dropdown panel, ivory button. Forest on ivory is 12.14:1.
-- **Ivory Deep** (#E9E0CE): the alternate light band (shop). Forest 10.99:1, muted forest 4.60:1, emerald 6.36:1.
-- **Forest Ink** (#102F27): all text on light surfaces, footer, mobile menu, call bar, hero ground, and the hover state of emerald buttons. Replaces black everywhere.
-- **Muted Forest** (#54675E): secondary text on ivory (5.09:1): card meta, craft descriptions, plate captions, testimonial details.
-- **Muted Ivory** (#BABCB0): secondary text on forest (7.48:1): footer blurb and base line, mobile sub-links.
-- **Placeholder Stone** (#CFCBC2): neutral image placeholder with a faint 135° forest hatch and a framed caps label.
-- **Forest Scrim** (rgb(16 47 39 / 0.78)): the overlay behind text on photos. Over a white photo it composites to #455D57, ivory text 5.99:1. The hero lays it as `linear-gradient(to top, scrim 0%, rgb(16 47 39 / 0.74) 66%, rgb(16 47 39 / 0) 96%)` plus `linear-gradient(to right, rgb(16 47 39 / 0.35), rgb(16 47 39 / 0) 60%)`, so the script word, headline and button sit on 74% or more.
-- **Paper** (#FFFFFF): the ivory button's hover, and the face of the paper sheet (the Booking entry blank and the Client Galleries instruction card). Forest on paper is 13.6:1, muted forest 6.0:1, alert 8.6:1.
+- **Ivory Paper** (#F2EBDD): masthead, contents, feature and pull-quote spreads, the ivory button. Forest on ivory is 12.14:1.
+- **Ivory Deep** (#E9E0CE): the shop spread. Forest 10.99:1, muted forest 4.60:1, emerald 6.36:1.
+- **Paper** (#FFFFFF): the dropdown panel and the ivory button's hover.
+- **Forest Ink** (#102F27): all text on light grounds, the galleries band, the footer, the mobile menu, the call bar, the cover's ground and every scrim. Used everywhere black would be.
+- **Muted Forest** (#54675E): secondary text on ivory (5.09:1): decks, the contents deck, testimonial detail, the feature's region line, the spine.
+- **Muted Ivory** (#BABCB0): secondary text on forest (7.48:1): the galleries deck, show-cover venue, footer column titles and base line, mobile sub-links.
 - **Field Hint** (#C6CEBE): placeholder text in fields on emerald (5.15:1).
-- **Alert** (#8A2B1E): errors and warnings on ivory (7.24:1) and paper (8.6:1): the failing rows of the /styleguide contrast report and the invalid state of entry-blank fields.
+- **Forest Scrim** (rgb(16 47 39 / 0.78)): the reference scrim. Over a white highlight it gives ivory text 6.01:1; at the 72% floor, 4.95:1.
+- **Placeholder Stone** (#CFCBC2): the ground behind product images.
+- **Alert** (#8A2B1E): errors on ivory (7.24:1) and paper (8.6:1). Not used on Home; reserved for forms.
 
 ### Named Rules
-**The Foil Rule.** Gold is foil, not ink. It draws rules, lozenges, edges, frames, dotted price leaders and tiny icons. It is never text on ivory or emerald; on emerald it is decoration only. Gold text appears only on forest, in small tracked caps.
+**The Gold On Forest Rule.** Gold type and gold icons only go on forest (4.52:1): the folio line, footer icons and link underlines. Never gold text on ivory (2.68:1) or emerald (2.62:1). On ivory and emerald, gold only appears as hairlines or as the Book Now fill.
 
-**The One Gold Button Rule.** A gold fill is reserved for Book Now: the header button, the phone call bar's Book cell and the mobile menu button. Every other main button is emerald with ivory text, or ivory with forest text on a dark band.
+**The One Gold Fill Rule.** Only Book Now gets a gold fill. Every other main button is emerald with ivory text, or ivory with forest text on a dark band. A gold button never carries any other label.
 
-**The Sage Stock Rule.** Never ivory or white on sage. Forest on plain sage (4.35:1) is for large text only; small tags use the sage tag tint (#8AA18D, 5.19:1).
+**The Sage Stock Rule.** Never ivory or white on sage. Small text on sage uses the sage tag tint with forest text.
 
-**The Forest Ink Rule.** There is no black. Text, dark grounds, shadows and overlays are all forest or forest at an alpha.
+**The Forest Ink Rule.** There is no black. Text, dark grounds, scrims and shadows are forest or forest at an alpha.
 
-**The Scrim Rule.** Text over a photograph always sits on a forest scrim of 72% or more at that text's position, so ivory text keeps at least 4.96:1 over a white highlight.
-
-*Open exception, pending the owner's decision:* the preview watermark (event previews and the photography gallery) is light text set directly on the photo with no scrim: white at 72% with a soft forest text shadow, `aria-hidden`. It departs from the Scrim Rule. Until the owner decides, do not extend it to any other text on photos.
+**The Scrim Rule.** Ivory text over a photograph sits on a forest scrim of at least 72% at the text's position (4.95:1 over a white highlight). Muted ivory is dimmer and needs at least 84% (4.52:1). Where the scrim is thinner, secondary text stays full ivory. Scrims are gradients that must still meet these floors at the text's position on every viewport width.
 
 ## Typography
 
-**Display Font:** Bodoni Moda (with Didot, Bodoni 72, Georgia), self-hosted variable 400–900, roman and italic
-**Body Font:** Jost (with Avenir Next, Futura, system-ui), self-hosted variable 300–700
+**Display Font:** Spectral (with Georgia, Times New Roman), self-hosted at 400, 500 and 600, plus italic 400 and 500
+**Body Font:** Karla (with Helvetica Neue, Arial, system-ui), self-hosted variable 300–700 plus italic 400
 **Script Font:** Pinyon Script (with Snell Roundhand, cursive), 400
 
-**Character:** High-contrast Didone capitals, widely tracked, give the engraved program-title voice; Jost's geometric clarity carries reading and every control. Pinyon Script is a single flourish, never a reading face.
+**Character:** Spectral is a bookish, slightly sharp serif that holds up in very wide capitals for the masthead and turns warm and conversational in italic. Karla is a plain grotesque that keeps reading and controls quiet. Pinyon Script adds one handwritten word per spread.
 
 ### Hierarchy
-- **Display** (Bodoni Moda 500, clamp(1.9rem → 4.6rem), line-height 1.12, 0.1em, uppercase): the page H1; the hero headline, max 15ch.
-- **Headline** (Bodoni Moda 500, clamp(1.9rem → 3.1rem), 1.12, 0.16em, uppercase): section H2s, balanced wrap.
-- **Title Large** (Bodoni Moda 500, clamp(1.5rem → 2.1rem), 0.16em, uppercase): the three craft titles.
-- **Title** (Bodoni Moda 500, clamp(1.2rem → 1.45rem), 0.14em, uppercase): H3s.
-- **Program Name** (Bodoni Moda 500, clamp(1.1rem → 1.3rem), 1.25, 0.14em, uppercase): event card and schedule row names.
-- **Schedule Day** (Bodoni Moda 500, clamp(1.5rem → 2.1rem), lining numerals, 0.04em; 1.5rem below 52rem): the date column of schedule rows, over a 0.75rem tracked month and year.
-- **Product Name** (Bodoni Moda 500, 1.05rem at 0.12em; 0.95rem at 0.06em below 36rem, uppercase): shop cards.
-- **Menu Link** (Bodoni Moda 500, clamp(1.6rem → 2.2rem), 0.14em, uppercase): full-screen mobile menu.
-- **Wordmark** (Bodoni Moda 500 at 0.3em over a Jost 500 sub at 0.5em): header name clamp(1.25rem → 1.7rem) with a 0.6rem sub; footer name 2rem with a 0.68rem sub.
-- **Plate Number** (Bodoni Moda, 0.875rem, 0.2em, uppercase): the "Plate I" catalogue number.
-- **Portfolio Head** (H1 at the headline step, clamp(1.9rem → 3.1rem)): portfolio pages set their H1 one step down from display, under a script word sized to the display step, clamp(1.9rem → 4.6rem). Portfolio index plate titles are H2 at the headline step, dropping to title-lg below 52rem.
-- **Page Head** (H1 at the headline step under a display-size script word): the shared head of Services & Booking, Client Galleries and the inquiry-sent page; the same proportions as the Portfolio Head.
-- **Numeral** (Bodoni Moda 500 at the headline step, clamp(1.9rem → 3.1rem), line-height 1, lining numerals): step numbers in the order of go and the gallery steps; the "Rather talk?" phone number uses it at 0.04em and line-height 1.1.
-- **Step Title** (Bodoni Moda 500, 1.05rem, 0.14em, uppercase): titles of booking and gallery steps.
-- **Price** (Bodoni Moda 500 at the body size, 0.06em, lining numerals, no wrap): prize-list prices at the end of their leaders.
-- **Drop Cap** (Bodoni Moda 500, 4.4em, line-height 0.82, emerald, floated): the first letter of the About story.
-- **Long Read** (Jost 400, 1.0625rem, line-height 1.75, measure 66ch): the About story.
-- **Question** (Jost 500, 1.125rem): FAQ disclosure questions.
-- **Field Label** (Jost 600, 0.75rem, 0.2em, uppercase): entry-blank labels; the "optional" marker beside them is Jost 400 at 0.08em, plain case, muted forest.
-- **Venue** (Jost 600, 0.8125rem, 0.22em, uppercase): the About service-area line.
-- **Quote** (Bodoni Moda italic 400, clamp(1.25rem → 1.65rem), 1.45): testimonials and the plate caption (0.9375rem italic, muted forest).
-- **Script** (Pinyon Script 400, clamp(2.6rem → 4.8rem), line-height 1, no case change): one word above a section title, pulled into it with a negative bottom margin (−0.1em; −0.35em in the hero). Emerald on ivory, ivory on dark bands; `aria-hidden`.
-- **Body** (Jost 400, clamp(1rem → 1.0625rem), 1.65): running text, measure 66ch; section intros cap at 52ch, craft text at 34ch.
-- **Small** (Jost, clamp(0.8rem → 0.86rem)): footer base line.
-- **Caption** (Jost 400, 0.9375rem): secondary and caption text: product price, testimonial detail, service-area line, plate caption size.
-- **Label** (Jost 600, 0.8125rem, 0.24em, uppercase): buttons, arrow links, jump links, the Clear-filters link and portfolio tabs (0.75rem at 0.16em at 30rem and below). Film-strip frame titles use it at 0.18em. The protect note uses the size in plain case, muted forest, centered. Large buttons step up to 0.875rem; at 30rem and below they return to 0.8125rem with tracking tightened to 0.14em.
-- **Nav** (Jost 500, 0.78rem, 0.22em, uppercase): masthead and dropdown links; call-bar cells use the same size at 600 and 0.2em.
-- **Tag** (Jost 600, 0.75rem, 0.18em, uppercase): program tags and gallery filter chips; design spec labels use it at 0.22em; footer column titles use the same size at 0.3em; filter labels and small section headings (Divisions covered, Photo removal requests) use it at 0.2–0.24em.
-- **Micro Label** (Jost 600, 0.6875rem, 0.22em, uppercase): tracked caps status lines: the program card's "Official photographer" and the product "Coming soon" stamp.
-
-The small Jost steps (0.6875, 0.75, 0.78, 0.8125, 0.875, 0.9375rem) are deliberate fixed sizes for tracked caps and captions, not stray values; new small text picks one of them. 0.875rem is the large-button label and the size of form and prize-list footnotes.
+- **Masthead:** no typeset name. The masthead, slim bar and mobile menu use the owner's logo files (see Logo below); never retype EKWINE in Spectral as a stand-in for the logo.
+- **Display** (Spectral 500, clamp(1.9rem → 4.6rem), 1.12): the largest department heads. Set in capitals at 0.08em for "In this issue", and in italic mixed case at 0em for "Photo galleries".
+- **Headline** (Spectral 500, clamp(1.9rem → 3.1rem), 1.12): spread titles. Capitals at 0.16em for the feature, italic mixed case for "From the shop", roman sentence case for the sign-up band (max 18ch).
+- **Cover Line** (Spectral 500, clamp(1.45rem → 2.1rem), 1.1, 0.12em, capitals): the cover lines. The lead line steps up to clamp(1.75rem → 2.75rem) at 0.06em.
+- **Contents Title** (Spectral 500, clamp(1.6rem → 2.6rem), 1.05, 0.1em, capitals): departments in the contents list.
+- **Issue Line** (Spectral 500, clamp(1.1rem → 1.5rem), 1.4, 0.2em, capitals; 0.9375rem at 0.22em on phones): the page H1 on the cover, bottom left, e.g. "Equine photography, film & design".
+- **Cover Name** (Spectral 500, clamp(1.35rem → 1.7rem), 1.15, 0.12em, capitals): show names on the show covers, under a tiny EKWINE nameplate (0.75rem at 0.6em, muted ivory).
+- **Title** (Spectral 500, clamp(1.2rem → 1.45rem), 0.14em, capitals): H3s. Product names use 1.05rem at 0.12em (0.95rem at 0.06em below 36rem).
+- **Spine** (Spectral 400, clamp(1.6rem → 3rem), 0.3em, capitals, vertical, muted forest): the feature's department label, running up the spread's edge against a 1px gold rule.
+- **Pull Quote** (Spectral italic 400, clamp(1.5rem → 2.3rem), 1.35): the testimonial on Home, left-aligned beside an emerald Spectral quotation mark at clamp(7rem → 13rem).
+- **Folio** (Spectral italic 400, 1.0625rem, gold on forest): "Show season — Winter 2026–27", the two parts joined by a 2.5rem gold rule.
+- **Department Label** (Spectral italic 400, 1.125rem, muted ivory): footer column titles.
+- **Drop Cap** (Spectral 500, 4.2em, line-height 0.82, emerald, floated): the first letter of the feature text.
+- **Script** (Pinyon Script 400, clamp(2.6rem → 4.8rem), line-height 1, no case change, `aria-hidden`): one word per spread, pulled into the head below it with a −0.15em margin. On the cover it grows to clamp(3.4rem → 6.5rem) (3.2rem on phones). Emerald on ivory, ivory on dark grounds.
+- **Lead** (Karla 400, clamp(1.2rem → 1.45rem), 1.5, muted forest, max 50ch): the contents deck.
+- **Body** (Karla 400, clamp(1rem → 1.0625rem), 1.65, measure 66ch): running text.
+- **Long Read** (Karla 400, 1.0625rem, 1.75): feature text.
+- **Deck** (Karla 500, 0.9375rem, 0.02em): cover-line decks, contents decks (400), arrow links ("All events", "Read my story", "Shop all").
+- **Small** (Karla, clamp(0.8rem → 0.86rem)): the footer base line.
+- **Button** (Karla 600, 0.8125rem, 0.24em, capitals): all buttons. The masthead's Book Now uses 0.75rem, the slim bar's 0.72rem.
+- **Nav** (Karla 500, 0.8125rem, 0.2em, capitals): masthead links (0.75rem in the slim bar; dropdown 0.78rem at 0.18em; Client Login 0.75rem at 0.2em).
+- **Tag** (Karla 600, 0.75rem, 0.18em, capitals): event tags.
+- **Call Bar** (Karla 600, 0.78rem, 0.2em, capitals): Call, Text and Book cells.
+- **Stamp** (Karla 600, 0.6875rem, 0.22em, capitals): the product "Coming soon" stamp.
 
 ### Named Rules
-**The One Script Word Rule.** At most one Pinyon Script word per section, used sparingly (the home page uses Grace, Crafted, Ringside, Hello; the shop and sign-up sections use none). Never a phrase, never body copy, never a button.
+**The Own Head Rule.** Each spread gets its own head. Capitals: the contents list and the cover lines. Spectral italic mixed case: "Photo galleries" and "From the shop". Sentence case: the sign-up band. A new spread gets a head that is different from its neighbors, never a shared template.
 
-**The Tracked Caps Rule.** Every Bodoni title is uppercase and tracked (0.1em for display, 0.12–0.16em below it); Jost labels are uppercase at 0.18–0.3em. Lowercase Bodoni appears only in italic quotes, captions and draft notes, and in numerals (step numbers, prices, the phone number).
+**The Tracked Caps Rule.** Tracked Karla capitals appear only on navigation, buttons, event tags and the call bar (plus the tiny product stamp). Never use them as a label above a heading or as a section kicker.
+
+**The One Script Word Rule.** At most one Pinyon Script word per spread (Home: Grace on the cover, Hello on the feature). Never a phrase, never body text, never a button. Most spreads have none.
 
 ## Layout
 
-A single centered column system: `.wrap` is `min(100% − 2 × gutter, 76rem)`, with a fluid gutter of clamp(1.25rem → 3rem); the masthead bar runs wider, to 90rem. Vertical rhythm is one spacing scale (0.25, 0.5, 0.75, 1, 1.5, 2.5, 4rem, then a fluid 4.5–8rem section pad). Sections alternate ivory, emerald band, ivory deep and forest to mark chapters, the way a program alternates paper and colour plates.
+Content sits in `.wrap`, `min(100% − 2 × gutter, 76rem)`, with a fluid gutter of clamp(1.25rem → 3rem). The masthead, slim bar and cover body run wider, to 90rem. Spreads use one vertical rhythm, a fluid 4.5–8rem pad (the sign-up band uses 4rem). The background changes from spread to spread like turning pages: ivory masthead, cover photograph, ivory contents, forest galleries, ivory feature, ivory-deep shop, ivory pull quote, emerald sign-up, forest footer.
 
-- **Masthead:** a three-column grid (1fr / auto / 1fr): menu left, centered wordmark, secondary menu and Book Now right; 5.5rem tall, 4.5rem below 68rem, sticky.
-- **Hero:** full-bleed, min(100svh − header, 54rem); copy aligned bottom-left inside the wrap, controls (diamond dots, round pause) beneath.
-- **Section heads:** centered stack, gap 1rem: script word, title, divider, intro.
-- **Crafts:** three columns with the middle column dropped 4rem, so the trio reads as a staggered spread; one column below 48rem.
-- **Plates:** a true full-bleed figure between sections, 21:9 (4:3 below 48rem): 1px gold rule, 6px of ivory, the image edge to edge, 6px, 1px gold rule; the caption aligns to the wrap edge.
-- **Event programs:** four columns on emerald, two below 68rem, and below 36rem a horizontal scroll-snap row at 78% card width that bleeds to the screen edge.
-- **About (home section):** 5fr / 6fr portrait and copy, stacking below 48rem.
-- **Page head:** a centered stack (script, H1, short divider, optional lede at 52ch), gap 0.5rem, 1.5rem above and 2.5rem below. Services & Booking and Client Galleries open with it; the inquiry-sent page sets the same stack centered in a 60svh block with a primary button.
-- **Services & Booking:** the entry office is a 1.65fr / minmax(16rem, 1fr) grid (gaps 2.5rem × clamp(2rem → 5rem)): the entry blank left, the sticky "Rather talk?" column right. Then the prize list on ivory deep (three columns, one column max 40rem at 68rem and below), the order of go on an emerald band, and "Where I'll be" as schedule rows on ivory. At 52rem and below the office stacks, the talk column goes static under the blank, and a centered "Prefer to call?" line appears above the blank. At 36rem and below the form is one column and its submit button runs full width.
-- **Client Galleries:** a centered instruction-card sheet (max 44rem) with the large primary button, gallery steps on ivory deep (four columns, two below 60rem, one below 36rem), and a centered FAQ list (max 50rem).
-- **About page:** a 5fr / 6fr profile, the portrait sticky beside the story; at 52rem and below it reorders to script, H1, gold rule, portrait (max 28rem), story. Then the credo on ivory deep, the centered service area, testimonials under the wide divider, and the book band.
-- **Events index:** a centered head (script, H1, lede), then the ruled filter bar (search 2fr, two selects 1fr and 1.4fr, Clear filters), jump links with count chips, then groups. Each group opens with a left-aligned group head (Bodoni caps H2 at the title-lg size and a gold rule filling the rest of the line). The current group sits on an emerald band, the past group on ivory deep. Inside each group the shows are a ruled schedule list.
-- **Event page:** a centered program-page header, a full-bleed cover plate (1px gold rules, 6px gaps, 21:9, 4:3 below 40rem), then a 1fr / 18rem body (write-up and division list, stacking below 60rem), an even 3:2 preview grid (3 columns, 2 below 40rem), the photo-removal note, and More shows on ivory deep (program cards in 3 / 2 / 1 columns).
-- **Portfolio index:** a stack of true full-bleed plates (1px gold rules, 6px gaps, 21:9; 3:2 below 52rem), 4rem apart. Under each, set on the wrap, a row of H2, muted description and a 3rem forest-outlined arrow box. Index plates carry no plate numbering.
-- **Portfolio pages:** a centered portfolio head (script, H1, divider, tabs), then the craft's body: the justified gallery (photography), the film player and strip (videography) or alternating design spreads (design), and a closing book band.
-- **Footer:** 1.4fr + three columns, two below 60rem, one below 36rem.
-- Below 68rem the full-screen forest menu replaces both nav halves and the call bar is fixed to the bottom; the footer reserves 4.5rem for it.
+- **Masthead:** ivory with a 1px forest bottom rule. A top row has social icons on the left and Client Login plus Book Now on the right. The wordmark sits centered below it, then a centered menu row with 45% forest hairline separators between items. Below 68rem it becomes a compact three-column bar (menu button on the right) at a header height of 4.25rem.
+- **Slim bar:** once the masthead scrolls away, a fixed emerald bar (5.5rem) slides down. It has a 1fr / auto / 1fr grid: left nav, the ivory name logo centered, then right nav and Book Now. It has a 55% gold bottom hairline.
+- **Cover:** full-bleed to the fold (`max(32rem, 100svh − 15.75rem)`). The body is a two-column grid: the issue line bottom left, the cover lines in a 19–30rem column on the right, slide controls bottom right. Laptops shorter than 56rem tighten the spacing. Below 52rem the photo becomes a 4:5 image (max 64svh), and the cover lines sit on forest beneath it, overlapping its lower part by 4.5rem.
+- **Contents:** 7fr / 5fr. The list is on the left; on the right a 3:4 photo frame sticks below the header. Below 52rem the frame is removed and each row gets its own 5rem square thumbnail.
+- **Galleries:** a forest band. The head row has the folio, italic title and deck on the left, and round arrows plus "All events" on the right. Below it, a horizontal track of show covers (clamp(16rem → 22rem) wide, 1.25rem gaps, 78% wide below 36rem) aligned to the wrap edge and bleeding off the right side.
+- **Feature:** two full-bleed halves (min(52rem, 90svh) tall): the photograph left, the text right, with the spine in the text column's left padding. Below 52rem it stacks, and the photo becomes 4:5 (max 80svh).
+- **Shop:** a head row (italic title left, "Shop all" right) over a 1px forest rule, then four product columns (two below 68rem).
+- **Pull quote:** quotation mark and quote side by side, max 64rem, stacking below 36rem.
+- **Sign-up band:** copy and form in two equal columns, stacking below 52rem.
+- **Footer:** 1.4fr plus three columns, two below 60rem, one below 36rem. It reserves 4.5rem for the call bar below 68rem.
+- **Call bar (below 68rem):** fixed to the bottom of the screen.
 
-Breakpoints in use: 30rem, 36rem, 40rem, 48rem, 52rem, 60rem, 68rem. The Stage 5 pages add none.
-
-### Named Rules
-**The Schedule Not Thumbnails Rule.** The Events index lists shows as ruled schedule rows, never as image cards. Program cards remain for Home and More shows.
+Breakpoints in use: 30rem, 36rem, 52rem, 60rem, 68rem, plus a max-height of 56rem for short laptops.
 
 ## Elevation & Depth
 
-Flat by default. Depth is tonal: emerald and forest bands against ivory paper, gold hairlines, and the program card's inset gold frame. The paper sheet is depth by stock, not by shadow: white paper laid on ivory inside a double gold hairline. Shadows exist only as a state response, always forest-tinted with a large negative spread so they read as a soft shadow under paper rather than a lifted tile.
+Flat by default. Depth comes from the page itself: full-bleed photographs, forest scrims and colored bands. Shadows only appear in response to scroll or hover, are always forest-tinted, and use a large negative spread so they read as a soft shadow under paper.
 
 ### Shadow Vocabulary
-- **Masthead on scroll** (`box-shadow: 0 10px 28px -18px rgb(16 47 39 / 0.85)`): added after 8px of scroll.
-- **Dropdown panel** (`box-shadow: 0 18px 40px -20px rgb(16 47 39 / 0.6)`): the ivory submenu under the masthead.
-- **Program card rest** (`box-shadow: 0 1px 0 rgb(16 47 39 / 0.08)`): a single-pixel baseline.
-- **Program card hover** (`box-shadow: 0 22px 40px -26px rgb(16 47 39 / 0.9)`): with a 4px lift.
+- **Slim bar** (`box-shadow: 0 10px 28px -18px rgb(16 47 39 / 0.85)`): while the bar is shown.
+- **Dropdown** (`box-shadow: 0 18px 40px -20px rgb(16 47 39 / 0.6)`): the white submenu panel.
+- **Show cover hover** (`box-shadow: 0 24px 40px -24px rgb(8 24 20 / 0.75)`): with a 6px lift.
 - **Book Now hover** (`box-shadow: 0 6px 18px -8px rgb(16 47 39 / 0.55)`).
 
 ### Named Rules
@@ -588,205 +457,97 @@ Flat by default. Depth is tonal: emerald and forest bands against ivory paper, g
 
 ## Shapes
 
-Square-cornered throughout (0 radius): buttons, fields, tags, cards, panels, plates, and the focus ring. The one recurring geometric mark is the lozenge, a diamond outline with a filled inner diamond, at the center of the gold divider; the slideshow dots echo it as 9px rotated squares that fill gold when current. Lines are 1px hairlines: gold for rules, frames and underlines, forest or 55–70% ivory for button and field outlines. Gold lines take three forms: solid rules, the paper sheet's double frame (a 75% outer line and a 35% inner line 6px inside it), and the dotted price leader. Ruled lists (prize rows, FAQ rows) separate entries with 14–20% forest hairlines. Round shapes are kept to media controls: the circular slideshow pause button and the 5rem film play button. The film strip's sprocket holes are small 2px-rounded slots. Icons are drawn line glyphs on a 24px grid, 1.4px stroke, round caps and joins. The plus icon's vertical stroke can fade out, so one drawing serves as plus and minus.
+Square corners everywhere (0 radius): buttons, fields, tags, show covers, photo frames, panels and the focus ring. Round shapes are only for carousel and media controls: the 2.75rem slideshow pause button and the 3rem gallery arrows, each with a 45% ivory hairline. Slide indicators are 2px bars (1.6rem, 2.4rem when current). Lines are 1px hairlines: forest for the masthead edge and list rules (22% forest between contents rows), gold for the slim bar edge, call bar edge, spine rule and folio rule, 60% ivory for the sign-up field. Icons are drawn line glyphs (arrow, pin, phone, mail, social) in currentColor, emerald or gold.
 
 ## Components
 
 ### Buttons
-Tracked, uppercase, square, confident.
-- **Shape:** square corners (0), 1px border, min-height 3rem, padding 0.85em 1.9em, Jost 600 0.8125rem at 0.24em.
-- **Primary:** emerald with ivory text; hover deepens to forest. On a photo it gains a 55% ivory hairline so its edge holds (hero "Book a Session").
-- **Book Now:** antique gold with forest text; hover lifts to gold lit with the soft Book Now shadow. Header size is 2.6rem tall at 0.75rem. Only ever labelled Book Now.
-- **Ivory:** ivory with forest text (12.14:1) for actions on emerald or forest bands ("Notify me"); hover goes to white.
-- **Ghost:** forest outline and text on light grounds; fills forest with ivory text on hover.
-- **Ghost Light:** 70% ivory outline and ivory text on dark bands ("View all events"); fills ivory with forest text on hover.
-- **Large:** `.btn--lg` is 3.5rem tall with 2.4em side padding at 0.875rem; at 30rem and below it uses 1.2em padding, 0.14em tracking and 0.8125rem so long labels fit. It is used for the event gallery action.
-- **Arrow Link:** label type with a 1px currentColor underline and a drawn arrow that slides 4px on hover ("Shop all", "My story"). The craft panels use the same link with a gold underline.
-- **Focus:** 2px solid square ring (no radius), 3px offset, emerald on light surfaces, ivory inside `.on-dark` bands.
+Tracked, capitalized, square, confident.
+- **Shape:** square (0), 1px border, min-height 3rem, padding 0.85em 1.9em.
+- **Primary:** emerald with ivory text; hover deepens to forest. On a photo it gains a 55% ivory hairline so its edge holds ("Book a Session" on the cover).
+- **Book Now:** antique gold with forest text, 2.6rem tall at 0.75rem in the masthead (2.4rem at 0.72rem in the slim bar); hover goes to gold lit with the Book Now shadow. Only ever labelled Book Now.
+- **Ivory:** ivory with forest text on emerald or forest ("Notify me"); hover goes to white.
+- **Ghost:** forest outline and text on light grounds; fills forest on hover.
+- **Arrow Link:** Karla 500 at 0.9375rem in sentence case, with a 1px currentColor underline and an arrow that slides 4px on hover.
+- **Focus:** 2px solid square ring, 3px offset, emerald on light grounds, ivory inside `.on-dark` bands.
 
-### Program Tag
-- **Style:** sage tag tint with forest text, 0.75rem Jost 600 at 0.18em, padding 0.3em 0.85em, square.
-- **Use:** event status, seated on the top edge of the program card's gold frame.
-
-### Program Card (event)
-The signature card: a show program on its cloth.
-- **Background:** ivory card on the emerald band; 4:3 cover image on top.
-- **Frame:** the body is an inset panel with a 1px 70% gold border that overlaps the image bottom, centered text, tag set into its top edge.
-- **Contents:** program name in Bodoni caps, a 2.5rem gold rule, date (Jost 500) and location (muted forest), optional "Official photographer" status line in emerald tracked caps.
-- **Hover:** 4px lift, hover shadow, cover image scales 1.04.
-
-### Product Card
-- Uncontained: 4:5 image on placeholder stone, centered Bodoni caps name and price below. Without a live buy button it shows a "Coming soon" stamp: 1px forest outline, 0.6875rem tracked caps.
-
-### Inputs / Fields
-- **Style:** the sign-up field sits inside a 1px 60% ivory outline on emerald, transparent fill, ivory text, gold caret, 3.25rem tall; the ivory submit button is joined to it in one bar. Placeholder text is field hint (#C6CEBE, 5.15:1 on emerald).
-- **Focus:** 2px ivory outline inset 4px.
-- **Narrow:** below 30rem field and button stack with a gap, each keeping the hairline.
+### Event Tag
+- Sage tag tint with forest text, tag type, padding 0.3em 0.85em, square. Shows a show's status at the foot of its cover.
 
 ### Navigation
-- **Masthead:** emerald band, 1px 55% gold bottom edge, centered tracked wordmark (EKWINE over a gold-ruled MEDIA). Links are ivory Jost 500 0.78rem at 0.22em; hover and current page draw a 1px ivory underline from the left.
-- **Dropdown:** ivory panel with a 2px gold top edge, forest tracked links, sage tag tint hover row, chevron rotates; Escape dismisses.
-- **Mobile menu:** a full-screen forest dialog that reveals top-down; links in Bodoni caps, current page underlined in gold; Book Now in gold and the phone number at the foot.
-- **Call bar (below 68rem):** fixed forest bar with a 60% gold top hairline, equal cells for Call, Text and Book, 3.5rem tall, 14% ivory separators; the Book cell is gold with forest text.
+- **Masthead:** ivory ground, forest text; links separated by 45% forest hairlines. Hover and the current page draw a 1px underline out from the center (0.35s). Dropdowns are a white panel with a 2px gold top edge and the dropdown shadow, an ivory hover row, and a chevron that turns; Escape closes them.
+- **Slim bar:** emerald with ivory links and the gold Book Now; slides in from above (0.55s) once the masthead leaves the screen, and is `inert` while hidden.
+- **Mobile menu:** a full-screen forest dialog that opens top-down with a clip-path; links in Spectral capitals (clamp(1.6rem → 2.2rem), 0.14em), the current page underlined in gold, Book Now and the phone number at the foot.
+- **Call bar (below 68rem):** fixed forest bar with a 60% gold top hairline and three equal 3.5rem cells (Call, Text, Book) divided by 14% ivory hairlines. The Book cell is gold with forest text.
 
-### Gold Divider
-- Two 1px gold rules either side of an 11px lozenge, gap 0.9rem. Short (min(15rem, 70%)) under section titles; wide (full wrap) to open the footer and the testimonials. Decorative, `aria-hidden`.
+### Cover
+The issue's front page.
+- A crossfading slideshow (1.8s fade, new slide every 7s, pauses on focus and when the tab is hidden; dot bars and a round pause button). The active photo settles from 1.06 to 1 scale over 9s.
+- Scrim: forest gradients from the right (86% → 80% at 38% → 0 at 64%) and from the bottom (86% → 78% at 20% → 0 at 36%), so the cover lines and issue line sit on a dark field. On phones: a bottom gradient (100% → 82% at 14% → 0 at 38%).
+- Cover lines: one script word, then three linked lines, each a cover-line title over a muted deck. Hover slides the title 6px and reveals the arrow. They end with the primary-on-photo button.
 
-### Plate
-- A true full-bleed figure: a 1px gold rule, 6px of ivory, the photograph edge to edge, 6px, a 1px gold rule. There is no inner hairline. The catalogue caption sits on the wrap edge: "PLATE I" in Bodoni tracked caps, a 3rem gold rule, then an italic Bodoni caption in muted forest.
+### Contents List
+The signature interaction.
+- A capitals display head, a muted lead, then a list ruled by a 1px forest top rule and 22% forest rules between rows. Each row has a contents title over a deck, and an emerald arrow.
+- Hover or focus: the title slides 10px and turns emerald, the arrow appears, and the photo frame beside the list cross-fades to that department's photograph (0.7s fade, scale 1.04 → 1 over 1.2s).
+- Phones: each row carries its own 5rem thumbnail and the arrow is always visible.
 
-### Hero Slideshow
-- Full-bleed slides crossfading over 1.6s, each easing from 1.06 to 1 scale over 7.5s; forest scrim layer; ivory script word, display headline and the primary-on-photo button. Diamond dots and a round pause button; pauses on hover and focus; reduced motion shows the first slide only.
+### Show Cover
+A show's gallery as a magazine cover.
+- 3:4, forest ground, the photograph full-bleed, scrims from the top (82% → 76% at 28% → 0 at 46%) and bottom (86% → 76% at 22% → 0 at 44%). The tiny EKWINE nameplate and the centered show name sit at the top. The event tag, date (Karla 500, 0.06em) and venue (muted ivory) sit at the bottom.
+- Hover: lifts 6px with its shadow, photograph scales 1.05.
+- Track: horizontal scroll with snap, mouse drag-scroll (grab cursor, snap released while dragging), and round arrows that move one cover at a time.
 
-### Schedule Row
-The show schedule printed at the back of a program.
-- **Grid:** date (7.5rem) | 4:3 thumb (8rem, desktop only) | name and venue | status | arrow (1.5rem), gap 1.5rem, 1.5rem vertical padding, 1px rule under each row and above the list.
-- **Contents:** the date in schedule-day Bodoni over a tracked month and year; a thumb with a 60% gold outline at 3px offset; the show name in program-name Bodoni caps; venue · organizer at 0.9375rem in muted forest; the status tag with an optional "Official photographer" micro label in emerald; a drawn arrow that slides 4px on hover.
-- **Hover:** a forest wash: 4% on ivory, 25% on the emerald band (secondary field-hint text rises to 5.94:1, ivory to 8.11:1).
-- **Context variables:** `--rule`, `--row-hover`, `--row-muted` and `--row-accent` switch the row for its band. On ivory: a 20% forest rule, muted forest secondary text, emerald accent. On emerald: a 28% ivory rule, field-hint secondary text, ivory accent.
-- **Below 52rem:** the thumb and arrow drop out, the date narrows to 5.5rem at 1.5rem, the organizer moves to its own line under the venue (the " · " separator is dropped), and the status wraps under the name, left-aligned.
+### Feature Spread
+- Half photograph (unveiled, with scroll parallax), half text: the vertical spine, an emerald script word, a capitals headline, long-read text with an emerald drop cap, a pin-and-region line, and an arrow link.
 
-### Filter Bar
-- **Style:** a ruled band with 1px forest rules above and below. Fields are underline-only (transparent, no box, 0 radius, 2.75rem tall) with a 1px muted forest underline (5.09:1) with tracked caps labels at 0.75rem (0.6875rem on phones) and muted forest placeholders. Selects use a drawn forest chevron.
-- **Focus:** the underline thickens to 2px emerald.
-- **Clear filters:** a tracked caps text button with a gold underline, shown only while a filter is active.
-- **Jump links:** tracked caps links to each group, each with a count chip (sage tag tint, forest tabular numerals, 1.7rem square; 1.5rem on phones); hover adds a gold underline.
+### Product Card
+- Uncontained: a 4:5 image on placeholder stone (scales 1.03 on hover), centered capitals name and lining-numeral price. Without a live buy button it shows the "Coming soon" stamp: a 1px forest outline around stamp type.
 
-### Program-Page Header
-- A centered stack: crumbs (0.8125rem, 0.08em, muted forest with forest links), status tag, Bodoni caps H1 (max 18ch), a 3.5rem gold rule, dates (Jost 500 at the title step) over venue in muted forest, an optional "Official photographer" line in emerald, then the action: a large primary gallery button, the inline notify form, or an archived note.
+### Pull Quote
+- An emerald quotation mark beside the quote in pull-quote italic, with the name in Karla 600 and a muted detail line. Square 2.75rem forest-outline arrows and a tabular counter. No autoplay.
 
-### Inline Notify Form
-- A tracked caps label over a 1px forest box holding a borderless transparent field (3.25rem, muted forest placeholder, emerald caret) joined to an emerald primary button. Focus draws a 2px emerald outline inset 4px.
+### Sign-up Band
+- An emerald band with a sentence-case headline, a 90% ivory line of text, and a form joined in one 60% ivory hairline bar: a transparent field (3.5rem, ivory text, gold caret, field-hint placeholder, 2px ivory focus ring inset 4px) and the ivory button. Below 30rem field and button stack.
 
-### Division List
-- A small tracked heading over a 1px forest rule, then ruled rows (18% forest hairlines, 0.7rem padding) with each division in Bodoni caps at 1.05rem, 0.12em.
+### Footer
+- A forest band under a 50% gold hairline: the wordmark (EKWINE over a gold-ruled MEDIA), a muted blurb, gold social icons (hover ivory); columns titled in Spectral italic, with ivory links that underline in gold; a base line in muted ivory over a 14% ivory rule.
 
-### Section Head with Rule
-- A left-aligned Bodoni caps H2 at the title-lg size followed by a gold rule filling the rest of the line, with an optional arrow link at the end. It is used for event groups, Preview and More shows; centered section heads stay the default for Home.
+### Photo Slots
+- Every photograph is a named slot. `src/lib/photos.ts` matches the slot name to a file in `src/assets/photos/` (hero-1…3, craft-photography, craft-videography, craft-design, craft-events, craft-shop, feature, product-*, event-*), listed in that folder's README. A slot without a file shows a labelled tonal stand-in ("Your photo: …") so the layout reads before the owner's photos arrive. Stand-ins are temporary scaffolding, not part of the look.
 
-### Preview Grid and Protected Image
-- An even grid of previews all cropped to 3:2 so the rows line up: 3 columns with 1rem gaps, 2 columns with 0.5rem below 40rem.
-- Each preview carries a light watermark: Bodoni tracked caps at 0.875rem (0.6875rem on phones), white at 72% with a soft forest text shadow (`0 1px 2px rgb(16 47 39 / 0.55)`), set bottom-right, `aria-hidden`. Right-click, drag and selection are disabled. This only discourages copying; it cannot prevent it. The watermark is the open Scrim Rule exception (see Colors).
-
-### Photo Removal Note
-- A 1px 70% gold-outlined box (1.5rem × 2.5rem padding, 1.5rem on phones) with a small tracked heading and 0.9375rem text. It is the one single-line gold box around text on ivory; longer tasks get the paper sheet's double frame instead.
-
-### Portfolio Head and Tabs
-- A centered stack: a script word in emerald at the display size, an H1 at the headline step, the short gold divider, then tabs. Tabs are label type in muted forest; hover turns them forest; the current tab (`aria-current="page"`) is forest with a 1px gold underline.
-
-### Justified Gallery
-- **Filter chips:** square 2.5rem chips with a 1px 35% forest outline, tag type, centered above the gallery; hover darkens the outline to forest; the pressed chip (`aria-pressed`) fills forest with ivory text.
-- **Rows:** justified flex rows; each tile grows in proportion to its aspect ratio from a row height of `--row-h: clamp(11rem, 8rem + 12vw, 20rem)` (9rem at 30rem and below). An inline script, run straight after the list so the first paint is final, picks the row breaks that keep every row near `--row-h` and sizes each photo to its exact ratio: no cropping, and never a lone photo in the last row. Without script, flexible flex rows (tiles capped at 1.35 × row height) are the fallback. Gaps are 0.35–0.6rem, with a thin 0.5–1rem side margin. Hover scales the image 1.025. Tiles carry the watermark (0.75rem, 0.22em).
-- **Viewer:** a full-screen forest dialog (90% forest backdrop, 0.35s fade). The image is capped at `100svh − 13rem` so it always fits above its italic Bodoni caption. A tabular counter sits top-left. Close, previous and next are square 3rem buttons (60% forest fill, 45% ivory hairline, forest on hover); below 40rem previous and next move to the bottom center. Right-click and drag are disabled.
-
-### Film Strip
-- **Featured player:** a 16:9 forest screen between 1px gold rules with 6px gaps. A poster with a round 5rem play button (scrim fill, 70% ivory hairline, scales 1.06 on hover) sits in front; the video iframe loads only on click. Embeds are privacy-friendly: YouTube via youtube-nocookie.com, Vimeo with `dnt=1`.
-- **Meta:** the film title at the title-lg step, a 3rem gold rule, a muted caption and the duration.
-- **Strip:** a forest band with repeating ivory SVG sprocket holes along the top and bottom edges. Frames are buttons, each a 16:9 thumb with a 25% ivory outline (ivory on hover, 2px gold with 2px offset when current), a tracked caps title and a muted ivory duration in tabular numerals. The strip scrolls horizontally with snap.
-- **At 60rem and up:** the player and meta form one centered group (`minmax(0, 36svh × 16/9)` + `minmax(15rem, 22rem)`), so the strip and frame titles show in the first screen; frames are `minmax(12.5rem, 1fr)` so they fill the band.
-
-### Design Spread
-- A 7fr / 5fr spread: a mockup plate (1px gold rules, 6px gaps) beside the text, alternating sides from spread to spread and stacking below 52rem. The text holds a title at the title-lg step, a 3rem gold rule, a muted caption, and spec rows (Client / Deliverables / Year): a 1px forest rule on top, then 8rem tracked caps labels against values, with 18% forest hairlines between rows.
-
-### Protect Note
-- One centered line under protected galleries: 0.8125rem, muted forest, plain case.
-
-### Book Band
-- The closing call to action on portfolio pages: an emerald band holding a centered H2, the short divider, a line of text, and two actions: an ivory "See services & booking" button and a ghost-light Call button with a phone icon. It uses no gold fill.
-
-### Testimonial Slider
-- Centered italic Bodoni quote with typographic quote marks, tracked caps name, muted detail line; square 2.75rem forest-outline prev/next buttons that fill forest on hover, and a tabular counter.
-
-### Page Head
-- A centered stack: an emerald script word at the display size pulled in by −0.1em, the H1 at the headline step, the short gold divider, and an optional muted-forest lede at 52ch. Pages that are not a portfolio or an event use it.
-
-### Paper Sheet
-A white card laid into the ivory book.
-- **Style:** paper (#FFFFFF) with a 1px gold border at 75% and a 1px gold outline at 35% inset 7px, so two hairlines frame it 6px apart; square; padding clamp(1.5rem → 3rem); no shadow.
-- **Use:** one sheet per page, holding the page's main task: the Booking entry blank and the Client Galleries instruction card (centered text, max 44rem, the large primary button, a muted line pointing show riders to Events).
-
-### Entry-Blank Fields
-The fields of a show entry blank, filled in on the sheet.
-- **Title:** "Send an inquiry" in Bodoni caps at the title step, 0.2em.
-- **Grid:** two columns (gaps 1.5rem × 2.5rem); full-width rows for the last select and the message; one column at 36rem and below.
-- **Label:** field-label caps over the field (gap 0.3rem). An "optional" marker follows on the same line in Jost 400, 0.08em, plain case, muted forest; required fields carry no mark.
-- **Field:** underline only: transparent, 1px muted forest bottom rule, 2.9rem tall, 0.55rem × 0.1rem padding, square, gold caret, muted forest placeholders. Selects drop the native arrow for a drawn forest chevron. The message textarea is the one boxed field: a 1px muted forest box, 8rem minimum, vertical resize.
-- **Hover:** the rule darkens to forest.
-- **Focus:** the rule turns emerald and doubles to 2px (an extra 1px emerald shadow beneath); the textarea gets a 2px emerald box. No outline ring.
-- **Invalid:** after the visitor has interacted (`:user-invalid`), the same doubled rule in alert (#8A2B1E).
-- **Foot:** a large primary "Send inquiry" button (full width at 36rem and below) beside a 0.875rem muted note that no payment is taken on the site.
-
-### "Rather Talk?" Contact Column
-- Sticky beside the entry blank (header height + 1.5rem from the top), left-aligned, gap 0.75rem: "Rather talk?" in Bodoni caps at the title-lg step, one plain line, the phone number in numeral Bodoni at the headline step (0.04em, forest, emerald on hover), ghost Call and Text buttons with 16px drawn icons (Text only when `textEnabled`), a 3.5rem gold rule, then three 0.9375rem lines: the email in forest (underline on hover), the reply time and the region in muted forest. Icons are emerald.
-- **Reply time** reads the `replyTime` key in `src/config/site.ts` ("Replies within {replyTime}"); the owner sets it there in words, e.g. "one business day". Its shipped value is the placeholder `[time]`.
-- At 52rem and below it moves under the blank and stops sticking; a centered "Prefer to call?" line with the number in forest 500 sits above the blank.
-
-### Prize List
-Services and starting prices, set like a show's prize list.
-- **Band:** ivory deep; three service groups, each headed by a Bodoni caps H3 at the title-lg step (0.14em) on a 1px gold rule.
-- **Row:** name (Jost 500), a dotted 1px gold leader that fills the gap (min 1.5rem, raised 0.3em to sit at x-height), and the price in price Bodoni; the note runs below on its own line at 0.875rem in muted forest. 1rem padding, a 14% forest hairline under each row.
-- **Note:** one centered 0.9375rem muted line under the columns (max 56ch). Placeholder prices ("From $—") stay visibly unfinished until the owner confirms them.
-
-### Order of Go
-How booking works, as the order of go on emerald cloth.
-- **Band:** emerald, `.on-dark`; five steps in five columns, 1.5rem gaps, ending on a centered ivory button.
-- **Numeral:** each step number sits in a 4.6rem square box: emerald fill, 1px gold border at 80%, ivory numeral in Bodoni at the headline step. One 1px gold rule at 80% runs through the boxes' centers (2.3rem down) behind them.
-- **Text:** step title in step-title caps; text at 0.9375rem in ivory at 88%.
-- **At 68rem and below:** one column (max 34rem, 2.5rem gaps); the rule turns vertical, running 2.3rem from the left through the boxes, and each step becomes a 4.6rem / 1fr row with the box spanning title and text.
-
-### Gallery Steps
-- Four steps on ivory deep, each opened by a 1px gold top rule with 1rem above the content: an emerald numeral in Bodoni at the headline step, a step-title, and 0.9375rem muted text. Two columns below 60rem, one below 36rem. The quieter, unboxed counterpart of the order of go.
-
-### FAQ Disclosure Rows
-- Native `details` rows in a 50rem column, 20% forest hairlines above the list and under each row, in the schedule-row vocabulary.
-- **Summary:** the question in question type, 1.5rem vertical padding, a 20px emerald plus icon at the end; the native marker is hidden. Hover lays the 4% forest wash.
-- **Open:** the icon turns 180° (0.35s ease-out) while its vertical stroke fades (0.25s), leaving a minus. The answer is muted forest, max 62ch.
-- **Close-out:** one centered 0.9375rem muted line under the list with the phone and email.
-
-### About Profile
-The rider profile of a show program.
-- **Portrait plate:** a 4:5 portrait inside a single 1px gold frame at 75% with 10px of ivory, sticky beside the story; the caption is italic Bodoni at 0.9375rem in muted forest. Until supplied it is a labelled placeholder.
-- **Story:** emerald script word, H1 at the headline step (max 16ch), a 3.5rem gold rule, then long-read text whose first letter is an emerald drop cap. A draft note in italic Bodoni, 0.9375rem, muted forest, closes the column while the copy is a placeholder.
-
-### Credo
-- Three approach entries in three columns on ivory deep, divided by 1px gold hairlines at 70% (no outer frame); each a Bodoni caps H3 at the title step over muted text, padding 0.75rem × clamp(1.25rem → 3rem). At 52rem and below they stack (max 36rem) and the hairlines move to the top of each entry.
-
-### Service-Area Venue Line
-- Centered: an emerald pin icon, "Serving {region}" as a Bodoni caps H2 at the title-lg step, then the areas in venue type separated by gold middle dots (0.9em each side), and an arrow link to Where I'll be. At 36rem and below the areas stack, 0.4rem apart, with no separators.
-
-### Image Placeholder
-- Placeholder stone with a faint forest hatch and a framed forest caps label naming the photo that belongs there. Placeholders stay visibly placeholders until the owner supplies real work.
+### Motion
+- **Cover entrance:** the only entrance animation. The script word, cover lines, button, issue line and controls rise 18px and fade in, one after another (1s / 1.1s, 130ms apart after a 300ms delay).
+- **Photo unveil (`data-unveil`):** a photograph opens from `clip-path: inset(12% 0 0 0)` to fully visible (1.4s) while its image settles from 1.08 scale (1.8s), when it comes 12% into view. Used on the contents frame and the feature photograph.
+- **Feature parallax:** the feature photograph drifts from −5% to 5% as it crosses the screen (`animation-timeline: view()`).
+- **Contents photo swap**, **show cover drag-scroll**, and the **slim bar** slide as described above.
+- **View transitions:** cross-document root crossfade, 0.45s.
+- One easing everywhere: `cubic-bezier(0.16, 1, 0.3, 1)`. Under `prefers-reduced-motion: reduce` every animation, transition, view transition and slideshow advance is off.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** use the owner's exact hexes: Ivory #F2EBDD, Forest #102F27, Emerald #185844, Sage #78947F, Antique Gold #B08A4F.
-- **Do** keep ivory as the ground for about 60% of every page, with emerald and forest as bands.
-- **Do** reserve the gold fill for Book Now (header, phone call bar, mobile menu); make every other main button emerald with ivory text, or ivory with forest text on a dark band.
-- **Do** use the sage tag tint #8AA18D (5.19:1) for small tags with forest text; forest on plain sage (4.35:1) only for large text.
-- **Do** put every line of text over a photo on a forest scrim of 72% or more.
-- **Do** open sections with the centered script / caps title / gold divider stack, with at most one script word per section.
-- **Do** keep corners square and lines at 1px.
-- **Do** meet WCAG AA on every pairing and add new pairings to the /styleguide contrast report.
-- **Do** keep tap targets at 2.75rem or larger and honour reduced motion.
-- **Do** list shows on the Events index as ruled schedule rows, and keep program cards for Home and More shows.
-- **Do** crop preview grids to one ratio (3:2) so the rows line up.
-- **Do** load video iframes only on click, through youtube-nocookie.com or Vimeo with `dnt=1`.
-- **Do** set a page's main task on one paper sheet in the double gold hairline frame.
-- **Do** give form fields an underline-only rule, tracked caps labels, an "optional" marker instead of required asterisks, a 2px emerald focus rule and an alert rule only after interaction.
-- **Do** join list names to prices with dotted gold leaders and set the prices in Bodoni lining numerals.
+- **Do** give every spread its own head: capitals for contents and cover lines, Spectral italic mixed case for department titles like "Photo galleries" and "From the shop", sentence case for direct asks like the sign-up band.
+- **Do** run photographs full-bleed or as large crops, and give each a named photo slot.
+- **Do** put ivory text over photographs on a forest scrim of at least 72%, and muted ivory on at least 84%, at the text's position on every viewport width.
+- **Do** keep gold type on forest only (the folio line, footer icons).
+- **Do** reserve the gold fill for Book Now.
+- **Do** give each spread its own motion from the grammar (cover entrance, clip-path unveil, parallax, hover photo swap, drag-scroll, view transitions) and turn all of it off under reduced motion.
+- **Do** meet WCAG AA on every pairing, keep tap targets at 2.75rem or larger, and keep the square focus ring.
+- **Do** keep corners square, and keep round shapes for carousel and media controls.
 
 ### Don't:
-- **Don't** set gold text on ivory (2.68:1) or emerald (2.62:1); gold on emerald is decoration only.
-- **Don't** put ivory or white on sage, plain or tinted.
+- **Don't** bring back the gold rule-with-diamond divider.
+- **Don't** repeat one centered head of heading, divider and small tracked caps on every section.
+- **Don't** use one identical fade-up on every section.
+- **Don't** set tracked caps outside navigation, buttons, event tags and the call bar, and never as a kicker above a heading.
+- **Don't** set gold text on ivory (2.68:1) or emerald (2.62:1).
+- **Don't** put ivory or white on sage.
 - **Don't** use a second gold-filled button, or label a gold button anything but Book Now.
-- **Don't** use more than one script word in a section, or set script as a phrase, label or button.
-- **Don't** use black; ink, dark grounds and shadows are forest.
-- **Don't** build the photographer-template grid of floating thumbnails or a dark-moody "luxury" splash page.
-- **Don't** round buttons, fields, cards or panels.
+- **Don't** use more than one script word per spread, or set script as a phrase, label or button.
+- **Don't** use black; ink, dark grounds, scrims and shadows are forest.
+- **Don't** build a photographer-template slideshow-plus-thumbnail-grid.
 - **Don't** add hard offset shadows or shadows at rest.
-- **Don't** use image cards on the Events index.
-- **Don't** add a scrimless text treatment over photos beyond the watermark, which is still awaiting the owner's decision.
-- **Don't** invent testimonials, client names, publications or show credits; use a labelled placeholder.
-- **Don't** set pricing as a row of pricing cards; it is a ruled prize list.
-- **Don't** put a shadow under the paper sheet; the frame and the white stock carry it.
+- **Don't** copy patterns from Portfolio, Events, Booking, Galleries or About until they are converted to this system.
+- **Don't** invent testimonials, client names or show credits; use a labelled placeholder.

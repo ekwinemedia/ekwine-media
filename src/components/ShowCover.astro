@@ -1,0 +1,64 @@
+---
+/** A show's photo gallery presented as a magazine cover. */
+import Logo from './Logo.astro';
+import Photo from './Photo.astro';
+import { tagOf, dateRange, type Ev } from '../lib/events';
+interface Props { event: Ev }
+const { event } = Astro.props;
+const d = event.data;
+---
+<a class="sc" href={`/events/${event.id}`}>
+  <span class="sc__media"><Photo src={d.cover} name={`event-${event.id}`} label={d.name} sizes="(max-width: 36rem) 78vw, 22rem" widths={[400, 700, 1000]} /></span>
+  <span class="sc__top">
+    <span class="sc__mast" aria-hidden="true"><Logo variant="mark" tone="ivory" alt="" /></span>
+    <span class="sc__name">{d.name}</span>
+  </span>
+  <span class="sc__bottom">
+    <span class="tag">{tagOf(event)}</span>
+    <span class="sc__when">{dateRange(d.start, d.end)}</span>
+    <span class="sc__where">{d.location}</span>
+  </span>
+</a>
+
+<style>
+  .sc {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    color: var(--ivory);
+    text-decoration: none;
+    background: var(--forest);
+    isolation: isolate;
+    transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+  }
+  .sc__media { position: absolute; inset: 0; z-index: -2; transition: transform 1.4s var(--ease-out); }
+  .sc__media :global(.photo__label) { top: 45%; bottom: auto; }
+  .sc::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to bottom, rgb(16 47 39 / 0.82) 0%, rgb(16 47 39 / 0.76) 28%, rgb(16 47 39 / 0) 46%),
+      linear-gradient(to top, rgb(16 47 39 / 0.86) 0%, rgb(16 47 39 / 0.76) 22%, rgb(16 47 39 / 0) 44%);
+  }
+  .sc__top { display: grid; gap: 0.4rem; padding: 1.1rem 1.2rem 0; text-align: center; }
+  .sc__mast { display: flex; justify-content: center; }
+  .sc__mast :global(.logo) { width: auto; height: 1.6rem; opacity: 0.9; }
+  .sc__name {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 1.1rem + 0.6vw, 1.7rem);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1.15;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .sc__bottom { grid-row: 3; display: grid; justify-items: start; gap: 0.35rem; padding: 0 1.2rem 1.2rem; font-size: 0.875rem; }
+  .sc__when { font-weight: 500; letter-spacing: 0.06em; }
+  .sc__where { color: var(--ivory); }
+  .sc:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -24px rgb(16 47 39 / 0.75); }
+  .sc:hover .sc__media { transform: scale(1.05); }
+</style>

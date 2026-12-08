@@ -1,88 +1,93 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import HeroSlideshow from '../components/HeroSlideshow.astro';
-import SectionHead from '../components/SectionHead.astro';
-import Placeholder from '../components/Placeholder.astro';
-import EventCard from '../components/EventCard.astro';
+import CoverHero from '../components/CoverHero.astro';
+import Contents from '../components/Contents.astro';
+import ShowCover from '../components/ShowCover.astro';
 import ProductCard from '../components/ProductCard.astro';
 import TestimonialSlider from '../components/TestimonialSlider.astro';
 import SignupBand from '../components/SignupBand.astro';
-import Divider from '../components/Divider.astro';
+import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
-import Plate from '../components/Plate.astro';
 import home from '../data/home.json';
 import { site, showShop } from '../config/site';
 import { sortForHome } from '../lib/events';
 
-const events = sortForHome(await getCollection('events')).slice(0, 4);
+const events = sortForHome(await getCollection('events')).slice(0, 6);
 const featured = (await getCollection('products', (p) => p.data.featured))
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 4);
+const items = home.contents.items.filter((i) => !('shop' in i && i.shop) || showShop);
+const f = home.feature;
+// Folio line for the galleries band, e.g. "Winter 2026–27". Taken from the first
+// show in the band (live or next up), so it stays right between daily rebuilds.
+const lead = events[0]?.data.start ?? new Date();
+const m = lead.getUTCMonth();
+const y = lead.getUTCFullYear();
+const season = m === 11 || m < 2 ? 'Winter' : m < 5 ? 'Spring' : m < 8 ? 'Summer' : 'Fall';
+// Winter spans the new year: December 2026 to February 2027 reads "Winter 2026–27"
+const folio = season === 'Winter'
+  ? (m === 11 ? `Winter ${y}–${String(y + 1).slice(2)}` : `Winter ${y - 1}–${String(y).slice(2)}`)
+  : `${season} ${y}`;
 ---
 <Base>
-  <HeroSlideshow
-    slides={home.hero.slides}
-    scriptWord={home.hero.scriptWord}
-    headline={home.hero.headline}
-    buttonLabel={home.hero.buttonLabel}
+  <CoverHero
+    slides={home.cover.slides}
+    scriptWord={home.cover.scriptWord}
+    headline={home.cover.headline}
+    lines={home.cover.lines}
+    buttonLabel={home.cover.buttonLabel}
     buttonHref="/booking"
   />
 
-  <!-- 2. Photography · Videography · Design -->
-  <section class="crafts" aria-labelledby="crafts-title">
-    <div class="wrap">
-      <SectionHead id="crafts-title" script={home.intro.scriptWord} title={home.intro.heading}>
-        <p>{home.intro.text}</p>
-      </SectionHead>
-      <ul class="crafts__list">
-        {home.intro.panels.map((p) => (
-          <li class="craft">
-            <a href={p.href} class="craft__link">
-              <div class="craft__media"><Placeholder label={p.label} ratio="4 / 5" /></div>
-              <h3 class="craft__title">{p.title}</h3>
-              <p class="craft__text">{p.text}</p>
-              <span class="craft__more">View work <Icon name="arrow" size={16} /></span>
-            </a>
-          </li>
-        ))}
-      </ul>
+  <Contents heading={home.contents.heading} deck={home.contents.deck} items={items} />
+
+  <!-- Photo galleries: this season's shows as magazine covers -->
+  <section class="galleries on-dark" aria-labelledby="galleries-title" data-covers>
+    <div class="wrap galleries__head">
+      <div>
+        <p class="folio"><span>Show season</span><span>{folio}</span></p>
+        <h2 id="galleries-title">Photo galleries</h2>
+        <p>Current and upcoming shows. Find your class and order your photos.</p>
+      </div>
+      <div class="galleries__nav">
+        <button type="button" class="round" data-prev aria-label="Previous shows"><Icon name="arrow" size={18} class="flip" /></button>
+        <button type="button" class="round" data-next aria-label="More shows"><Icon name="arrow" size={18} /></button>
+        <a class="link-arrow" href="/events">All events <Icon name="arrow" size={16} /></a>
+      </div>
     </div>
+    <ul class="covers" data-track>
+      {events.map((e, i) => <li style={`--d:${i}`}><ShowCover event={e} /></li>)}
+    </ul>
   </section>
 
-  <!-- Full-width plate -->
-  <Plate
-    label={home.plate.label}
-    plate={home.plate.plate}
-    caption={home.plate.caption}
-  />
-
-  <!-- 3. Events band -->
-  <section class="events on-dark" aria-labelledby="events-title">
-    <div class="wrap">
-      <SectionHead id="events-title" script="Ringside" title="Photo galleries" dark>
-        <p>Current and upcoming shows. Find your class and order your photos.</p>
-      </SectionHead>
-      <ul class="events__grid">
-        {events.map((e) => <li><EventCard event={e} /></li>)}
-      </ul>
-      <div class="events__more">
-        <a class="btn btn--ghost-light" href="/events">View all events</a>
+  <!-- The feature: an article spread about the person behind the lens -->
+  <section class="feature" aria-labelledby="feature-title">
+    <div class="feature__photo" data-unveil>
+      <div class="feature__drift"><Photo name={f.photo} label={f.label} alt={f.alt} sizes="(max-width: 52rem) 100vw, 50vw" widths={[700, 1100, 1600]} /></div>
+    </div>
+    <div class="feature__text">
+      <span class="feature__spine" aria-hidden="true">The feature</span>
+      <div class="feature__copy">
+        <p class="script" aria-hidden="true">{f.scriptWord}</p>
+        <h2 id="feature-title">{f.heading}</h2>
+        <p class="feature__body">{f.text}</p>
+        <p class="feature__area"><Icon name="pin" size={16} /> Serving {site.region}</p>
+        <a class="link-arrow" href="/about">Read my story <Icon name="arrow" size={16} /></a>
       </div>
     </div>
   </section>
 
-  <!-- 4. Shop -->
   {showShop ? (
     <section class="shop" aria-labelledby="shop-title">
       <div class="wrap">
-        <SectionHead id="shop-title" title="From the shop" />
-        <ul class="shop__grid">
-          {featured.map((p) => <li><ProductCard product={p} /></li>)}
-        </ul>
-        <div class="center">
+        <div class="shop__head">
+          <h2 id="shop-title">From the shop</h2>
           <a class="link-arrow" href="/shop">Shop all <Icon name="arrow" size={16} /></a>
         </div>
+        <ul class="shop__grid">
+          {featured.map((p, i) => <li style={`--d:${i}`}><ProductCard product={p} /></li>)}
+        </ul>
       </div>
     </section>
   ) : (
@@ -93,133 +98,160 @@ const featured = (await getCollection('products', (p) => p.data.featured))
     />
   )}
 
-  <!-- 5. About + testimonials -->
-  <section class="about" aria-labelledby="about-title">
-    <div class="wrap about__grid">
-      <div class="about__photo">
-        <Placeholder label="Your portrait, with a horse" ratio="4 / 5" />
-      </div>
-      <div class="about__copy">
-        <p class="script about__script" aria-hidden="true">{home.about.scriptWord}</p>
-        <h2 id="about-title">{home.about.heading}</h2>
-        <span class="about__rule" aria-hidden="true"></span>
-        <p class="prose">{home.about.text}</p>
-        <p class="about__area"><Icon name="pin" size={16} /> Serving {site.region}</p>
-        <a class="link-arrow" href="/about">My story <Icon name="arrow" size={16} /></a>
-      </div>
-    </div>
-    <div class="wrap words">
-      <Divider width="wide" />
-      <h2 class="visually-hidden">What clients say</h2>
-      <div class="words__inner">
+  <!-- Clients' words as a pull quote -->
+  <section class="quote" aria-labelledby="quote-title">
+    <div class="wrap quote__grid">
+      <span class="quote__mark" aria-hidden="true">&ldquo;</span>
+      <div class="quote__body">
+        <h2 id="quote-title" class="visually-hidden">What clients say</h2>
         <TestimonialSlider />
       </div>
     </div>
   </section>
 
-  <!-- 6. Email sign-up -->
   <SignupBand />
 </Base>
 
+<script>
+  // Show covers: drag with the mouse, arrows step one cover at a time
+  document.querySelectorAll<HTMLElement>('[data-covers]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const step = () => (track.querySelector('li')?.getBoundingClientRect().width ?? 300) + 20;
+    root.querySelector('[data-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    root.querySelector('[data-next]')?.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    let down = false, startX = 0, startScroll = 0, moved = false;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      down = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
+      track.classList.add('is-dragging');
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      track.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener('pointerup', () => { down = false; track.classList.remove('is-dragging'); });
+    track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+    track.addEventListener('dragstart', (e) => e.preventDefault());
+  });
+</script>
+
 <style>
-  section { padding-block: var(--space-2xl); }
-  .center { display: flex; justify-content: center; margin-top: var(--space-xl); }
-
-  /* ── Crafts ── */
-  .crafts__list {
+  /* ── Photo galleries ── */
+  .galleries { background: var(--forest); padding-block: var(--space-2xl); overflow: hidden; }
+  .galleries__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-m); }
+  .galleries h2 { font-size: var(--step-4); font-style: italic; text-transform: none; letter-spacing: 0; }
+  /* Gold folio on forest */
+  .galleries__head .folio { display: flex; align-items: center; gap: 0.9rem; margin-bottom: var(--space-s); font-family: var(--font-display); font-style: italic; font-size: 1.0625rem; color: var(--gold); }
+  .galleries__head .folio span + span::before { content: ''; display: inline-block; width: 2.5rem; height: 1px; margin-right: 0.9rem; vertical-align: middle; background: var(--gold); }
+  .galleries__head h2 + p { margin-top: var(--space-s); color: var(--ivory-muted); }
+  .galleries__nav { display: flex; align-items: center; gap: var(--space-xs); }
+  .galleries__nav .link-arrow { margin-left: var(--space-s); }
+  .round {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    background: none;
+    border: 1px solid rgb(242 235 221 / 0.45);
+    border-radius: 50%;
+    color: var(--ivory);
+    cursor: pointer;
+    transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+  }
+  .round:hover { background: var(--ivory); color: var(--forest); }
+  .round :global(.flip) { transform: scaleX(-1); }
+  .covers {
     list-style: none;
     margin: var(--space-xl) 0 0;
-    padding: 0;
+    padding: 0.75rem max(var(--gutter), (100% - var(--wrap)) / 2) var(--space-s);
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(1.25rem, 0.5rem + 2.5vw, 3rem);
-    align-items: start;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(16rem, 12rem + 9vw, 22rem);
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(var(--gutter), (100% - var(--wrap)) / 2);
+    scrollbar-color: var(--sage) transparent;
+    cursor: grab;
   }
-  .craft:nth-child(2) { margin-top: var(--space-xl); }
-  .craft__link { display: grid; gap: var(--space-xs); text-decoration: none; }
-  .craft__media { overflow: hidden; margin-bottom: var(--space-2xs); }
-  .craft__media :global(.ph) { transition: transform 0.9s var(--ease-out); }
-  .craft__link:hover .craft__media :global(.ph) { transform: scale(1.03); }
-  .craft__title { font-size: var(--step-2); letter-spacing: 0.16em; }
-  .craft__text { color: var(--forest-muted); max-width: 34ch; }
-  .craft__more {
-    justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5em;
-    margin-top: var(--space-2xs);
-    padding-bottom: 0.35em;
-    border-bottom: 1px solid var(--gold);
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.24em;
+  .covers > li { scroll-snap-align: start; }
+  .covers:global(.is-dragging) { cursor: grabbing; scroll-snap-type: none; }
+
+  /* ── Feature ── */
+  .feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(52rem, 90svh); background: var(--ivory); }
+  .feature__photo { position: relative; overflow: hidden; }
+  .feature__drift { position: absolute; inset: -8% 0; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .feature__drift { animation: drift linear both; animation-timeline: view(); }
+      @keyframes drift { from { transform: translateY(-5%); } to { transform: translateY(5%); } }
+    }
+  }
+  .feature__text { position: relative; display: grid; align-items: center; padding: var(--space-2xl) clamp(2rem, 1rem + 5vw, 7rem) var(--space-2xl) clamp(4rem, 2rem + 5vw, 8rem); }
+  .feature__spine {
+    position: absolute;
+    left: clamp(1rem, 0.4rem + 1.6vw, 2.2rem);
+    top: var(--space-2xl);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 1rem + 2vw, 3rem);
+    letter-spacing: 0.3em;
     text-transform: uppercase;
+    color: var(--forest-muted);
+    padding-left: 0.2em;
+    border-right: 1px solid var(--gold);
+    padding-right: 0.6rem;
   }
-  .craft__more :global(svg) { transition: transform 0.3s var(--ease-out); }
-  .craft__link:hover .craft__more :global(svg) { transform: translateX(4px); }
-
-  /* ── Events band ── */
-  .events { background: var(--emerald); }
-  .events__grid {
-    list-style: none;
-    margin: var(--space-xl) 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-m);
+  .feature__text { grid-template-columns: minmax(0, 1fr); }
+  .feature__copy { display: grid; justify-items: start; gap: var(--space-s); max-width: 34rem; min-width: 0; }
+  .feature .script { color: var(--emerald); margin-bottom: -0.15em; }
+  .feature h2 { font-size: var(--step-3); }
+  .feature__body { font-size: 1.0625rem; line-height: 1.75; margin-top: var(--space-2xs); }
+  .feature__body::first-letter {
+    float: left;
+    font-family: var(--font-display);
+    font-size: 4.2em;
+    font-weight: 500;
+    line-height: 0.82;
+    margin: 0.06em 0.12em 0 0;
+    color: var(--emerald);
   }
-  .events__more { display: flex; justify-content: center; margin-top: var(--space-xl); }
+  .feature__area { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--forest-muted); font-size: 0.9375rem; }
+  .feature__area :global(svg) { color: var(--emerald); }
 
   /* ── Shop ── */
-  .shop { background: var(--ivory-deep); }
-  .shop__grid {
-    list-style: none;
-    margin: var(--space-xl) 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-l) var(--space-m);
-  }
+  .shop { background: var(--ivory-deep); padding-block: var(--space-2xl); }
+  .shop__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-s); padding-bottom: var(--space-m); border-bottom: 1px solid var(--forest); }
+  .shop h2 { font-size: var(--step-3); font-style: italic; text-transform: none; letter-spacing: 0; }
+  .shop__grid { list-style: none; margin: var(--space-l) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-l) var(--space-m); }
 
-  /* ── About ── */
-  .about__grid {
-    display: grid;
-    grid-template-columns: 5fr 6fr;
-    gap: clamp(2rem, 1rem + 5vw, 6rem);
-    align-items: center;
-  }
-  .about__copy { display: grid; justify-items: start; gap: var(--space-s); }
-  .about__script { color: var(--emerald); margin-bottom: -0.1em; }
-  .about__rule { width: 3.5rem; height: 1px; background: var(--gold); margin-block: var(--space-2xs); }
-  .about__area { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--forest-muted); font-size: 0.9375rem; }
-  .about__area :global(svg) { color: var(--emerald); }
-  .words { margin-top: var(--space-2xl); display: grid; gap: var(--space-xl); }
-  .words__inner { width: min(100%, 46rem); margin-inline: auto; text-align: center; }
-  .words__inner :global(.ts__nav) { justify-content: center; }
-  .words__inner :global(figcaption) { justify-items: center; }
+  /* ── Pull quote ── */
+  .quote { padding-block: var(--space-2xl); }
+  .quote__grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(1rem, 0.5rem + 3vw, 4rem); align-items: start; max-width: 64rem; }
+  .quote__mark { font-family: var(--font-display); font-size: clamp(7rem, 5rem + 8vw, 13rem); line-height: 0.7; color: var(--emerald); }
+  .quote__body :global(.ts blockquote p) { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.3rem); line-height: 1.35; }
+  .quote__body :global(.ts) { text-align: left; }
+  .quote__body :global(blockquote p::before) { content: none; }
+  .quote__body :global(figcaption) { justify-items: start; }
 
   @media (max-width: 68rem) {
-    .events__grid, .shop__grid { grid-template-columns: repeat(2, 1fr); }
+    .shop__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 48rem) {
-    .crafts__list { grid-template-columns: 1fr; gap: var(--space-xl); }
-    .craft:nth-child(2) { margin-top: 0; }
-    .about__grid { grid-template-columns: 1fr; }
-    .about__photo { max-width: 26rem; }
+  @media (max-width: 52rem) {
+    .feature { grid-template-columns: minmax(0, 1fr); }
+    .feature__photo { aspect-ratio: 4 / 5; max-height: 80svh; }
+    .feature__text { padding: var(--space-xl) var(--gutter) var(--space-2xl) calc(var(--gutter) + 3rem); }
+    .feature__spine { top: var(--space-xl); font-size: 1.4rem; left: var(--gutter); }
+    .galleries__nav .round { display: none; }
+    .galleries__nav .link-arrow { margin-left: 0; }
   }
-  /* Phones: swipe through the event programs */
   @media (max-width: 36rem) {
-    .events__grid {
-      grid-template-columns: none;
-      grid-auto-flow: column;
-      grid-auto-columns: 78%;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      margin-inline: calc(var(--gutter) * -1);
-      padding: 0.5rem var(--gutter) var(--space-s);
-      scroll-padding-inline: var(--gutter);
-      scrollbar-color: var(--sage) transparent;
-    }
-    .events__grid > li { scroll-snap-align: start; }
+    .covers { grid-auto-columns: 78%; }
+    .quote__grid { grid-template-columns: minmax(0, 1fr); }
+    .quote__mark { font-size: 6rem; height: 3.2rem; }
+    .feature h2 { font-size: var(--step-2); }
   }
 </style>
