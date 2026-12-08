@@ -6,7 +6,7 @@ order: 2
 draft: true
 ---
 
-These terms cover purchases from EK White Photo Design LLC, doing business as EKWINE Media. By placing an order, you agree to them. Questions go to [your email address].
+These terms cover purchases from EK White Photo Design LLC, doing business as EKWINE Media. By placing an order, you agree to them. Questions go to ella@ekwinemedia.com.
 
 ## Where you buy
 
@@ -23,7 +23,7 @@ Prices are in US dollars. Sales tax and shipping are added at checkout where the
 - **Production time:** [e.g. prints ship within 7 to 10 business days].
 - **Shipping:** [where you ship, and who pays].
 - **Colors** can vary slightly between screens and paper.
-- **Damaged or wrong items:** email [your email address] within [e.g. 14 days] of delivery, with a photo, and I'll replace it.
+- **Damaged or wrong items:** email ella@ekwinemedia.com within [e.g. 14 days] of delivery, with a photo, and I'll replace it.
 - **Returns:** [your return policy, e.g. "Prints are made to order and can't be returned unless damaged."].
 
 ## Digital downloads and design kits

@@ -24,7 +24,7 @@ With images you have bought (digital files from a gallery or the shop):
 - **Editing.** Filters, heavy cropping, or changing the photo. Simple cropping for social media is fine.
 - **Entering contests** or submitting to publications.
 
-Email [your email address] about any of these. Most requests are simple to arrange.
+Email ella@ekwinemedia.com about any of these. Most requests are simple to arrange.
 
 ## What isn't allowed
 
@@ -38,8 +38,8 @@ Show previews and portfolio images on this site are low-resolution and some are 
 
 ## Photo removal
 
-If you'd like a photo of you, your child or your horse taken out of a public gallery, email [your email address] with the show and photo number. Requests for junior riders are handled first.
+If you'd like a photo of you, your child or your horse taken out of a public gallery, email ella@ekwinemedia.com with the show and photo number. Requests for junior riders are handled first.
 
 ## Reporting misuse
 
-If you see EKWINE Media work used without permission, please let me know at [your email address].
+If you see EKWINE Media work used without permission, please let me know at ella@ekwinemedia.com.

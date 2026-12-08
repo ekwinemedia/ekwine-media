@@ -6,7 +6,7 @@ order: 1
 draft: true
 ---
 
-This policy explains how EK White Photo Design LLC, doing business as EKWINE Media ("I", "me"), handles information collected through ekwinemedia.com. Questions go to [your email address].
+This policy explains how EK White Photo Design LLC, doing business as EKWINE Media ("I", "me"), handles information collected through ekwinemedia.com. Questions go to ella@ekwinemedia.com.
 
 ## What I collect
 
@@ -39,7 +39,7 @@ Some of the work is done by other companies, each with its own privacy policy:
 
 ## Photos of riders and horses
 
-Horse show photos appear in public galleries so riders and families can find them. If you'd like a photo of you, your child or your horse taken out of a public gallery, email [your email address] with the show and photo number. Requests for junior riders are handled first.
+Horse show photos appear in public galleries so riders and families can find them. If you'd like a photo of you, your child or your horse taken out of a public gallery, email ella@ekwinemedia.com with the show and photo number. Requests for junior riders are handled first.
 
 ## How long I keep it
 
@@ -47,7 +47,7 @@ I keep inquiries and client records for as long as needed to provide the service
 
 ## Your choices
 
-You can ask what information I hold about you, ask me to correct it, or ask me to delete it, by emailing [your email address]. Depending on where you live, you may have further rights under your state's privacy law.
+You can ask what information I hold about you, ask me to correct it, or ask me to delete it, by emailing ella@ekwinemedia.com. Depending on where you live, you may have further rights under your state's privacy law.
 
 ## Changes
 

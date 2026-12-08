@@ -117,7 +117,7 @@ _Last updated: 2026-12-08, Stage 8 (editing panel)._
 
 ## Needed from you (any time before launch)
 - [ ] Service region / area served
-- [ ] Phone number and email for the site
+- [ ] Phone number for the site (email done: ella@ekwinemedia.com)
 - [ ] Instagram / Facebook / YouTube / Vimeo links
 - [ ] Confirm Pixieset Studio Manager for booking, contracts and invoices
 - [ ] Email sign-up provider (Flodesk or MailerLite suggested)
