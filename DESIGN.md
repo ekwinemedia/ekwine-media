@@ -381,7 +381,7 @@ Five owner-fixed brand colors (the hexes never change) and a small set of derive
 
 **The Forest Ink Rule.** There is no black. Text, dark grounds, scrims and shadows are forest or forest at an alpha.
 
-**The Scrim Rule.** Ivory text over a photograph sits on a forest scrim of at least 72% at the text's position (4.95:1 over a white highlight). Muted ivory is dimmer and needs at least 84% (4.52:1). Where the scrim is thinner, secondary text stays full ivory. Scrims are gradients that must still meet these floors at the text's position on every viewport width. The cover's gradient covers the whole photograph (owner's request): 88% at the right edge, at least 80% across the cover-line column, easing to a 30% tint at the far edge, never to clear.
+**The Scrim Rule.** Ivory text over a photograph sits on a forest scrim of at least 72% at the text's position (4.95:1 over a white highlight). Muted ivory is dimmer and needs at least 84% (4.52:1). Where the scrim is thinner, secondary text stays full ivory. Scrims are gradients that must still meet these floors at the text's position on every viewport width. The cover's gradient covers the whole photograph (owner's request): 92% at the right edge, at least 80% across the cover-line column, easing smoothly to a 55% green wash at the far left edge; it never fades to clear.
 
 ## Typography
 

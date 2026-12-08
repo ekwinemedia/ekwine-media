@@ -128,14 +128,14 @@ const { slides, scriptWord, headline, lines, buttonLabel, buttonHref } = Astro.p
   .slide :global(img.slide__media) { object-position: var(--focus, 50% 50%); }
   .slide :global(.photo__label) { top: 1rem; bottom: auto; left: auto; right: 1rem; }
 
-  /* Forest gradient across the whole photo: deepest behind the cover lines (>= 80%, ivory stays AA),
-     easing to a light tint at the far edge so the photo still glows */
+  /* One forest gradient over the entire photo: deepest behind the cover lines (>= 80%, ivory stays AA),
+     still a clear green wash (55%) at the far edge, with no visible stopping point */
   .cover__scrim {
     position: absolute;
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(to left, rgb(16 47 39 / 0.88) 0%, rgb(16 47 39 / 0.8) max(38%, 30rem + 6vw), rgb(16 47 39 / 0.5) max(62%, 30rem + 6vw + 18vw), rgb(16 47 39 / 0.3) 100%),
+      linear-gradient(to left, rgb(16 47 39 / 0.92) 0%, rgb(16 47 39 / 0.8) max(36%, 30rem + 6vw), rgb(16 47 39 / 0.55) 100%),
       linear-gradient(to top, rgb(16 47 39 / 0.86) 0%, rgb(16 47 39 / 0.78) 20%, rgb(16 47 39 / 0) 36%);
   }
 
