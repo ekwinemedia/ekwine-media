@@ -134,7 +134,7 @@ _Last updated: 2026-12-08, Stage 8 (editing panel)._
 
 ## Needed from you (any time before launch)
 - [ ] Service region / area served
-- [ ] Phone number for the site (email done: ella@ekwinemedia.com)
+- [x] Phone number: (330) 805-0049. Email: ella@ekwinemedia.com
 - [ ] Instagram / Facebook / YouTube / Vimeo links
 - [ ] Confirm Pixieset Studio Manager for booking, contracts and invoices
 - [ ] Email sign-up provider (Flodesk or MailerLite suggested)
@@ -152,7 +152,8 @@ _Last updated: 2026-12-08, Stage 8 (editing panel)._
 - [ ] How quickly you reply to inquiries (**Settings** in the editing panel)
 - [ ] How many days client galleries stay online (`src/data/galleries.json`)
 - [ ] Your About story in your own words (`src/data/about.json`)
-- [ ] GitHub and Netlify accounts, and your GitHub username (Stage 9, see LAUNCH.md)
+- [x] GitHub username: ekwinemedia (editing panel points to ekwinemedia/ekwine-media)
+- [ ] Netlify account (Stage 9, see LAUNCH.md)
 - [ ] Fill in and review the three policy pages, then set `draft: false` (see Stage 7)
 - [ ] Optional: a Google Analytics GA4 ID (how-to in EDITING-GUIDE.md)
 - [ ] Real case studies (two or three projects: brief, approach, result, ideally a client quote)

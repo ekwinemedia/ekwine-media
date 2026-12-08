@@ -5,7 +5,7 @@
 backend:
   name: github
   # TODO (Stage 9): your GitHub username and repository, e.g. ekwhite/ekwine-media
-  repo: OWNER/ekwine-media
+  repo: ekwinemedia/ekwine-media
   branch: main
   commit_messages:
     create: 'Add {{collection}} "{{slug}}"'
