@@ -1,0 +1,38 @@
+{
+  "scriptWord": "Collected",
+  "title": "The shop",
+  "intro": "Prints, phone wallpapers, barn design kits and a few things to wear, all made from my work.",
+  "openerPhoto": "craft-shop",
+  "collections": {
+    "Prints": "Signature images printed for your wall.",
+    "Digital Downloads": "Files sent straight to your inbox.",
+    "Design": "Ready-made branding for your barn or business.",
+    "Apparel": "Embroidered with the EKWINE horse."
+  },
+  "notes": [
+    {
+      "title": "Checkout",
+      "text": "Checkout is handled securely by Shopify. No card details are entered on this site."
+    },
+    {
+      "title": "Looking for show photos?",
+      "text": "Photos from a horse show are sold in that show's gallery.",
+      "linkLabel": "Find your show",
+      "href": "/events"
+    },
+    {
+      "title": "Photos from your session?",
+      "text": "Prints of your own session are ordered from your private client gallery.",
+      "linkLabel": "Client galleries",
+      "href": "/galleries"
+    }
+  ],
+  "closing": {
+    "title": "Hear about new prints first",
+    "text": "One short email when something new arrives in the shop. Nothing else."
+  },
+  "closed": {
+    "title": "Shop opening soon",
+    "text": "Prints, downloads and barn design kits are on the way. Join the list to hear when the shop opens."
+  }
+}

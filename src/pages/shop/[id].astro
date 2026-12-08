@@ -1,0 +1,156 @@
+---
+/**
+ * One product. Its Shopify buy button sits here once the code is pasted
+ * into the product file (buyButton) and status is "available". Until
+ * then visitors can leave their email to hear when it's ready.
+ * No product pages are built while the shop is switched off.
+ */
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Icon from '../../components/Icon.astro';
+import { showShop, site } from '../../config/site';
+import { byOrder, collectionSlug, isLive, priceLabel, type Product } from '../../lib/shop';
+
+export async function getStaticPaths() {
+  if (!showShop) return [];
+  const products = await getCollection('products');
+  return products.map((product) => ({ params: { id: product.id }, props: { product, all: products } }));
+}
+
+interface Props { product: Product; all: Product[] }
+const { product, all } = Astro.props;
+const p = product.data;
+const { Content } = await render(product);
+const live = isLive(product);
+// Same collection first, then the rest of the shop
+const others = all.filter((o) => o.id !== product.id).sort(byOrder);
+const more = [...others.filter((o) => o.data.collection === p.collection), ...others.filter((o) => o.data.collection !== p.collection)].slice(0, 3);
+const sizes = '(max-width: 52rem) 100vw, 50vw';
+
+const jsonLd = p.sample ? null : {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: p.name,
+  ...(p.description ? { description: p.description } : {}),
+  ...(p.image ? { image: new URL(p.image.src, site.url).href } : {}),
+  brand: { '@type': 'Brand', name: site.name },
+  ...(live ? { offers: { '@type': 'Offer', price: p.price, priceCurrency: 'USD', availability: 'https://schema.org/InStock' } } : {}),
+};
+---
+<Base title={p.name} description={p.description || `${p.name} from the ${site.name} shop.`} image={p.image?.src} noindex={p.sample}>
+  {jsonLd && <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />}
+
+  <article class="pd wrap">
+    <div class="pd__media">
+      {p.image
+        ? <Image src={p.image} alt={p.imageAlt} widths={[640, 960, 1440]} sizes={sizes} loading="eager" />
+        : <Photo name={`product-${product.id}`} alt={p.imageAlt} label={`${p.collection} product photo`} sizes={sizes} widths={[640, 960, 1440]} eager />}
+    </div>
+
+    <div class="pd__info">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/shop">Shop</a>
+        <span aria-hidden="true">/</span>
+        <a href={`/shop#${collectionSlug(p.collection)}`}>{p.collection}</a>
+      </nav>
+      <h1>{p.name}</h1>
+      <p class="pd__price">{priceLabel(product)}</p>
+      {p.description && <p class="pd__lede">{p.description}</p>}
+
+      <div class="pd__buy">
+        {live ? (
+          <>
+            <div class="pd__button" set:html={p.buyButton} />
+            <p class="fine">Checkout opens in a secure Shopify window. No card details are entered on this site.</p>
+          </>
+        ) : (
+          <form class="notify" name="product-notify" method="POST" action="/thanks" data-netlify="true" netlify-honeypot="company">
+            <p class="notify__stamp">Coming soon</p>
+            <input type="hidden" name="form-name" value="product-notify" />
+            <input type="hidden" name="product" value={p.name} />
+            <p class="visually-hidden"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+            <label class="notify__label" for="product-email">Email me when it's ready to order</label>
+            <div class="notify__row">
+              <input id="product-email" class="notify__field" type="email" name="email" required autocomplete="email" placeholder="Your email address" />
+              <button class="btn btn--primary" type="submit">Notify me</button>
+            </div>
+          </form>
+        )}
+      </div>
+
+      <div class="prose pd__body"><Content /></div>
+
+      <p class="pd__ask">
+        Questions about this piece? <a href={`mailto:${site.email}?subject=${encodeURIComponent(`Shop: ${p.name}`)}`}>Email me</a> or call <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>.
+      </p>
+    </div>
+  </article>
+
+  {more.length > 0 && (
+    <section class="more" aria-labelledby="more-title">
+      <div class="wrap">
+        <SectionHead id="more-title" title="Also in the shop" variant="italic">
+          <a class="link-arrow" href="/shop">Shop all <Icon name="arrow" size={16} /></a>
+        </SectionHead>
+        <ul class="more__grid">
+          {more.map((o) => <li><ProductCard product={o} showCollection sizes="(max-width: 52rem) 45vw, 24rem" /></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .pd {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--space-xl) clamp(2rem, 1rem + 4vw, 6rem);
+    padding-block: var(--space-xl) var(--space-2xl);
+    align-items: start;
+  }
+  .pd__media { position: sticky; top: 6rem; aspect-ratio: 4 / 5; overflow: hidden; background: var(--placeholder); }
+  .pd__media :global(img), .pd__media :global(.ph) { width: 100%; height: 100%; object-fit: cover; }
+
+  .pd__info { display: grid; gap: var(--space-s); justify-items: start; padding-top: var(--space-s); }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 0.6rem; font-size: 0.875rem; color: var(--forest-muted); }
+  .crumbs a { color: var(--forest); }
+  h1 { font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.8rem); letter-spacing: 0.06em; line-height: 1.05; max-width: 14ch; }
+  .pd__price { font-family: var(--font-display); font-size: var(--step-2); font-variant-numeric: lining-nums; }
+  .pd__lede { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); line-height: 1.45; max-width: 40ch; }
+
+  .pd__buy { width: 100%; padding-block: var(--space-m); border-block: 1px solid var(--forest); margin-block: var(--space-xs); }
+  .pd__button { min-height: 3.5rem; }
+  .fine { margin-top: var(--space-xs); font-size: 0.875rem; color: var(--forest-muted); }
+
+  .notify { display: grid; gap: var(--space-xs); width: min(100%, 30rem); }
+  .notify__stamp { justify-self: start; padding: 0.35em 0.8em; background: var(--forest); color: var(--ivory); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; }
+  .notify__label { font-weight: 600; }
+  .notify__row { display: flex; border: 1px solid var(--forest); }
+  .notify__field { flex: 1; min-width: 0; min-height: 3.25rem; padding: 0 1rem; background: transparent; border: 0; color: var(--forest); font: inherit; }
+  .notify__field::placeholder { color: var(--forest-muted); opacity: 1; }
+  .notify__field:focus-visible { outline: 2px solid var(--emerald); outline-offset: -4px; }
+  .notify .btn { min-height: 3.25rem; flex: none; }
+
+  .pd__body:empty { display: none; }
+  .pd__ask { font-size: 0.9375rem; color: var(--forest-muted); }
+  .pd__ask a { color: var(--forest); }
+
+  .more { border-top: 1px solid rgb(16 47 39 / 0.18); padding-block: var(--space-xl) var(--space-2xl); }
+  .more :global(.sh) { grid-template-columns: minmax(0, 1fr) auto; align-items: end; margin-bottom: var(--space-l); }
+  .more__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-l) var(--space-m); }
+
+  @media (max-width: 52rem) {
+    .pd { grid-template-columns: minmax(0, 1fr); padding-top: 0; gap: var(--space-m); }
+    .pd > .pd__media { position: static; margin-inline: calc(-1 * var(--gutter)); max-height: 78svh; }
+    .more__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .more__grid li:nth-child(3) { display: none; }
+  }
+  @media (max-width: 30rem) {
+    .notify__row { flex-direction: column; }
+    .notify .btn { width: 100%; }
+  }
+</style>

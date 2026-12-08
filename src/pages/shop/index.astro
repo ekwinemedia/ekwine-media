@@ -1,0 +1,136 @@
+---
+/**
+ * The shop. Products are grouped by collection; each card opens the
+ * product's own page. When shopEnabled is false in src/config/site.ts,
+ * this page becomes an "opening soon" sign-up and is hidden from search.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import SignupBand from '../../components/SignupBand.astro';
+import Icon from '../../components/Icon.astro';
+import shop from '../../data/shop.json';
+import { showShop, site } from '../../config/site';
+import { byOrder, collectionOrder, collectionSlug } from '../../lib/shop';
+
+const products = (await getCollection('products')).sort(byOrder);
+const groups = collectionOrder
+  .map((name) => ({ name, slug: collectionSlug(name), deck: shop.collections[name], items: products.filter((p) => p.data.collection === name) }))
+  .filter((g) => g.items.length > 0);
+---
+{showShop ? (
+  <Base title="Shop" description={`Fine art prints, phone wallpapers, barn design kits and apparel from ${site.name}.`}>
+    <PageHead script={shop.scriptWord} title={shop.title} lede={shop.intro} photo={shop.openerPhoto} focus="50% 45%" />
+
+    <section class="wrap catalog" aria-labelledby="catalog-title" data-shop>
+      <h2 id="catalog-title" class="visually-hidden">All products</h2>
+      {groups.length > 1 && (
+        <div class="filter" role="group" aria-label="Show a collection">
+          <button type="button" aria-pressed="true" data-coll="all">All<span class="filter__n">{products.length}</span></button>
+          {groups.map((g) => (
+            <button type="button" aria-pressed="false" data-coll={g.slug}>{g.name}<span class="filter__n">{g.items.length}</span></button>
+          ))}
+        </div>
+      )}
+      <p class="filter__deck" data-deck aria-live="polite"></p>
+      <ul class="grid">
+        {groups.flatMap((g) => g.items.map((p) => (
+          <li data-coll={g.slug} data-deck={g.deck}><ProductCard product={p} showCollection /></li>
+        )))}
+      </ul>
+    </section>
+
+    <section class="notes" aria-labelledby="notes-title">
+      <div class="wrap">
+        <h2 id="notes-title" class="notes__title">Good to know</h2>
+        <ul class="notes__list">
+          {shop.notes.map((n) => (
+            <li>
+              <h3>{n.title}</h3>
+              <p>{n.text}</p>
+              {n.href && <a class="link-arrow" href={n.href}>{n.linkLabel} <Icon name="arrow" size={16} /></a>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <SignupBand formName="shop-news" title={shop.closing.title} text={shop.closing.text} />
+  </Base>
+) : (
+  <Base title="Shop opening soon" noindex>
+    <PageHead script={shop.scriptWord} title={shop.closed.title} lede={shop.closed.text} photo={shop.openerPhoto} focus="50% 45%" />
+    <SignupBand formName="shop-waitlist" title="Join the list" text="One short email when the shop opens. Nothing else." />
+  </Base>
+)}
+
+<script>
+  // Collection filter. Without JavaScript every product simply shows.
+  document.querySelectorAll<HTMLElement>('[data-shop]').forEach((root) => {
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-coll]')];
+    const items = [...root.querySelectorAll<HTMLElement>('li[data-coll]')];
+    const deck = root.querySelector<HTMLElement>('[data-deck]');
+    const show = (slug: string) => {
+      if (!buttons.some((b) => b.dataset.coll === slug)) slug = 'all';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.coll === slug)));
+      items.forEach((li) => { li.hidden = slug !== 'all' && li.dataset.coll !== slug; });
+      if (deck) deck.textContent = slug === 'all' ? '' : items.find((li) => li.dataset.coll === slug)?.dataset.deck ?? '';
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      const slug = b.dataset.coll!;
+      show(slug);
+      history.replaceState(null, '', slug === 'all' ? location.pathname : `#${slug}`);
+    }));
+    // Links like /shop#prints (from a product page) open on that collection
+    show(location.hash.slice(1) || 'all');
+  });
+</script>
+
+<style>
+  /* One grid of every product; collection buttons filter it */
+  .catalog { padding-block: var(--space-l) var(--space-2xl); }
+  .filter { display: flex; flex-wrap: wrap; gap: 0 var(--space-l); padding-bottom: var(--space-2xs); border-bottom: 1px solid var(--forest); }
+  .filter button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    min-height: 2.75rem;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -0.55rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--step-1);
+    color: var(--forest-muted);
+    cursor: pointer;
+  }
+  .filter button:hover { color: var(--forest); }
+  .filter button[aria-pressed='true'] { color: var(--forest); border-bottom-color: var(--forest); }
+  .filter__n { font-family: var(--font-body); font-style: normal; font-size: 0.8125rem; font-variant-numeric: lining-nums; }
+  .filter__deck { min-height: 1.6em; margin-block: var(--space-s) var(--space-l); color: var(--forest-muted); }
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--space-m); }
+  .grid li[hidden] { display: none; }
+
+  /* Practical notes on ivory-deep */
+  .notes { background: var(--ivory-deep); padding-block: var(--space-xl) var(--space-2xl); }
+  .notes__title { font-size: var(--step-2); letter-spacing: 0.12em; padding-bottom: var(--space-s); border-bottom: 1px solid var(--forest); margin-bottom: var(--space-l); }
+  .notes__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-l); }
+  .notes__list li { display: grid; gap: var(--space-2xs); align-content: start; }
+  .notes__list h3 { font-size: var(--step-1); font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .notes__list p { max-width: 36ch; }
+  .notes__list .link-arrow { margin-top: var(--space-2xs); justify-self: start; }
+
+  @media (max-width: 68rem) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 60rem) {
+    .notes__list { grid-template-columns: minmax(0, 1fr); gap: var(--space-m); }
+  }
+  @media (max-width: 36rem) {
+    .grid { gap: var(--space-l) var(--space-s); }
+    .filter { gap: 0 var(--space-m); }
+  }
+</style>

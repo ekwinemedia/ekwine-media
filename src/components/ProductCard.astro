@@ -1,66 +1,75 @@
 ---
 /**
- * Shop product. Shows the Shopify Buy Button once its code is pasted in;
- * until then shows "Coming Soon".
+ * Shop product card. The whole card opens the product's own page,
+ * where the Shopify buy button lives. Products without a live buy
+ * button carry a small "Coming soon" stamp.
  */
 import { Image } from 'astro:assets';
 import Photo from './Photo.astro';
-import type { CollectionEntry } from 'astro:content';
+import { isLive, priceLabel, type Product } from '../lib/shop';
 
-interface Props { product: CollectionEntry<'products'> }
-const { product } = Astro.props;
+interface Props { product: Product; sizes?: string; showCollection?: boolean }
+const { product, sizes = '(max-width: 40rem) 45vw, (max-width: 68rem) 45vw, 22vw', showCollection = false } = Astro.props;
 const p = product.data;
-const live = p.status === 'available' && p.buyButton.trim() !== '';
-const price = p.sample
-  ? 'Sample item · price to come'
-  : `${p.priceNote ? p.priceNote + ' ' : ''}$${p.price.toLocaleString('en-US')}`;
+const live = isLive(product);
 ---
 <article class="product">
-  <div class="product__media">
-    {p.image
-      ? <Image src={p.image} alt={p.imageAlt} widths={[400, 640, 880]} sizes="(max-width: 40rem) 45vw, 22vw" />
-      : <span class="product__ph"><Photo name={`product-${product.id}`} label={`${p.collection} product photo`} sizes="(max-width: 40rem) 45vw, 22vw" /></span>}
-  </div>
-  <div class="product__body">
-    <h3 class="product__name">{p.name}</h3>
-    <p class="product__price">{price}</p>
-    {live
-      ? <div class="product__buy" set:html={p.buyButton} />
-      : <p class="product__soon">Coming soon</p>}
-  </div>
+  <a class="product__link" href={`/shop/${product.id}`}>
+    <div class="product__media">
+      {p.image
+        ? <Image src={p.image} alt={p.imageAlt} widths={[400, 640, 880, 1200]} sizes={sizes} />
+        : <Photo name={`product-${product.id}`} alt={p.imageAlt} label={`${p.collection} product photo`} sizes={sizes} widths={[400, 640, 880, 1200]} />}
+      {!live && <span class="product__soon">Coming soon</span>}
+    </div>
+    <div class="product__body">
+      {showCollection && <p class="product__coll">{p.collection}</p>}
+      <h3 class="product__name">{p.name}</h3>
+      <p class="product__price">{priceLabel(product)}</p>
+    </div>
+  </a>
 </article>
 
 <style>
-  .product { display: grid; gap: var(--space-s); align-content: start; }
-  .product__media { overflow: hidden; background: var(--placeholder); }
-  .product__ph { display: block; aspect-ratio: 4 / 5; }
+  .product__link { display: grid; gap: var(--space-s); align-content: start; color: inherit; text-decoration: none; }
+  .product__media { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--placeholder); }
   .product__media :global(img), .product__media :global(.ph) {
-    aspect-ratio: 4 / 5;
     width: 100%;
+    height: 100%;
     object-fit: cover;
     transition: transform 0.8s var(--ease-out);
   }
-  .product:hover .product__media :global(img) { transform: scale(1.03); }
+  .product__link:hover .product__media :global(img) { transform: scale(1.03); }
   .product__body { display: grid; gap: 0.2rem; text-align: center; }
+  .product__coll { font-family: var(--font-display); font-style: italic; font-size: 0.9375rem; color: var(--forest-muted); }
   .product__name {
     font-size: 1.05rem;
     letter-spacing: 0.12em;
     line-height: 1.3;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.3em;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color 0.3s;
   }
+  .product__link:hover .product__name,
+  .product__link:focus-visible .product__name { text-decoration-color: currentColor; }
   .product__price { font-variant-numeric: lining-nums; font-size: 0.9375rem; }
+  /* Stamp: ivory label pinned to the photo's upper left */
+  .product__soon {
+    position: absolute;
+    left: 0.75rem;
+    top: 0.75rem;
+    padding: 0.35em 0.8em;
+    background: var(--ivory);
+    color: var(--forest);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
   @media (max-width: 36rem) {
     .product__name { font-size: 0.95rem; letter-spacing: 0.06em; }
     .product__price { font-size: 0.8125rem; }
+    .product__soon { left: 0.5rem; top: 0.5rem; font-size: 0.625rem; letter-spacing: 0.12em; }
   }
-  .product__soon {
-    justify-self: center;
-    margin-top: var(--space-2xs);
-    padding: 0.3em 0.9em;
-    border: 1px solid var(--forest);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-  }
-  .product__buy { margin-top: var(--space-2xs); min-height: 3rem; }
 </style>

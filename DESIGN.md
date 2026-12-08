@@ -502,7 +502,12 @@ A show's gallery as a magazine cover.
 - Half photograph (unveiled, with scroll parallax), half text: the vertical spine, an emerald script word, a capitals headline, long-read text with an emerald drop cap, a pin-and-region line, and an arrow link.
 
 ### Product Card
-- Uncontained: a 4:5 image on placeholder stone (scales 1.03 on hover), centered capitals name and lining-numeral price. Without a live buy button it shows the "Coming soon" stamp: a 1px forest outline around stamp type.
+- Uncontained and fully linked to the product page: a 4:5 image on placeholder stone (scales 1.03 on hover), an optional italic collection line, centered capitals name (underline fades in on hover) and lining-numeral price. Without a live buy button an ivory "Coming soon" stamp sits at the photo's upper left.
+
+### Shop
+- `/shop`: photo opener ("Collected" / "The shop"), then one product grid (four columns, two below 68rem). Above it, a ruled row of italic collection buttons with Karla counts (aria-pressed, underline on the active one); the chosen collection's deck appears under the rule. A URL hash (`/shop#prints`) opens on that collection. Then "Good to know" (spaced capitals on ivory-deep, three italic-titled notes) and the sign-up band.
+- Product page: ivory, a sticky 4:5 photograph beside the info column (crumbs, capitals name, Spectral price, italic lede, then the buy area between two forest rules). The buy area holds the Shopify Buy Button, or a forest "Coming soon" stamp over a light-ground notify form. "Also in the shop" (italic head) shows three cards, same collection first. On phones the photo runs edge to edge on top.
+- Switched off (`shopEnabled: false`): no product pages; `/shop` becomes a noindex photo opener with a sign-up.
 
 ### Pull Quote
 - An emerald quotation mark beside the quote in pull-quote italic, with the name in Karla 600 and a muted detail line. Square 2.75rem forest-outline arrows and a tabular counter. No autoplay.

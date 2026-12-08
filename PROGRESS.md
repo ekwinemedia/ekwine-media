@@ -1,6 +1,6 @@
 # EKWINE Media website: progress
 
-_Last updated: 2026-12-07, Home redesign ("The Glossy")._
+_Last updated: 2026-12-08, Stage 6 (Shop)._
 
 ## How to preview
 1. Open Terminal (or VS Code's terminal) in `Documents/ekwine-media`.
@@ -77,8 +77,14 @@ _Last updated: 2026-12-07, Home redesign ("The Glossy")._
   - the old diamond divider and the identical fade-in are gone from the whole site
   - the slot each page's photo comes from is in `src/assets/photos/README.md`
 
+- [x] **Stage 6, Shop:**
+  - `/shop` opens on your photo, then shows every product in one grid. Collection buttons (All, Prints, Digital Downloads, Design, Apparel) filter it, and links like `/shop#prints` open on that collection
+  - each product has its own page, e.g. `/shop/fine-art-print`: a large photo, the price and description, and the Shopify buy button once you add it. Until then it says "Coming soon" with an "Email me when it's ready" form
+  - "Good to know" notes on checkout, show photos and session prints, then a "Hear about new prints first" sign-up
+  - **On/off switch:** `shopEnabled` in `src/config/site.ts`. Off hides Shop from the menu, footer and Home, builds no product pages, and turns `/shop` into an "opening soon" sign-up hidden from search engines
+  - shop page text lives in `src/data/shop.json`; product photos are `product-<file-name>.jpg` in `src/assets/photos/`
+
 ## Next
-- [ ] Stage 6: Shop with the on/off switch
 - [ ] Stage 7: Legal pages, SEO, accessibility and image protection
 - [ ] Stage 8: Editing panel and README guides
 - [ ] Stage 9: Going live (GitHub, Netlify, DNS)
@@ -87,6 +93,13 @@ _Last updated: 2026-12-07, Home redesign ("The Glossy")._
 1. Copy a file in `src/content/events/` and rename it, e.g. `spring-classic-2027.md`. The file name becomes the web address.
 2. Change the name, the dates (YYYY-MM-DD), the location and the gallery link (leave `galleryUrl: ''` until the gallery is live).
 3. Delete the `sample: true` line. Delete the sample event files when you no longer need them.
+
+## How to add a product (until the editing panel arrives in Stage 8)
+1. Copy a file in `src/content/products/` and rename it, e.g. `winter-print.md`. The file name becomes the web address (`/shop/winter-print`).
+2. Change the name, collection (Prints, Digital Downloads, Design or Apparel), price, `priceNote` (e.g. `from`, or `''`) and description. Anything you write below the second `---` appears on the product page as extra details (sizes, materials, delivery).
+3. Add its photo as `src/assets/photos/product-winter-print.jpg`, and describe it in `imageAlt`.
+4. Delete the `sample: true` line.
+5. When it's ready to sell: in Shopify, make a **Buy Button** for the product, copy its code, paste it between the quotes of `buyButton`, and change `status` to `available`.
 
 ## Needed from you (any time before launch)
 - [ ] Service region / area served
@@ -98,6 +111,7 @@ _Last updated: 2026-12-07, Home redesign ("The Glossy")._
 - [ ] Optional: an SVG or 2000px+ version of the logo, for extra-sharp screens (the current files are 640px)
 - [ ] A design sample (logo, barn branding) for the Design spot on Home
 - [ ] Product photos for the barn brand kit and the cap
+- [ ] Your real products and prices, and a Shopify account when you are ready to sell (Buy Button sales channel)
 - [ ] A photo of you with a horse for the Home feature spread (a horse portrait stands in for now)
 - [ ] Portfolio images, headshot and bio
 - [ ] Testimonials and published-work credits (real ones only)

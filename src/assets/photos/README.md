@@ -11,10 +11,12 @@ Drop photos here, named after the spot they fill. They appear on the site automa
 | craft-events.jpg | "In this issue": Show galleries |
 | craft-shop.jpg | "In this issue": Shop |
 | feature.jpg | Home feature: you with a horse (portrait) |
+| product-<product file name>.jpg | A shop product, e.g. `product-fine-art-print.jpg` for `fine-art-print.md` (portrait, 4:5 crop) |
 
 ## Page openers (reusing the slots above)
 - Portfolio · Photography: `hero-1` · Videography: `hero-2` · Design: `ribbon-3`
 - Events: `craft-events` · each show page: `event-<show file name>`
+- Shop: `craft-shop` (change it in `src/data/shop.json`)
 - Services & Booking: `ribbon-7` · Client Galleries: `event-new-year-festival-2027`
 - About portrait: `portrait` (still needed: you with a horse)
 - Closing "Let's make something together" band: `ribbon-5`
