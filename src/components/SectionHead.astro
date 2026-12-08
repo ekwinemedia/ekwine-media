@@ -1,19 +1,35 @@
 ---
-/** Centered section heading: one script word, a caps title, the gold divider. */
-import Divider from './Divider.astro';
-interface Props { script?: string; title: string; id: string; dark?: boolean }
-const { script, title, id, dark = false } = Astro.props;
+/**
+ * A section head inside a page. Pick the variant so no two heads on a page match:
+ * - caps:   large spaced capitals with a deck, left aligned (a department head)
+ * - italic: Spectral italic, mixed case (a feature title)
+ * - rule:   a running head on a forest rule, with a link or control on the right
+ * `dark` sets it in ivory for forest and emerald bands.
+ */
+interface Props { title: string; id: string; variant?: 'caps' | 'italic' | 'rule'; dark?: boolean; script?: string }
+const { title, id, variant = 'rule', dark = false, script } = Astro.props;
 ---
-<header class:list={['sh', { 'sh--dark': dark }]}>
-  {script && <p class="script sh__script" aria-hidden="true">{script}</p>}
-  <h2 id={id}>{title}</h2>
-  <Divider />
+<header class:list={['sh', `sh--${variant}`, { 'sh--dark': dark }]}>
+  <div class="sh__title">
+    {script && <p class="script" aria-hidden="true">{script}</p>}
+    <h2 id={id}>{title}</h2>
+  </div>
   <slot />
 </header>
 
 <style>
-  .sh { display: grid; justify-items: center; text-align: center; gap: var(--space-s); }
-  .sh__script { color: var(--emerald); margin-bottom: -0.1em; }
-  .sh--dark .sh__script { color: var(--ivory); }
-  .sh :global(p:not(.sh__script)) { max-width: 52ch; margin-top: var(--space-2xs); }
+  .sh { display: grid; gap: var(--space-s); }
+  .sh .script { color: var(--emerald); margin-bottom: -0.1em; }
+  .sh--dark .script { color: var(--ivory); }
+  .sh :global(> p) { max-width: 52ch; color: var(--forest-muted); font-size: var(--step-1); line-height: 1.5; }
+  .sh--dark :global(> p) { color: var(--ivory); }
+
+  .sh--caps h2 { font-size: var(--step-4); letter-spacing: 0.08em; }
+
+  .sh--italic h2 { font-size: var(--step-4); font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 400; }
+
+  .sh--rule { grid-template-columns: minmax(0, 1fr) auto; align-items: end; padding-bottom: var(--space-s); border-bottom: 1px solid var(--forest); }
+  .sh--rule.sh--dark { border-bottom-color: rgb(242 235 221 / 0.5); }
+  .sh--rule h2 { font-size: var(--step-3); font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .sh--rule :global(> p) { grid-column: 1 / -1; }
 </style>

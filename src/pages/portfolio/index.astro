@@ -1,58 +1,57 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PortfolioHead from '../../components/PortfolioHead.astro';
-import Placeholder from '../../components/Placeholder.astro';
+import PageHead from '../../components/PageHead.astro';
+import Photo from '../../components/Photo.astro';
 import BookBand from '../../components/BookBand.astro';
 import Icon from '../../components/Icon.astro';
 import { site } from '../../config/site';
 
+// Each craft opens as a full-width photograph; swap the photo by name in src/assets/photos/
 const crafts = [
-  { title: 'Photography', href: '/portfolio/photography', text: 'Show coverage, portraits, sale horses and barn days.', label: 'Photography: signature image' },
-  { title: 'Videography', href: '/portfolio/videography', text: 'Sale videos, show reels and short barn films.', label: 'Videography: film still' },
-  { title: 'Design', href: '/portfolio/design', text: 'Logos, barn identities, show ads and merch.', label: 'Design: mockup' },
+  { title: 'Photography', href: '/portfolio/photography', text: 'Show coverage, portraits, sale horses and barn days.', photo: 'craft-photography', label: 'photography', focus: '60% 40%' },
+  { title: 'Videography', href: '/portfolio/videography', text: 'Sale videos, show reels and short barn films.', photo: 'craft-videography', label: 'a film still', focus: '30% 30%' },
+  { title: 'Design', href: '/portfolio/design', text: 'Logos, barn identities, show ads and merch.', photo: 'craft-design', label: 'a design piece', focus: '50% 50%' },
 ];
 ---
 <Base title="Portfolio" description={`The portfolio of ${site.name}: equine photography, videography and design.`}>
-  <PortfolioHead script="Portfolio" title="The work" />
-  <ul class="plates">
-    {crafts.map((c) => (
-      <li class="plate">
-        <a href={c.href} class="plate__link">
-          <div class="plate__img"><Placeholder label={c.label} ratio="16 / 9" /></div>
-          <div class="plate__text wrap">
+  <PageHead script="Portfolio" title="The work" lede="Three crafts, one eye: photographs, films and design made by someone who knows horses." />
+
+  <ol class="crafts">
+    {crafts.map((c, i) => (
+      <li class:list={['craft', { 'craft--flip': i % 2 === 1 }]}>
+        <a href={c.href} class="craft__link">
+          <span class="craft__img" style={`--focus:${c.focus}`} data-unveil><span><Photo name={c.photo} label={c.label} sizes="(max-width: 52rem) 100vw, 62vw" widths={[700, 1100, 1600]} /></span></span>
+          <span class="craft__text">
             <h2>{c.title}</h2>
-            <p>{c.text}</p>
-            <span class="plate__go" aria-hidden="true"><Icon name="arrow" size={20} /></span>
-          </div>
+            <span class="craft__deck">{c.text}</span>
+            <span class="craft__go">View the {c.title.toLowerCase()} <Icon name="arrow" size={16} /></span>
+          </span>
         </a>
       </li>
     ))}
-  </ul>
+  </ol>
   <BookBand />
 </Base>
 
 <style>
-  .plates { list-style: none; margin: 0; padding: 0 0 var(--space-2xl); display: grid; gap: var(--space-xl); }
-  .plate__link { display: grid; text-decoration: none; }
-  .plate__img { border-block: 1px solid var(--gold); padding-block: 6px; overflow: hidden; }
-  .plate__img :global(.ph) { aspect-ratio: 21 / 9 !important; transition: transform 1s var(--ease-out); }
-  .plate__link:hover .plate__img :global(.ph) { transform: scale(1.015); }
-  .plate__text {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    gap: var(--space-m);
-    padding-top: var(--space-m);
-  }
-  .plate__text h2 { font-size: var(--step-3); }
-  .plate__text p { color: var(--forest-muted); }
-  .plate__go { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid var(--forest); transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out); }
-  .plate__link:hover .plate__go { background: var(--forest); color: var(--ivory); }
+  .crafts { list-style: none; margin: 0; padding: 0 0 var(--space-2xl); display: grid; gap: var(--space-2xl); }
+  .craft__link { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 1rem + 4vw, 6rem); text-decoration: none; padding-right: max(var(--gutter), (100% - var(--wrap)) / 2); }
+  .craft--flip .craft__link { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); padding-right: 0; padding-left: max(var(--gutter), (100% - var(--wrap)) / 2); }
+  .craft--flip .craft__img { order: 2; }
+  .craft__img { display: block; position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
+  .craft__img > span { position: absolute; inset: 0; }
+  .craft__img :global(img) { object-position: var(--focus); transition: transform 1.4s var(--ease-out); }
+  .craft__link:hover .craft__img :global(img) { transform: scale(1.03); }
+  .craft__text { display: grid; justify-items: start; gap: var(--space-s); }
+  .craft__text { min-width: 0; }
+  .craft__text h2 { font-size: clamp(1.9rem, 0.9rem + 2.6vw, 3.4rem); letter-spacing: 0.06em; overflow-wrap: anywhere; }
+  .craft__deck { color: var(--forest-muted); font-size: var(--step-1); line-height: 1.5; max-width: 30ch; }
+  .craft__go { display: inline-flex; align-items: center; gap: 0.6em; margin-top: var(--space-2xs); padding-block: 0.4em; border-bottom: 1px solid currentColor; font-weight: 500; }
+  .craft__go :global(svg) { transition: transform 0.3s var(--ease-out); }
+  .craft__link:hover .craft__go :global(svg) { transform: translateX(4px); }
   @media (max-width: 52rem) {
-    .plate__img :global(.ph) { aspect-ratio: 3 / 2 !important; }
-    .plate__text { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2xs) var(--space-s); }
-    .plate__text h2 { grid-column: 1; font-size: var(--step-2); }
-    .plate__text p { grid-column: 1; }
-    .plate__go { grid-column: 2; grid-row: 1 / 3; }
+    .craft__link, .craft--flip .craft__link { grid-template-columns: minmax(0, 1fr); padding: 0; gap: var(--space-m); }
+    .craft--flip .craft__img { order: 0; }
+    .craft__text { padding-inline: var(--gutter); }
   }
 </style>

@@ -1,19 +1,22 @@
 ---
-/** Closing call to action: book, or call. */
+/** Closing call to action over a full-bleed photograph: book, or call. */
 import { site, nav } from '../config/site';
-import Divider from './Divider.astro';
+import Photo from './Photo.astro';
 import Icon from './Icon.astro';
-interface Props { title?: string; text?: string }
+interface Props { title?: string; text?: string; photo?: string; script?: string }
 const {
   title = 'Let’s make something together',
   text = 'Most sessions start with a quick call. Tell me about your horse, your barn or your brand.',
+  photo = 'ribbon-5',
+  script = 'Ready',
 } = Astro.props;
 ---
 <section class="book on-dark" aria-labelledby="book-title">
-  <div class="wrap inner">
+  <div class="book__media" aria-hidden="true"><Photo name={photo} label="closing photo" widths={[960, 1440, 2000]} /></div>
+  <div class="wrap book__inner">
+    <p class="script" aria-hidden="true">{script}</p>
     <h2 id="book-title">{title}</h2>
-    <Divider />
-    <p>{text}</p>
+    <p class="book__text">{text}</p>
     <div class="actions">
       <a class="btn btn--ivory" href={nav.cta.href}>See services &amp; booking</a>
       <a class="btn btn--ghost-light" href={`tel:${site.phone}`}><Icon name="phone" size={16} /> Call {site.phoneDisplay}</a>
@@ -22,9 +25,22 @@ const {
 </section>
 
 <style>
-  .book { background: var(--emerald); padding-block: var(--space-2xl); }
-  .inner { display: grid; justify-items: center; text-align: center; gap: var(--space-s); }
-  h2 { max-width: 22ch; }
-  p { max-width: 50ch; }
-  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-s); margin-top: var(--space-s); }
+  .book { position: relative; overflow: hidden; isolation: isolate; background: var(--forest); padding-block: var(--space-2xl); }
+  .book__media { position: absolute; inset: 0; z-index: -2; }
+  /* The same full-photo forest gradient as the home cover, deepest on the left behind the type */
+  .book::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to right, rgb(16 47 39 / 0.92) 0%, rgb(16 47 39 / 0.8) max(45%, 36rem), rgb(16 47 39 / 0.55) 100%);
+  }
+  .book__inner { display: grid; justify-items: start; gap: var(--space-s); }
+  .script { color: var(--ivory); margin-bottom: -0.15em; }
+  h2 { max-width: 16ch; font-size: var(--step-4); font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 400; line-height: 1.05; }
+  .book__text { max-width: 44ch; font-size: var(--step-1); line-height: 1.5; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-s); }
+  @media (max-width: 52rem) {
+    .book::before { background: linear-gradient(to top, rgb(16 47 39 / 0.92) 0%, rgb(16 47 39 / 0.8) 60%, rgb(16 47 39 / 0.6) 100%); }
+  }
 </style>

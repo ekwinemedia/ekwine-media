@@ -1,20 +1,72 @@
 ---
-/** Page title block: one script word over the caps title, the gold divider, an optional lede. */
-import Divider from './Divider.astro';
-interface Props { script?: string; title: string; lede?: string }
-const { script, title, lede } = Astro.props;
+/**
+ * Page opener, like a magazine department page.
+ * With `photo`: a full-bleed photograph under one forest gradient (the same
+ * treatment as the home cover), the title set large in Spectral italic.
+ * Without: an ivory opener, title left and lede right, on a forest rule.
+ */
+import Photo from './Photo.astro';
+interface Props { script?: string; title: string; lede?: string; photo?: string; focus?: string; alt?: string; label?: string }
+const { script, title, lede, photo, focus, alt = '', label } = Astro.props;
 ---
-<header class="page-head wrap">
-  {script && <p class="script" aria-hidden="true">{script}</p>}
-  <h1>{title}</h1>
-  <Divider />
-  {lede && <p class="lede">{lede}</p>}
-  <slot />
-</header>
+{photo ? (
+  <header class="opener opener--photo on-dark" style={focus ? `--focus:${focus}` : undefined}>
+    <div class="opener__media"><Photo name={photo} alt={alt} label={label ?? title} eager widths={[960, 1440, 2000]} /></div>
+    <div class="opener__body wrap">
+      {script && <p class="script" aria-hidden="true">{script}</p>}
+      <h1>{title}</h1>
+      {lede && <p class="opener__lede">{lede}</p>}
+      <slot />
+    </div>
+  </header>
+) : (
+  <header class="opener opener--paper wrap">
+    <div>
+      {script && <p class="script" aria-hidden="true">{script}</p>}
+      <h1>{title}</h1>
+    </div>
+    {lede && <p class="opener__lede">{lede}</p>}
+    <slot />
+  </header>
+)}
 
 <style>
-  .page-head { display: grid; justify-items: center; text-align: center; gap: var(--space-2xs); padding-block: var(--space-m) var(--space-l); }
-  .page-head h1 { font-size: var(--step-3); }
-  .script { color: var(--emerald); font-size: var(--step-4); margin-bottom: -0.1em; }
-  .lede { max-width: 52ch; margin-top: var(--space-2xs); color: var(--forest-muted); }
+  .opener h1 { font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 400; line-height: 1; font-size: clamp(2.8rem, 1.6rem + 5vw, 6.2rem); }
+  .opener .script { margin-bottom: -0.05em; }
+
+  /* Photo opener */
+  .opener--photo { position: relative; display: grid; align-items: end; min-height: clamp(22rem, 52svh, 36rem); overflow: hidden; isolation: isolate; background: var(--forest); }
+  .opener__media { position: absolute; inset: 0; z-index: -2; }
+  .opener__media :global(img) { object-position: var(--focus, 50% 40%); }
+  .opener--photo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    /* One forest gradient over the whole photograph: >= 80% behind the type, a 55% wash at the far edge */
+    background:
+      linear-gradient(to right, rgb(16 47 39 / 0.9) 0%, rgb(16 47 39 / 0.8) max(40%, 34rem), rgb(16 47 39 / 0.55) 100%),
+      linear-gradient(to top, rgb(16 47 39 / 0.5) 0%, rgb(16 47 39 / 0) 50%);
+  }
+  .opener--photo .opener__body { display: grid; justify-items: start; gap: var(--space-s); padding-block: var(--space-2xl) var(--space-l); }
+  .opener--photo .script { color: var(--ivory); }
+  .opener--photo .opener__lede { max-width: 44ch; color: var(--ivory); font-size: var(--step-1); line-height: 1.5; }
+
+  /* Paper opener */
+  .opener--paper {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-m) var(--space-xl);
+    padding-block: var(--space-xl) var(--space-m);
+    border-bottom: 1px solid var(--forest);
+    margin-bottom: var(--space-l);
+  }
+  .opener--paper .script { color: var(--emerald); }
+  .opener--paper .opener__lede { color: var(--forest-muted); font-size: var(--step-1); line-height: 1.5; max-width: 40ch; }
+
+  @media (max-width: 52rem) {
+    .opener--paper { grid-template-columns: minmax(0, 1fr); padding-top: var(--space-l); }
+    .opener--photo::before { background: linear-gradient(to top, rgb(16 47 39 / 0.92) 0%, rgb(16 47 39 / 0.8) 55%, rgb(16 47 39 / 0.55) 100%); }
+  }
 </style>

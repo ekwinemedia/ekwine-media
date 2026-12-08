@@ -21,7 +21,7 @@ const f = booking.form;
   title="Services & Booking"
   description={`Book equine photography, video and design with ${site.name}. Starting prices, how booking works, and an inquiry form. Or call ${site.phoneDisplay}.`}
 >
-  <PageHead script={booking.scriptWord} title="Services & Booking" lede={booking.lede} />
+  <PageHead script={booking.scriptWord} title="Services & Booking" lede={booking.lede} photo="ribbon-7" focus="50% 35%" />
 
   <!-- The entry office: inquiry first, phone beside it -->
   <section class="office wrap" aria-label="Inquire or call">
@@ -112,7 +112,7 @@ const f = booking.form;
 
   {(schedulerEmbed || b.schedulerUrl) && (
     <section class="sched wrap" aria-labelledby="sched-title">
-      <SectionHead id="sched-title" title="Pick a time" />
+      <SectionHead id="sched-title" title="Pick a time" variant="italic" />
       {schedulerEmbed
         ? <div class="embed" set:html={schedulerEmbed} />
         : <p class="center"><a class="btn btn--primary" href={b.schedulerUrl} target="_blank" rel="noopener">Open the scheduler <Icon name="external" size={16} /></a></p>}
@@ -122,7 +122,7 @@ const f = booking.form;
   <!-- Prize list: services and starting prices -->
   <section class="prizes" aria-labelledby="prizes-title">
     <div class="wrap">
-      <SectionHead id="prizes-title" title="Services & starting prices" />
+      <SectionHead id="prizes-title" title="Services & starting prices" variant="caps" />
       <div class="prizes__cols">
         {booking.services.map((g) => (
           <div class="prize-group">
@@ -147,7 +147,7 @@ const f = booking.form;
   <!-- Order of go: how booking works -->
   <section class="order on-dark" aria-labelledby="order-title">
     <div class="wrap">
-      <SectionHead id="order-title" title="How booking works" dark />
+      <SectionHead id="order-title" title="How booking works" variant="italic" dark />
       <ol class="steps">
         {booking.steps.map((s, i) => (
           <li class="step">
@@ -165,13 +165,13 @@ const f = booking.form;
 
   {upcoming.length > 0 && (
     <section class="where wrap" aria-labelledby="where-title">
-      <SectionHead id="where-title" title="Where I'll be">
+      <SectionHead id="where-title" title="Where I'll be" variant="rule">
+        <a class="link-arrow" href="/events">All events <Icon name="arrow" size={16} /></a>
         <p>Already at a show near you? Sessions are easiest to fit in around the shows I'm covering.</p>
       </SectionHead>
       <div class="where__list">
         {upcoming.map((e) => <ScheduleRow event={e} />)}
       </div>
-      <p class="center"><a class="link-arrow" href="/events">All events <Icon name="arrow" size={16} /></a></p>
     </section>
   )}
 </Base>
@@ -185,21 +185,19 @@ const f = booking.form;
     grid-template-columns: minmax(0, 1.65fr) minmax(16rem, 1fr);
     gap: var(--space-l) clamp(2rem, 1rem + 4vw, 5rem);
     align-items: start;
-    padding-bottom: var(--space-2xl);
+    padding-block: var(--space-xl) var(--space-2xl);
   }
   .call-line { display: none; }
 
-  .blank__title { font-size: var(--step-1); letter-spacing: 0.2em; margin-bottom: var(--space-m); }
+  .blank__title { font-size: var(--step-3); font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 400; margin-bottom: var(--space-m); }
   .form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-m) var(--space-l); }
   .f { display: grid; gap: 0.3rem; align-content: start; }
   .f--full { grid-column: 1 / -1; }
   .f label {
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
   }
-  .opt { font-weight: 400; letter-spacing: 0.08em; text-transform: none; color: var(--forest-muted); margin-left: 0.3em; }
+  .opt { font-weight: 400; text-transform: none; color: var(--forest-muted); margin-left: 0.3em; }
   .f input, .f select, .f textarea {
     width: 100%;
     min-height: 2.9rem;
@@ -284,7 +282,7 @@ const f = booking.form;
     white-space: nowrap;
   }
   .prize__note { grid-column: 1 / -1; font-size: 0.875rem; color: var(--forest-muted); margin-top: 0.15rem; }
-  .prizes__note { margin: var(--space-xl) auto 0; max-width: 56ch; text-align: center; font-size: 0.9375rem; color: var(--forest-muted); }
+  .prizes__note { margin: var(--space-xl) 0 0; max-width: 56ch; font-size: 0.9375rem; color: var(--forest-muted); }
 
   /* ── Order of go ── */
   .order { background: var(--emerald); padding-block: var(--space-2xl); }
@@ -322,9 +320,9 @@ const f = booking.form;
     line-height: 1;
     margin-bottom: var(--space-2xs);
   }
-  .step__title { font-size: 1.05rem; letter-spacing: 0.14em; }
+  .step__title { font-size: 1.4rem; font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 400; }
   .step__text { color: var(--ivory); opacity: 0.88; font-size: 0.9375rem; }
-  .order__cta { display: flex; justify-content: center; margin-top: var(--space-xl); }
+  .order__cta { display: flex; margin-top: var(--space-xl); }
 
   /* ── Where I'll be ── */
   .where { padding-block: var(--space-2xl); }

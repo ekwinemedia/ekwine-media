@@ -69,9 +69,15 @@ _Last updated: 2026-12-07, Home redesign ("The Glossy")._
   - your own photos throughout. To change one, drop a JPG named after its slot into `src/assets/photos/` (see the README there)
   - motion is elegant and subtle, and turns off for visitors who ask their device for reduced motion
   - design review: every fix applied, and DESIGN.md rewritten for the new look
+- [x] **The magazine look on every page:**
+  - each page opens with one of your photos under the full green gradient (Portfolio overview opens on ivory, then a big photo for each craft)
+  - each show page opens as a magazine cover of its own photo, with the gallery button on top; "More shows" uses the same covers as Home
+  - the show list uses your show photos instead of grey boxes
+  - Booking, Client Galleries and About have their own mix of headings, and every page ends on a photo band to book or call
+  - the old diamond divider and the identical fade-in are gone from the whole site
+  - the slot each page's photo comes from is in `src/assets/photos/README.md`
 
 ## Next
-- [ ] **Your approval of the new Home**, then the same look on Portfolio, Events, Booking, Client Galleries and About
 - [ ] Stage 6: Shop with the on/off switch
 - [ ] Stage 7: Legal pages, SEO, accessibility and image protection
 - [ ] Stage 8: Editing panel and README guides

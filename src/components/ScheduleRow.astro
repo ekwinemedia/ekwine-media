@@ -3,7 +3,7 @@
  * One ruled entry in the show schedule (Events page), like the schedule
  * printed at the back of a show program: date | (thumb) | name & venue | status.
  */
-import { Image } from 'astro:assets';
+import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import { tagOf, type Ev } from '../lib/events';
 
@@ -26,7 +26,7 @@ const iso = d.start.toISOString().slice(0, 10);
     <span class="row__month">{month} {year}</span>
   </time>
   <span class="row__thumb" aria-hidden="true">
-    {d.cover ? <Image src={d.cover} alt="" widths={[160, 320]} sizes="160px" /> : <span class="row__ph"></span>}
+    <Photo src={d.cover} name={`event-${event.id}`} label={d.name} sizes="160px" widths={[160, 320]} />
   </span>
   <span class="row__main">
     <span class="row__name">{d.name}</span>
@@ -62,11 +62,12 @@ const iso = d.start.toISOString().slice(0, 10);
     font-variant-numeric: lining-nums;
     letter-spacing: 0.04em;
   }
-  .row__month { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; margin-top: 0.3rem; }
+  .row__month { font-family: var(--font-display); font-style: italic; font-size: 1rem; margin-top: 0.3rem; }
 
   .row__thumb { display: block; aspect-ratio: 4 / 3; overflow: hidden; outline: 1px solid rgb(176 138 79 / 0.6); outline-offset: 3px; }
-  .row__thumb :global(img), .row__ph { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .row__ph { background-color: var(--placeholder); background-image: repeating-linear-gradient(135deg, transparent 0 10px, rgb(16 47 39 / 0.035) 10px 11px); }
+  .row__thumb :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-out); }
+  .row:hover .row__thumb :global(img) { transform: scale(1.06); }
+  .row__thumb :global(.photo__label) { display: none; }
 
   .row__main { display: grid; gap: 0.25rem; min-width: 0; }
   .row__name {
@@ -82,7 +83,7 @@ const iso = d.start.toISOString().slice(0, 10);
   .row__org { white-space: nowrap; }
 
   .row__status { display: grid; justify-items: end; gap: 0.35rem; text-align: right; }
-  .row__official { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--row-accent, var(--emerald)); }
+  .row__official { font-family: var(--font-display); font-style: italic; font-size: 0.9375rem; color: var(--row-accent, var(--emerald)); }
   .row :global(.row__arrow) { transition: transform 0.3s var(--ease-out); }
 
   @media (max-width: 52rem) {

@@ -11,3 +11,12 @@ Drop photos here, named after the spot they fill. They appear on the site automa
 | craft-events.jpg | "In this issue": Show galleries |
 | craft-shop.jpg | "In this issue": Shop |
 | feature.jpg | Home feature: you with a horse (portrait) |
+
+## Page openers (reusing the slots above)
+- Portfolio · Photography: `hero-1` · Videography: `hero-2` · Design: `ribbon-3`
+- Events: `craft-events` · each show page: `event-<show file name>`
+- Services & Booking: `ribbon-7` · Client Galleries: `event-new-year-festival-2027`
+- About portrait: `portrait` (still needed: you with a horse)
+- Closing "Let's make something together" band: `ribbon-5`
+- Thank-you pages and 404: `ribbon-6`, `ribbon-4`, `ribbon-2`
+To use a different photo for a page, change the name in that page's file, or replace the photo file with the same name.

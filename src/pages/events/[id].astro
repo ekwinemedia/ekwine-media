@@ -1,10 +1,10 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import Placeholder from '../../components/Placeholder.astro';
+import Photo from '../../components/Photo.astro';
+import SectionHead from '../../components/SectionHead.astro';
 import ProtectedImage from '../../components/ProtectedImage.astro';
-import EventCard from '../../components/EventCard.astro';
+import ShowCover from '../../components/ShowCover.astro';
 import Icon from '../../components/Icon.astro';
 import { statusOf, tagOf, dateRange, sortForHome, type Ev } from '../../lib/events';
 import { site } from '../../config/site';
@@ -23,7 +23,7 @@ const tag = tagOf(event);
 const when = dateRange(d.start, d.end);
 const hasGallery = Boolean(d.galleryUrl);
 const previewSlots = d.previews.length ? d.previews : Array.from({ length: 6 }, () => undefined);
-const more = sortForHome(all.filter((e) => e.id !== event.id)).slice(0, 3);
+const more = sortForHome(all.filter((e) => e.id !== event.id)).slice(0, 4);
 const year = d.start.getUTCFullYear();
 
 const description = `${d.name} ${year} horse show photos by ${site.name}. ${when} at ${d.location}.${hasGallery ? ' View and purchase your photos.' : ''}`;
@@ -44,7 +44,9 @@ const jsonLd = {
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
 
   <article>
-    <header class="ev-head wrap">
+    <header class="ev-head on-dark">
+      <div class="ev-head__media"><Photo src={d.cover} name={`event-${event.id}`} alt={d.coverAlt ?? ''} label={`${d.name} cover photo`} eager widths={[960, 1440, 2000]} /></div>
+      <div class="ev-head__body wrap">
       <nav class="crumbs" aria-label="Breadcrumb">
         <a href="/events">Events</a>
         <span aria-hidden="true">/</span>
@@ -62,7 +64,7 @@ const jsonLd = {
 
       <div class="ev-action">
         {hasGallery ? (
-          <a class="btn btn--primary btn--lg" href={d.galleryUrl} target="_blank" rel="noopener">
+          <a class="btn btn--primary btn--on-photo btn--lg" href={d.galleryUrl} target="_blank" rel="noopener">
             View &amp; Purchase Photos <Icon name="external" size={16} />
             <span class="visually-hidden">(opens the gallery in a new tab)</span>
           </a>
@@ -81,13 +83,8 @@ const jsonLd = {
           </form>
         )}
       </div>
+      </div>
     </header>
-
-    <div class="cover">
-      {d.cover
-        ? <Image src={d.cover} alt={d.coverAlt} widths={[800, 1400, 2000]} sizes="100vw" class="cover__img" loading="eager" />
-        : <Placeholder label="Event cover photo, full width" ratio="21 / 9" class="cover__img" />}
-    </div>
 
     <div class="wrap body">
       <div class="prose writeup">
@@ -106,10 +103,7 @@ const jsonLd = {
 
     {status !== 'upcoming' && (
       <section class="previews wrap" aria-labelledby="prev-title">
-        <div class="sec-head">
-          <h2 id="prev-title">Preview</h2>
-          <span class="sec-rule" aria-hidden="true"></span>
-        </div>
+        <SectionHead id="prev-title" title="Preview" variant="rule" />
         <ul class="pgrid">
           {previewSlots.map((img, i) => (
             <li><ProtectedImage src={img} alt={`Preview photo ${i + 1} from ${d.name}`} label={`Preview photo ${i + 1}`} ratio="3 / 2" /></li>
@@ -141,15 +135,13 @@ const jsonLd = {
   </article>
 
   {more.length > 0 && (
-    <section class="more" aria-labelledby="more-title">
+    <section class="more on-dark" aria-labelledby="more-title">
       <div class="wrap">
-        <div class="sec-head">
-          <h2 id="more-title">More shows</h2>
-          <span class="sec-rule" aria-hidden="true"></span>
+        <SectionHead id="more-title" title="More shows" variant="italic" dark>
           <a class="link-arrow" href="/events">All events <Icon name="arrow" size={16} /></a>
-        </div>
+        </SectionHead>
         <ul class="more__grid">
-          {more.map((e) => <li><EventCard event={e} /></li>)}
+          {more.map((e) => <li><ShowCover event={e} /></li>)}
         </ul>
       </div>
     </section>
@@ -157,20 +149,29 @@ const jsonLd = {
 </Base>
 
 <style>
-  .ev-head { display: grid; justify-items: center; text-align: center; gap: var(--space-s); padding-block: var(--space-l) var(--space-xl); }
-  .crumbs { display: flex; gap: 0.6rem; font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--forest-muted); margin-bottom: var(--space-s); }
-  .crumbs a { color: var(--forest); }
-  h1 { font-size: var(--step-4); max-width: 18ch; }
-  .ev-rule { width: 3.5rem; height: 1px; background: var(--gold); }
+  /* The show as a magazine cover: its photo full-bleed under one forest gradient */
+  .ev-head { position: relative; display: grid; align-items: end; min-height: clamp(28rem, 72svh, 46rem); overflow: hidden; isolation: isolate; background: var(--forest); }
+  .ev-head__media { position: absolute; inset: 0; z-index: -2; }
+  .ev-head__media :global(img) { object-position: 50% 30%; }
+  .ev-head::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to right, rgb(16 47 39 / 0.92) 0%, rgb(16 47 39 / 0.8) max(42%, 36rem), rgb(16 47 39 / 0.55) 100%),
+      linear-gradient(to top, rgb(16 47 39 / 0.5) 0%, rgb(16 47 39 / 0) 45%);
+  }
+  .ev-head__body { display: grid; justify-items: start; gap: var(--space-s); padding-block: var(--space-xl) var(--space-l); }
+  .crumbs { display: flex; gap: 0.6rem; font-size: 0.875rem; margin-bottom: var(--space-xs); }
+  .crumbs a { color: var(--ivory); }
+  h1 { font-size: clamp(2.6rem, 1.4rem + 4.6vw, 5.6rem); letter-spacing: 0.06em; line-height: 1.02; max-width: 14ch; }
   .ev-meta { display: grid; gap: 0.15rem; }
-  .ev-meta time { font-weight: 500; font-size: var(--step-1); letter-spacing: 0.03em; }
-  .ev-meta span { color: var(--forest-muted); }
-  .official { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--emerald); }
+  .ev-meta time { font-weight: 500; font-size: var(--step-1); }
+  .official { font-family: var(--font-display); font-style: italic; font-size: 1.0625rem; color: var(--gold); }
   .ev-action { margin-top: var(--space-s); }
-  .note { color: var(--forest-muted); max-width: 44ch; }
-
-  .cover { border-block: 1px solid var(--gold); padding-block: 6px; }
-  .cover :global(.cover__img) { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; }
+  .note { max-width: 44ch; }
+  .note a { color: var(--ivory); }
 
   .body {
     display: grid;
@@ -182,7 +183,7 @@ const jsonLd = {
   .summary { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); line-height: 1.45; margin-bottom: var(--space-s); }
 
   /* Class list, ruled like a program */
-  .classes h2 { font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.24em; padding-bottom: var(--space-xs); border-bottom: 1px solid var(--forest); }
+  .classes h2 { font-size: 1.25rem; font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 400; padding-bottom: var(--space-xs); border-bottom: 1px solid var(--forest); }
   .classes ul { list-style: none; margin: 0; padding: 0; }
   .classes li {
     padding: 0.7rem 0;
@@ -193,11 +194,9 @@ const jsonLd = {
     text-transform: uppercase;
   }
 
-  .sec-head { display: flex; align-items: center; gap: var(--space-m); margin-bottom: var(--space-l); }
-  .sec-head h2 { font-size: var(--step-2); flex: none; }
-  .sec-rule { flex: 1; height: 1px; background: var(--gold); }
 
   .previews { padding-block: var(--space-l) var(--space-xl); }
+  .previews :global(.sh) { margin-bottom: var(--space-l); }
   /* Even tiles: every preview is cropped to 3:2 so rows line up */
   .pgrid {
     list-style: none;
@@ -216,8 +215,8 @@ const jsonLd = {
 
   /* Inline notify form (upcoming shows) */
   .notify { display: grid; gap: var(--space-2xs); width: min(100%, 30rem); text-align: left; }
-  .notify__label { text-wrap: balance; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
-  .notify__row { display: flex; border: 1px solid var(--forest); }
+  .notify__label { text-wrap: balance; font-size: 1rem; font-weight: 600; }
+  .notify__row { display: flex; border: 1px solid rgb(242 235 221 / 0.6); }
   .notify__field {
     flex: 1;
     min-width: 0;
@@ -225,12 +224,12 @@ const jsonLd = {
     padding: 0 1rem;
     background: transparent;
     border: 0;
-    color: var(--forest);
+    color: var(--ivory);
     font: inherit;
-    caret-color: var(--emerald);
+    caret-color: var(--ivory);
   }
-  .notify__field::placeholder { color: var(--forest-muted); opacity: 1; }
-  .notify__field:focus-visible { outline: 2px solid var(--emerald); outline-offset: -4px; }
+  .notify__field::placeholder { color: var(--ivory-muted); opacity: 1; }
+  .notify__field:focus-visible { outline: 2px solid var(--ivory); outline-offset: -4px; }
   .notify .btn { min-height: 3.25rem; flex: none; }
   .fine { margin-top: var(--space-m); font-size: 0.9375rem; color: var(--forest-muted); max-width: 70ch; }
   .center { display: flex; justify-content: center; margin-top: var(--space-l); }
@@ -241,21 +240,20 @@ const jsonLd = {
     border: 1px solid rgb(176 138 79 / 0.7);
     max-width: calc(var(--wrap) - 0rem);
   }
-  .removal h2 { font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.24em; margin-bottom: var(--space-2xs); }
+  .removal h2 { font-size: 1.25rem; font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 400; margin-bottom: var(--space-2xs); }
   .removal p { font-size: 0.9375rem; max-width: 80ch; }
 
-  .more { background: var(--ivory-deep); padding-block: var(--space-xl) var(--space-2xl); }
-  .more__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-m); }
-  .more :global(.program__link) { box-shadow: 0 0 0 1px rgb(16 47 39 / 0.12); --focus: var(--emerald); }
+  .more { background: var(--forest); padding-block: var(--space-xl) var(--space-2xl); }
+  .more :global(.sh) { grid-template-columns: minmax(0, 1fr) auto; align-items: end; margin-bottom: var(--space-l); }
+  .more__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
 
   @media (max-width: 60rem) {
     .body { grid-template-columns: 1fr; }
     .more__grid { grid-template-columns: 1fr 1fr; }
+    .ev-head::before { background: linear-gradient(to top, rgb(16 47 39 / 0.92) 0%, rgb(16 47 39 / 0.8) 60%, rgb(16 47 39 / 0.6) 100%); }
   }
   @media (max-width: 40rem) {
     .more__grid { grid-template-columns: 1fr; }
     .removal { padding: var(--space-m); }
-    .cover :global(.cover__img) { aspect-ratio: 4 / 3; }
-    .sec-head { flex-wrap: wrap; }
   }
 </style>

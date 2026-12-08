@@ -261,14 +261,6 @@ a {
   text-transform: none;
 }
 
-.caps-label {
-  font-family: var(--font-body);
-  font-size: var(--step--1);
-  font-weight: 500;
-  letter-spacing: var(--track-wide);
-  text-transform: uppercase;
-}
-
 .prose { max-width: var(--measure); }
 
 /* Paper sheet in a gold hairline frame (entry blank, instruction card) */
@@ -393,13 +385,6 @@ main:focus { outline: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
-    opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 1s var(--ease-out), transform 1.1s var(--ease-out);
-    transition-delay: calc(var(--d, 0) * 110ms);
-  }
-  .js [data-reveal].is-in { opacity: 1; transform: none; }
   .js [data-unveil] {
     clip-path: inset(12% 0 0 0);
     transition: clip-path 1.4s var(--ease-out);

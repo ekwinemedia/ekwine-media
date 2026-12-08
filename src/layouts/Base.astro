@@ -57,8 +57,8 @@ const ogImage = new URL(image, site.url).href;
     <Footer />
     <CallBar />
     <script>
-      // Elegant entrances: [data-reveal] text rises in, [data-unveil] photos open up
-      const els = document.querySelectorAll<HTMLElement>('[data-reveal], [data-unveil]');
+      // Photos open up ([data-unveil]) as they scroll into view
+      const els = document.querySelectorAll<HTMLElement>('[data-unveil]');
       if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const io = new IntersectionObserver((entries) => {
           entries.forEach((e) => {

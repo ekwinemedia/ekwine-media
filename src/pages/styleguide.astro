@@ -1,7 +1,6 @@
 ---
 /* Internal reference page (hidden from search engines). */
 import Base from '../layouts/Base.astro';
-import Divider from '../components/Divider.astro';
 
 const colors = [
   { name: 'Ivory', hex: '#F2EBDD', use: 'Main background (~60%)', fg: 'var(--forest)' },
@@ -35,7 +34,6 @@ const pairs = [
     <header class="head">
       <p class="script" aria-hidden="true">Palette</p>
       <h1>Style guide</h1>
-      <Divider />
     </header>
 
     <section aria-labelledby="c">
@@ -70,11 +68,11 @@ const pairs = [
     <section aria-labelledby="t">
       <h2 id="t">Type</h2>
       <div class="type">
-        <p class="caps-label">Headings · Spectral</p>
+        <p class="sg-label">Headings · Spectral</p>
         <p class="h1-sample">Spring Classic</p>
-        <p class="caps-label">Script accent · Pinyon Script, one word per section</p>
+        <p class="sg-label">Script accent · Pinyon Script, one word per section</p>
         <p class="script">Elegance</p>
-        <p class="caps-label">Body, menu & buttons · Karla</p>
+        <p class="sg-label">Body, menu & buttons · Karla</p>
         <p class="prose">Every horse has a moment that tells their whole story: the turn of an ear before a fence, the quiet at the in-gate. This is what body text looks like across the site.</p>
       </div>
     </section>
@@ -91,7 +89,6 @@ const pairs = [
         <span class="tag">Coming Soon</span>
         <span class="tag">Archived</span>
       </div>
-      <Divider width="wide" />
     </section>
   </div>
 </Base>
@@ -112,7 +109,7 @@ const pairs = [
   tr.bad td:last-child { color: var(--alert); font-weight: 500; }
   .sample { display: inline-grid; place-items: center; width: 3rem; height: 2.2rem; font-weight: 500; border: 1px solid rgb(16 47 39 / 0.12); }
   .type { display: grid; gap: var(--space-xs); }
-  .type .caps-label { color: var(--forest-muted); margin-top: var(--space-m); }
+  .type .sg-label { font-family: var(--font-display); font-style: italic; color: var(--forest-muted); margin-top: var(--space-m); }
   .h1-sample { font-family: var(--font-display); font-size: var(--step-4); text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.1; }
   .type .script { color: var(--emerald); }
   .row { display: flex; flex-wrap: wrap; gap: var(--space-s); align-items: center; }

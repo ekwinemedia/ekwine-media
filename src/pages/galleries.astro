@@ -10,26 +10,21 @@ import { site } from '../config/site';
   title="Client Galleries"
   description={`How private client galleries from ${site.name} work: viewing, downloads, gallery expiry and print ordering.`}
 >
-  <PageHead script={g.scriptWord} title="Client Galleries" />
+  <PageHead script={g.scriptWord} title="Client Galleries" lede={g.intro} photo="event-new-year-festival-2027" focus="50% 30%">
+    <a class="btn btn--primary btn--on-photo btn--lg" href={site.galleries.loginUrl} target="_blank" rel="noopener">
+      Open my gallery <Icon name="external" size={16} />
+      <span class="visually-hidden">(opens the client gallery site in a new tab)</span>
+    </a>
+  </PageHead>
 
-  <!-- Instruction card: the way in -->
-  <section class="wrap card-wrap" aria-label="Open your gallery">
-    <div class="card sheet">
-      <p class="card__intro">{g.intro}</p>
-      <a class="btn btn--primary btn--lg" href={site.galleries.loginUrl} target="_blank" rel="noopener">
-        Open my gallery <Icon name="external" size={16} />
-        <span class="visually-hidden">(opens the client gallery site in a new tab)</span>
-      </a>
-      <p class="card__alt">
-        Looking for horse show photos? <a href="/events">Find your show on the Events page</a>.
-      </p>
-    </div>
-  </section>
+  <p class="wrap card__alt">
+    Looking for horse show photos? <a href="/events">Find your show on the Events page</a>.
+  </p>
 
   <!-- After your session, in order -->
   <section class="after" aria-labelledby="after-title">
     <div class="wrap">
-      <SectionHead id="after-title" title="After your session" />
+      <SectionHead id="after-title" title="After your session" variant="italic" />
       <ol class="steps">
         {g.steps.map((s, i) => (
           <li class="step">
@@ -44,7 +39,7 @@ import { site } from '../config/site';
 
   <!-- Answers -->
   <section class="faq wrap" aria-labelledby="faq-title">
-    <SectionHead id="faq-title" title="Questions" />
+    <SectionHead id="faq-title" title="Questions" variant="caps" />
     <div class="faq__list">
       {g.faq.map((item) => (
         <details class="qa">
@@ -63,18 +58,8 @@ import { site } from '../config/site';
 </Base>
 
 <style>
-  /* ── Instruction card ── */
-  .card-wrap { padding-bottom: var(--space-2xl); }
-  .card {
-    width: min(100%, 44rem);
-    margin-inline: auto;
-    display: grid;
-    justify-items: center;
-    text-align: center;
-    gap: var(--space-m);
-  }
-  .card__intro { max-width: 46ch; font-size: var(--step-1); line-height: 1.5; }
-  .card__alt { font-size: 0.9375rem; color: var(--forest-muted); }
+  /* ── Show photos pointer ── */
+  .card__alt { padding-block: var(--space-m) var(--space-xl); font-family: var(--font-display); font-style: italic; font-size: var(--step-1); color: var(--forest); }
   .card__alt a { color: var(--forest); }
 
   /* ── Steps ── */
@@ -96,12 +81,12 @@ import { site } from '../config/site';
     line-height: 1;
     color: var(--emerald);
   }
-  .step__title { font-size: 1.05rem; letter-spacing: 0.14em; }
+  .step__title { font-size: 1.4rem; font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 400; }
   .step__text { font-size: 0.9375rem; color: var(--forest-muted); }
 
   /* ── FAQ ── */
   .faq { padding-block: var(--space-2xl); }
-  .faq__list { width: min(100%, 50rem); margin: var(--space-xl) auto 0; border-top: 1px solid rgb(16 47 39 / 0.2); }
+  .faq__list { width: min(100%, 50rem); margin: var(--space-xl) 0 0; border-top: 1px solid rgb(16 47 39 / 0.2); }
   .qa { border-bottom: 1px solid rgb(16 47 39 / 0.2); }
   .qa summary {
     display: flex;
@@ -121,7 +106,7 @@ import { site } from '../config/site';
   .qa[open] :global(.qa__icon) { transform: rotate(180deg); }
   .qa[open] :global(.qa__icon .i-v) { opacity: 0; }
   .qa__a { max-width: 62ch; padding-bottom: var(--space-m); color: var(--forest-muted); }
-  .faq__more { margin-top: var(--space-l); text-align: center; font-size: 0.9375rem; color: var(--forest-muted); }
+  .faq__more { margin-top: var(--space-l); font-size: 0.9375rem; color: var(--forest-muted); }
   .faq__more a { color: var(--forest); white-space: nowrap; }
 
   @media (max-width: 60rem) {
@@ -129,6 +114,5 @@ import { site } from '../config/site';
   }
   @media (max-width: 36rem) {
     .steps { grid-template-columns: minmax(0, 1fr); }
-    .card .btn { width: 100%; }
   }
 </style>

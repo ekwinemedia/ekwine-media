@@ -1,35 +1,16 @@
 ---
 /**
- * A neutral block that marks where a real photo goes.
- * Replace with a real image when you have it.
+ * A sized photo slot. Shows src/assets/photos/<name>.jpg when it exists,
+ * otherwise the labelled tonal stand-in (see Photo.astro).
  */
-interface Props { label: string; ratio?: string; class?: string }
-const { label, ratio = '3 / 2', class: cls } = Astro.props;
+import Photo from './Photo.astro';
+interface Props { label: string; ratio?: string; name?: string; alt?: string; class?: string; sizes?: string }
+const { label, ratio = '3 / 2', name, alt, class: cls, sizes } = Astro.props;
 ---
-<div class:list={['ph', cls]} style={`aspect-ratio:${ratio}`} role="img" aria-label={`Placeholder: ${label}`}>
-  <span class="ph__label">{label}</span>
+<div class:list={['ph', cls]} style={`aspect-ratio:${ratio}`}>
+  <Photo name={name} label={label} alt={alt ?? `Placeholder: ${label}`} sizes={sizes} />
 </div>
 
 <style>
-  .ph {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 100%;
-    background-color: var(--placeholder);
-    background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgb(16 47 39 / 0.035) 14px 15px);
-    overflow: hidden;
-  }
-  .ph__label {
-    max-width: 80%;
-    padding: 0.4em 0.9em;
-    border: 1px solid currentColor;
-    color: var(--forest);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    text-align: center;
-    line-height: 1.5;
-  }
+  .ph { position: relative; width: 100%; overflow: hidden; }
 </style>
