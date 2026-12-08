@@ -321,7 +321,7 @@ The site is the current issue of a glossy equestrian magazine. The home page is 
 
 Photography carries the issue. Photographs run full-bleed or as large crops, never as a template grid of floating thumbnails. Type has three voices: Spectral for the editorial voice (capitals for the masthead, cover lines and contents, italic for department titles, sentence case for direct asks), Karla for everything a visitor reads at length or presses, and one Pinyon Script word per spread. Gold is a print accent: the Book Now fill, hairlines and folio marks, and gold type only on forest.
 
-Motion is editorial and sparing: one orchestrated cover entrance, photographs that unveil with a clip-path as they enter, a slow parallax on the feature photograph, the contents photo swap, drag-scroll show covers and cross-document view transitions. Each spread moves in its own way, and reduced motion turns all of it off. The owner rejected the earlier "show program" world (the gold rule-with-diamond divider, one centered head of title, divider and small tracked caps on every section, and the same fade-up on every section), and none of it returns.
+Motion is editorial and sparing: one orchestrated cover entrance, photographs that unveil with a clip-path as they enter, a slow parallax on the feature photograph, the contents photo swap, a slowly drifting photo ribbon (pause button, stops on hover and focus), a dash under the current cover slide that fills over its 7 seconds, drag-scroll show covers and cross-document view transitions. Each spread moves in its own way, and reduced motion turns all of it off. The owner rejected the earlier "show program" world (the gold rule-with-diamond divider, one centered head of title, divider and small tracked caps on every section, and the same fade-up on every section), and none of it returns.
 
 *Scope:* this file describes the target system shipped on Home and the shared shell (masthead, slim bar, mobile menu, call bar, footer). Portfolio, Events, Booking, Galleries and About still use the rejected world and will move to this system once the owner approves Home. Do not copy patterns from those pages.
 
@@ -381,7 +381,7 @@ Five owner-fixed brand colors (the hexes never change) and a small set of derive
 
 **The Forest Ink Rule.** There is no black. Text, dark grounds, scrims and shadows are forest or forest at an alpha.
 
-**The Scrim Rule.** Ivory text over a photograph sits on a forest scrim of at least 72% at the text's position (4.95:1 over a white highlight). Muted ivory is dimmer and needs at least 84% (4.52:1). Where the scrim is thinner, secondary text stays full ivory. Scrims are gradients that must still meet these floors at the text's position on every viewport width.
+**The Scrim Rule.** Ivory text over a photograph sits on a forest scrim of at least 72% at the text's position (4.95:1 over a white highlight). Muted ivory is dimmer and needs at least 84% (4.52:1). Where the scrim is thinner, secondary text stays full ivory. Scrims are gradients that must still meet these floors at the text's position on every viewport width. The cover's gradient covers the whole photograph (owner's request): 88% at the right edge, at least 80% across the cover-line column, easing to a 30% tint at the far edge, never to clear.
 
 ## Typography
 
@@ -521,6 +521,8 @@ A show's gallery as a magazine cover.
 - **Photo unveil (`data-unveil`):** a photograph opens from `clip-path: inset(12% 0 0 0)` to fully visible (1.4s) while its image settles from 1.08 scale (1.8s), when it comes 12% into view. Used on the contents frame and the feature photograph.
 - **Feature parallax:** the feature photograph drifts from −5% to 5% as it crosses the screen (`animation-timeline: view()`).
 - **Contents photo swap**, **show cover drag-scroll**, and the **slim bar** slide as described above.
+- **Photo ribbon:** two copies of the owner's photos at natural aspect ratio drift left over 90s, linear and looping; hover, focus or the round pause button stops it. Under reduced motion it is still and scrolls by hand.
+- **Cover progress dash:** the current slide's dash fills left to right over 7s, linear; it holds while the slideshow is paused or focused.
 - **View transitions:** cross-document root crossfade, 0.45s.
 - One easing everywhere: `cubic-bezier(0.16, 1, 0.3, 1)`. Under `prefers-reduced-motion: reduce` every animation, transition, view transition and slideshow advance is off.
 

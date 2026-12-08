@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import CoverHero from '../components/CoverHero.astro';
 import Contents from '../components/Contents.astro';
 import ShowCover from '../components/ShowCover.astro';
+import PhotoRibbon from '../components/PhotoRibbon.astro';
 import ProductCard from '../components/ProductCard.astro';
 import TestimonialSlider from '../components/TestimonialSlider.astro';
 import SignupBand from '../components/SignupBand.astro';
@@ -41,6 +42,8 @@ const folio = season === 'Winter'
   />
 
   <Contents heading={home.contents.heading} deck={home.contents.deck} items={items} />
+
+  <PhotoRibbon photos={home.ribbon.photos} caption={home.ribbon.caption} linkLabel={home.ribbon.linkLabel} href={home.ribbon.href} />
 
   <!-- Photo galleries: this season's shows as magazine covers -->
   <section class="galleries on-dark" aria-labelledby="galleries-title" data-covers>

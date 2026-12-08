@@ -1,0 +1,107 @@
+---
+/**
+ * A full-width ribbon of photographs that drifts slowly sideways.
+ * Hover, keyboard focus or the pause button stops it. With reduced
+ * motion it stays still and scrolls by hand instead.
+ */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { photo } from '../lib/photos';
+
+interface Item { name: string; alt: string }
+interface Props { photos: Item[]; caption: string; linkLabel: string; href: string }
+const { photos, caption, linkLabel, href } = Astro.props;
+const items = photos
+  .map((p) => ({ ...p, img: photo(p.name) }))
+  .filter((p): p is Item & { img: NonNullable<ReturnType<typeof photo>> } => Boolean(p.img));
+---
+{items.length > 0 && (
+  <section class="ribbon" id="recent-work" aria-label="Recent photographs" data-ribbon>
+    <div class="ribbon__viewport">
+      <div class="ribbon__track">
+        {[0, 1].map((copy) => (
+          <ul class="ribbon__set" aria-hidden={copy === 1 ? 'true' : undefined}>
+            {items.map((p) => (
+              <li style={`--ar:${p.img.width / p.img.height}`}>
+                <Image
+                  src={p.img}
+                  alt={copy === 1 ? '' : p.alt}
+                  widths={[480, 800, 1200].filter((w) => w <= p.img.width)}
+                  sizes="(max-width: 52rem) 60vw, 34rem"
+                  loading="lazy"
+                  draggable="false"
+                />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+    <div class="wrap ribbon__foot">
+      <p class="ribbon__caption">{caption}</p>
+      <div class="ribbon__actions">
+        <a class="link-arrow" href={href}>{linkLabel} <Icon name="arrow" size={16} /></a>
+        <button type="button" class="ribbon__pause" data-ribbon-pause aria-pressed="false">
+          <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true" class="i-pause"><path d="M4 2v10M10 2v10" stroke="currentColor" stroke-width="1.6" /></svg>
+          <svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true" class="i-play"><path d="M3.5 2 12 7l-8.5 5Z" fill="currentColor" /></svg>
+          <span class="visually-hidden" data-ribbon-label>Pause moving photos</span>
+        </button>
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-ribbon]').forEach((root) => {
+    const btn = root.querySelector<HTMLButtonElement>('[data-ribbon-pause]');
+    const label = root.querySelector('[data-ribbon-label]');
+    btn?.addEventListener('click', () => {
+      const paused = root.classList.toggle('is-paused');
+      btn.setAttribute('aria-pressed', String(paused));
+      if (label) label.textContent = paused ? 'Play moving photos' : 'Pause moving photos';
+    });
+  });
+</script>
+
+<style>
+  .ribbon { padding-bottom: var(--space-2xl); overflow: hidden; }
+  .ribbon__viewport { --rh: clamp(13rem, 7rem + 15vw, 25rem); overflow: hidden; }
+  .ribbon__track { display: flex; width: max-content; }
+  .ribbon__set { display: flex; gap: clamp(0.5rem, 0.25rem + 0.6vw, 1rem); list-style: none; margin: 0; padding: 0 clamp(0.25rem, 0.125rem + 0.3vw, 0.5rem); }
+  .ribbon__set li { height: var(--rh); aspect-ratio: var(--ar); overflow: hidden; }
+  .ribbon__set :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .ribbon__set li:hover :global(img) { transform: scale(1.04); }
+
+  .ribbon__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-s); margin-top: var(--space-m); }
+  .ribbon__caption { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); color: var(--forest); }
+  .ribbon__actions { display: flex; align-items: center; gap: var(--space-m); }
+  .ribbon__pause {
+    display: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: none;
+    border: 1px solid rgb(16 47 39 / 0.45);
+    border-radius: 50%;
+    color: var(--forest);
+    cursor: pointer;
+  }
+  .ribbon__pause:hover { border-color: var(--forest); }
+  .i-play { display: none; }
+  .ribbon.is-paused .i-play { display: block; }
+  .ribbon.is-paused .i-pause { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ribbon__pause { display: grid; }
+    .ribbon__track { animation: ribbon-drift 90s linear infinite; }
+    .ribbon:hover .ribbon__track,
+    .ribbon:focus-within .ribbon__track,
+    .ribbon.is-paused .ribbon__track { animation-play-state: paused; }
+    @keyframes ribbon-drift { to { transform: translateX(-50%); } }
+  }
+  /* Reduced motion: still, scrolls by hand, one copy only */
+  @media (prefers-reduced-motion: reduce) {
+    .ribbon__viewport { overflow-x: auto; }
+    .ribbon__set[aria-hidden='true'] { display: none; }
+  }
+</style>

@@ -61,6 +61,8 @@ _Last updated: 2026-12-07, Home redesign ("The Glossy")._
   - a magazine masthead (very wide EKWINE, menu below); on scroll it shrinks to a slim emerald bar
   - a full-width cover photo slideshow with magazine cover lines; on phones, the photo sits on top and the lines sit below it
   - "In this issue": hover a department and its photo swaps in beside the list
+  - a ribbon of your photos drifting slowly across the page (it pauses on hover or with its pause button); add or swap photos as `ribbon-1.jpg` to `ribbon-8.jpg`
+  - the cover's green gradient runs across the whole photo, and the dash under each slide fills as it plays
   - Photo galleries: each show is a magazine cover you can drag or arrow through. The season line (e.g. "Winter 2026–27") comes from your next show
   - a feature spread with a gently moving photo, then the shop, a pull quote and the sign-up
   - your logo everywhere: the full logo at the top, the name in the phone header and scroll bar, the stacked logo in the footer, the horse on each show cover, and the E monogram as the browser-tab icon. Logo files and how to update them: `brand-source/README.md`

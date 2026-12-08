@@ -97,5 +97,7 @@ const { heading, deck, items } = Astro.props;
     .toc__thumb { display: block; width: 5rem; aspect-ratio: 1; overflow: hidden; }
     .toc :global(.toc__arrow) { opacity: 1; transform: none; }
     .toc__thumb :global(.photo__label) { display: none; }
+    .toc a { gap: var(--space-s); }
+    .toc__title { font-size: clamp(1.3rem, 0.9rem + 2vw, 1.75rem); letter-spacing: 0.06em; overflow-wrap: anywhere; }
   }
 </style>

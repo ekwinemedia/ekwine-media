@@ -103,8 +103,8 @@ const { slides, scriptWord, headline, lines, buttonLabel, buttonHref } = Astro.p
     };
     dots.forEach((d) => d.addEventListener('click', () => { show(Number(d.dataset.dot)); start(); }));
     pauseBtn?.addEventListener('click', () => { userPaused = !userPaused; syncPause(); start(); });
-    root.addEventListener('focusin', () => { hover = true; stop(); });
-    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node)) { hover = false; start(); } });
+    root.addEventListener('focusin', () => { hover = true; root.classList.add('is-held'); stop(); });
+    root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node)) { hover = false; root.classList.remove('is-held'); start(); } });
     document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
     syncPause();
     start();
@@ -128,13 +128,14 @@ const { slides, scriptWord, headline, lines, buttonLabel, buttonHref } = Astro.p
   .slide :global(img.slide__media) { object-position: var(--focus, 50% 50%); }
   .slide :global(.photo__label) { top: 1rem; bottom: auto; left: auto; right: 1rem; }
 
-  /* Forest scrim behind the cover lines (right) and the issue line (bottom left): ivory stays >= 4.5:1 */
+  /* Forest gradient across the whole photo: deepest behind the cover lines (>= 80%, ivory stays AA),
+     easing to a light tint at the far edge so the photo still glows */
   .cover__scrim {
     position: absolute;
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(to left, rgb(16 47 39 / 0.86) 0%, rgb(16 47 39 / 0.8) max(38%, 30rem + 6vw), rgb(16 47 39 / 0) max(64%, 30rem + 6vw + 22vw)),
+      linear-gradient(to left, rgb(16 47 39 / 0.88) 0%, rgb(16 47 39 / 0.8) max(38%, 30rem + 6vw), rgb(16 47 39 / 0.5) max(62%, 30rem + 6vw + 18vw), rgb(16 47 39 / 0.3) 100%),
       linear-gradient(to top, rgb(16 47 39 / 0.86) 0%, rgb(16 47 39 / 0.78) 20%, rgb(16 47 39 / 0) 36%);
   }
 
@@ -189,7 +190,15 @@ const { slides, scriptWord, headline, lines, buttonLabel, buttonHref } = Astro.p
   .dots { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
   .dots button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; background: none; border: 0; cursor: pointer; }
   .dots span { width: 1.6rem; height: 2px; background: rgb(242 235 221 / 0.45); transition: background-color 0.4s var(--ease-out), width 0.4s var(--ease-out); }
-  .dots button[aria-current='true'] span { background: var(--ivory); width: 2.4rem; }
+  .dots span { position: relative; overflow: hidden; }
+  .dots button[aria-current='true'] span { width: 2.4rem; }
+  .dots button[aria-current='true'] span::after { content: ''; position: absolute; inset: 0; background: var(--ivory); transform-origin: left; }
+  /* The current dash fills over the 7s each photo shows; it holds while paused */
+  @media (prefers-reduced-motion: no-preference) {
+    .dots button[aria-current='true'] span::after { animation: dash-fill 7s linear both; }
+    .cover.is-paused .dots span::after, .cover.is-held .dots span::after { animation-play-state: paused; }
+    @keyframes dash-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
   .pause { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; background: none; border: 1px solid rgb(242 235 221 / 0.45); border-radius: 50%; color: var(--ivory); cursor: pointer; }
   .pause:hover { border-color: var(--ivory); }
   .i-play { display: none; }
@@ -225,7 +234,7 @@ const { slides, scriptWord, headline, lines, buttonLabel, buttonHref } = Astro.p
       z-index: 1;
       aspect-ratio: 4 / 5;
       max-height: 64svh;
-      background: linear-gradient(to top, rgb(16 47 39 / 1) 0%, rgb(16 47 39 / 0.82) 14%, rgb(16 47 39 / 0) 38%);
+      background: linear-gradient(to top, rgb(16 47 39 / 1) 0%, rgb(16 47 39 / 0.82) 14%, rgb(16 47 39 / 0.45) 40%, rgb(16 47 39 / 0.25) 100%);
     }
     .cover__body { position: relative; z-index: 2; margin-top: -4.5rem; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; padding-block: 0 var(--space-l); gap: var(--space-m); }
     .cover__lines { grid-column: 1; grid-row: 1; align-self: end; }

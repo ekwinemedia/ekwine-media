@@ -83,6 +83,45 @@
       }
     ]
   },
+  "ribbon": {
+    "caption": "From the barn to the show ring.",
+    "linkLabel": "See the photography",
+    "href": "/portfolio/photography",
+    "photos": [
+      {
+        "name": "ribbon-1",
+        "alt": "A dapple grey horse stands square on sand in front of a wooden fence, summer clouds overhead."
+      },
+      {
+        "name": "ribbon-2",
+        "alt": "A bay foal stands on a sand paddock under tall trees, board fencing behind."
+      },
+      {
+        "name": "ribbon-3",
+        "alt": "A black horse with a red browband turns toward the camera against a pale sky."
+      },
+      {
+        "name": "ribbon-4",
+        "alt": "A chestnut colt stands in profile on sand in low autumn sun."
+      },
+      {
+        "name": "ribbon-5",
+        "alt": "A black horse stands on grass beside a handler on a clear day."
+      },
+      {
+        "name": "ribbon-6",
+        "alt": "A dark bay yearling stands square on gravel in summer shade."
+      },
+      {
+        "name": "ribbon-7",
+        "alt": "A dark bay horse stands for its handler in autumn light."
+      },
+      {
+        "name": "ribbon-8",
+        "alt": "A bay horse poses in profile on sand, glossy coat catching the sun."
+      }
+    ]
+  },
   "feature": {
     "scriptWord": "Hello",
     "heading": "Rider first, then photographer",
