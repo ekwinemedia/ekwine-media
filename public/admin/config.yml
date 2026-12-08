@@ -1,0 +1,490 @@
+# Settings for the editing panel at /admin (Sveltia CMS).
+# Each "collection" below is one section of the panel. The field names
+# match the site's content files, so change them only together.
+
+backend:
+  name: github
+  # TODO (Stage 9): your GitHub username and repository, e.g. ekwhite/ekwine-media
+  repo: OWNER/ekwine-media
+  branch: main
+  commit_messages:
+    create: 'Add {{collection}} "{{slug}}"'
+    update: 'Update {{collection}} "{{slug}}"'
+    delete: 'Delete {{collection}} "{{slug}}"'
+    uploadMedia: 'Upload "{{path}}"'
+    deleteMedia: 'Delete "{{path}}"'
+
+site_url: https://ekwinemedia.com
+display_url: https://ekwinemedia.com
+logo:
+  src: /brand/monogram-green.png
+
+# Photos uploaded outside a show, product or portfolio entry go here
+media_folder: src/assets/photos
+public_folder: /src/assets/photos
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ── Shows ──────────────────────────────────────────────────────
+  - name: events
+    label: Shows
+    label_singular: Show
+    description: >-
+      Each show has its own page and appears on Home and Events. Current,
+      Upcoming and Past are worked out from the dates. The page address is set
+      from the name and year when you create a show, e.g. /events/winter-classic-2027.
+    folder: src/content/events
+    create: true
+    slug: "{{name}}-{{fields.start | date('YYYY')}}"
+    summary: '{{name}} · {{start}}'
+    sortable_fields: [start, name]
+    media_folder: /src/assets/uploads/events
+    public_folder: ../../assets/uploads/events
+    editor: { preview: false }
+    fields:
+      - { name: name, label: Show name, widget: string, hint: 'Without the year, e.g. "Winter Classic". The year is added from the dates.' }
+      - { name: start, label: First day, widget: datetime, time_format: false, format: YYYY-MM-DD, picker_utc: true }
+      - { name: end, label: Last day, widget: datetime, time_format: false, format: YYYY-MM-DD, picker_utc: true, required: false, hint: Leave empty for a one-day show. }
+      - { name: location, label: Venue and town, widget: string, hint: 'e.g. "Sample Show Grounds, Ocala, FL"' }
+      - { name: organizer, label: Organizer, widget: string, required: false }
+      - { name: galleryUrl, label: Pixieset gallery link, widget: string, required: false, default: '', hint: 'Paste the gallery address once it is live. Until then, upcoming shows show a "Notify me" form.' }
+      - { name: official, label: Official photographer, widget: boolean, default: false }
+      - { name: cover, label: Cover photo, widget: image, required: false, hint: 'Landscape, about 2400px wide. Leave empty to keep the current photo.' }
+      - { name: coverAlt, label: Cover photo description, widget: string, required: false, default: '', hint: 'Describe the photo for people who can''t see it, e.g. "A grey hunter clears an oxer in the main ring."' }
+      - { name: summary, label: One-line summary, widget: text, required: false, default: '' }
+      - { name: divisions, label: Divisions covered, widget: list, required: false, default: [], hint: 'Separate with commas, e.g. Hunters, Jumpers, Equitation' }
+      - name: previews
+        label: Preview photos
+        label_singular: Preview photo
+        widget: list
+        required: false
+        default: []
+        hint: Web-size photos (about 2000px). They are watermarked automatically. Full galleries stay on Pixieset.
+        field: { name: photo, label: Photo, widget: image }
+      - { name: body, label: Write-up, widget: markdown, required: false }
+      - { name: status, label: Status override, widget: select, required: false, options: [upcoming, current, past], hint: Leave empty. The site works this out from the dates. }
+      - { name: sample, label: Sample show, widget: boolean, default: false, hint: Sample shows are hidden from search engines. Delete them when your real shows are in. }
+
+  # ── Shop ───────────────────────────────────────────────────────
+  - name: products
+    label: Shop products
+    label_singular: Product
+    description: >-
+      Each product has its own page at /shop/<name>. To start selling, paste the
+      Shopify Buy Button code and set Status to Available.
+    folder: src/content/products
+    create: true
+    slug: '{{name}}'
+    summary: '{{name}} · {{collection}} · ${{price}}'
+    sortable_fields: [order, name, price]
+    media_folder: /src/assets/uploads/products
+    public_folder: ../../assets/uploads/products
+    editor: { preview: false }
+    fields:
+      - { name: name, label: Product name, widget: string }
+      - { name: collection, label: Collection, widget: select, options: [Prints, Digital Downloads, Design, Apparel] }
+      - { name: price, label: Price (US dollars), widget: number, value_type: float, min: 0 }
+      - { name: priceNote, label: Word before the price, widget: string, required: false, default: '', hint: 'e.g. "from". Leave empty for a fixed price.' }
+      - { name: image, label: Product photo, widget: image, required: false, hint: Portrait (4:5) works best. }
+      - { name: imageAlt, label: Photo description, widget: string, required: false, default: '' }
+      - { name: description, label: Short description, widget: text, required: false, default: '' }
+      - { name: body, label: 'Details (sizes, materials, delivery)', widget: markdown, required: false }
+      - name: status
+        label: Status
+        widget: select
+        default: coming-soon
+        options:
+          - { label: Coming soon, value: coming-soon }
+          - { label: Available, value: available }
+      - { name: buyButton, label: Shopify Buy Button code, widget: text, required: false, default: '', hint: 'In Shopify, open Buy Button, create a button for this product, copy the code and paste it here.' }
+      - { name: featured, label: Show on the home page, widget: boolean, default: false }
+      - { name: order, label: Order, widget: number, value_type: int, default: 100, hint: Lower numbers come first. }
+      - { name: sample, label: Sample product, widget: boolean, default: false }
+
+  # ── Portfolio ──────────────────────────────────────────────────
+  - name: photography
+    label: 'Portfolio: Photography'
+    label_singular: Photo
+    folder: src/content/portfolio/photography
+    create: true
+    slug: '{{title}}'
+    summary: '{{title}}'
+    sortable_fields: [order, title]
+    media_folder: /src/assets/uploads/portfolio
+    public_folder: ../../../assets/uploads/portfolio
+    editor: { preview: false }
+    fields:
+      - { name: kind, widget: hidden, default: photography }
+      - { name: title, label: Title, widget: string }
+      - { name: image, label: Photo, widget: image, required: false }
+      - { name: alt, label: Photo description, widget: string, required: false, default: '' }
+      - { name: caption, label: Caption, widget: string, required: false, default: '' }
+      - { name: tags, label: Filters, widget: select, multiple: true, required: false, default: [], options: [Shows, Barn & Brand, Portraits, Sale Horses] }
+      - { name: featured, label: Featured, widget: boolean, default: false }
+      - { name: order, label: Order, widget: number, value_type: int, default: 100, hint: Lower numbers come first. }
+      - { name: ratio, label: Placeholder shape, widget: hidden, default: 1.5 }
+      - { name: sample, label: Sample, widget: boolean, default: false }
+
+  - name: videography
+    label: 'Portfolio: Videography'
+    label_singular: Film
+    folder: src/content/portfolio/videography
+    create: true
+    slug: '{{title}}'
+    summary: '{{title}} · {{duration}}'
+    sortable_fields: [order, title]
+    media_folder: /src/assets/uploads/portfolio
+    public_folder: ../../../assets/uploads/portfolio
+    editor: { preview: false }
+    fields:
+      - { name: kind, widget: hidden, default: videography }
+      - { name: title, label: Title, widget: string }
+      - { name: videoUrl, label: YouTube or Vimeo link, widget: string, required: false, default: '' }
+      - { name: image, label: Poster frame (a still from the film), widget: image, required: false }
+      - { name: alt, label: Still description, widget: string, required: false, default: '' }
+      - { name: caption, label: Caption, widget: string, required: false, default: '' }
+      - { name: duration, label: Length, widget: string, required: false, default: '', hint: 'e.g. 1:42' }
+      - { name: tags, label: Filters, widget: select, multiple: true, required: false, default: [], options: [Shows, Barn & Brand, Portraits, Sale Horses] }
+      - { name: featured, label: Featured (plays at the top), widget: boolean, default: false }
+      - { name: order, label: Order, widget: number, value_type: int, default: 100 }
+      - { name: ratio, widget: hidden, default: 1.7778 }
+      - { name: sample, label: Sample, widget: boolean, default: false }
+
+  - name: design
+    label: 'Portfolio: Design'
+    label_singular: Design project
+    folder: src/content/portfolio/design
+    create: true
+    slug: '{{title}}'
+    summary: '{{title}} · {{year}}'
+    sortable_fields: [order, title, year]
+    media_folder: /src/assets/uploads/portfolio
+    public_folder: ../../../assets/uploads/portfolio
+    editor: { preview: false }
+    fields:
+      - { name: kind, widget: hidden, default: design }
+      - { name: title, label: Project title, widget: string }
+      - { name: image, label: Mockup image, widget: image, required: false }
+      - { name: alt, label: Image description, widget: string, required: false, default: '' }
+      - { name: caption, label: Caption, widget: string, required: false, default: '' }
+      - { name: client, label: Client, widget: string, required: false, default: '' }
+      - { name: deliverables, label: Deliverables, widget: list, required: false, default: [], hint: 'Separate with commas, e.g. Logo, Signage, Stall cards' }
+      - { name: year, label: Year, widget: number, value_type: int, required: false }
+      - { name: order, label: Order, widget: number, value_type: int, default: 100 }
+      - { name: ratio, widget: hidden, default: 1.5 }
+      - { name: sample, label: Sample, widget: boolean, default: false }
+
+  # ── Testimonials ───────────────────────────────────────────────
+  - name: testimonials
+    label: Testimonials
+    label_singular: Testimonial
+    description: Real client words only. Shown on Home and About.
+    folder: src/content/testimonials
+    create: true
+    slug: '{{name}}'
+    summary: '{{name}}: {{quote}}'
+    editor: { preview: false }
+    fields:
+      - { name: quote, label: Quote, widget: text }
+      - { name: name, label: Name, widget: string }
+      - { name: detail, label: Detail, widget: string, required: false, default: '', hint: 'e.g. "Hunter rider, Ocala" or "Barn owner"' }
+      - { name: order, label: Order, widget: number, value_type: int, default: 100 }
+      - { name: sample, label: Sample, widget: boolean, default: false }
+
+  # ── Policies ───────────────────────────────────────────────────
+  - name: legal
+    label: Policies
+    label_singular: Policy
+    folder: src/content/legal
+    create: false
+    delete: false
+    summary: '{{title}}'
+    editor: { preview: false }
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: summary, label: Summary, widget: string }
+      - { name: updated, label: Last updated, widget: datetime, time_format: false, format: YYYY-MM-DD, picker_utc: true }
+      - { name: order, widget: hidden, default: 100 }
+      - { name: draft, label: Draft (not yet reviewed), widget: boolean, default: true, hint: 'Turn off once the page is filled in and checked. Draft pages show a notice and are hidden from search engines.' }
+      - { name: body, label: Text, widget: markdown }
+
+  # ── Page text ──────────────────────────────────────────────────
+  - name: pages
+    label: Page text
+    editor: { preview: false }
+    files:
+      - name: home
+        label: Home
+        file: src/data/home.json
+        fields:
+          - name: cover
+            label: Cover
+            widget: object
+            fields:
+              - { name: scriptWord, label: Script word, widget: string }
+              - { name: headline, label: Headline, widget: string }
+              - { name: buttonLabel, label: Button label, widget: string }
+              - name: slides
+                label: Slides
+                label_singular: Slide
+                widget: list
+                hint: The photos themselves are set under Site photos (hero-1, hero-2, hero-3).
+                fields:
+                  - { name: name, label: Photo slot, widget: string }
+                  - { name: label, label: Short label, widget: string }
+                  - { name: alt, label: Photo description, widget: string }
+                  - { name: focus, label: Focus point, widget: string, hint: 'Where the horse is, across and down, e.g. "40% 50%"' }
+              - name: lines
+                label: Cover lines
+                widget: list
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: deck, label: Line below, widget: string }
+                  - { name: href, label: Link, widget: string }
+          - name: contents
+            label: In this issue
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: deck, label: Intro, widget: text }
+              - name: items
+                label: Items
+                widget: list
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: deck, label: Line below, widget: string }
+                  - { name: href, label: Link, widget: string }
+                  - { name: photo, label: Photo slot, widget: string }
+                  - { name: label, label: Photo label, widget: string }
+                  - { name: shop, label: Hide when the shop is off, widget: boolean, required: false, default: false }
+          - name: ribbon
+            label: Photo strip
+            widget: object
+            fields:
+              - { name: caption, label: Caption, widget: string }
+              - { name: linkLabel, label: Link text, widget: string }
+              - { name: href, label: Link, widget: string }
+              - name: photos
+                label: Photos
+                widget: list
+                hint: The photos themselves are set under Site photos (ribbon-1 to ribbon-8).
+                fields:
+                  - { name: name, label: Photo slot, widget: string }
+                  - { name: alt, label: Photo description, widget: string }
+          - name: feature
+            label: Feature (about you)
+            widget: object
+            fields:
+              - { name: scriptWord, label: Script word, widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: photo, label: Photo slot, widget: string }
+              - { name: label, label: Photo label, widget: string }
+              - { name: alt, label: Photo description, widget: string }
+
+      - name: booking
+        label: Services & Booking
+        file: src/data/booking.json
+        fields:
+          - { name: scriptWord, label: Script word, widget: string }
+          - { name: lede, label: Intro, widget: text }
+          - name: services
+            label: Services and prices
+            widget: list
+            fields:
+              - { name: title, label: Group, widget: string }
+              - name: items
+                label: Services
+                widget: list
+                fields:
+                  - { name: name, label: Service, widget: string }
+                  - { name: note, label: Note, widget: string }
+                  - { name: price, label: Price, widget: string, hint: 'e.g. "From $450" or "Per show"' }
+          - { name: servicesNote, label: Note under the prices, widget: text }
+          - name: steps
+            label: How booking works
+            widget: list
+            fields:
+              - { name: title, label: Step, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: form
+            label: Inquiry form choices
+            widget: object
+            fields:
+              - { name: services, label: Services, widget: list }
+              - { name: budgets, label: Budgets, widget: list }
+              - { name: found, label: How did you hear about me, widget: list }
+
+      - name: galleries
+        label: Client Galleries
+        file: src/data/galleries.json
+        fields:
+          - { name: scriptWord, label: Script word, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - name: steps
+            label: After your session
+            widget: list
+            fields:
+              - { name: title, label: Step, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: faq
+            label: Questions
+            widget: list
+            fields:
+              - { name: q, label: Question, widget: string }
+              - { name: a, label: Answer, widget: text }
+
+      - name: about
+        label: About
+        file: src/data/about.json
+        fields:
+          - { name: scriptWord, label: Script word, widget: string }
+          - { name: heading, label: Heading, widget: string }
+          - { name: portraitLabel, label: Portrait description, widget: string, hint: The portrait itself is set under Site photos (portrait). }
+          - { name: portraitCaption, label: Portrait caption, widget: string }
+          - name: story
+            label: Your story
+            widget: list
+            hint: One paragraph per item.
+            field: { name: paragraph, label: Paragraph, widget: text }
+          - name: approach
+            label: How I work
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - { name: draftNote, label: Draft note, widget: string, required: false, default: '', hint: Delete this text once your story is in. }
+
+      - name: shop
+        label: Shop
+        file: src/data/shop.json
+        fields:
+          - { name: scriptWord, label: Script word, widget: string }
+          - { name: title, label: Title, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - { name: openerPhoto, label: Opening photo slot, widget: string }
+          - name: collections
+            label: Collection lines
+            widget: list
+            fields:
+              - { name: name, label: Collection, widget: select, options: [Prints, Digital Downloads, Design, Apparel] }
+              - { name: deck, label: Line shown when chosen, widget: string }
+          - name: notes
+            label: Good to know
+            widget: list
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: linkLabel, label: Link text, widget: string, required: false }
+              - { name: href, label: Link, widget: string, required: false }
+          - name: closing
+            label: Sign-up at the bottom
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+          - name: closed
+            label: When the shop is switched off
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+
+  # ── Site photos ────────────────────────────────────────────────
+  - name: photos
+    label: Site photos
+    description: The photos on Home and at the top of each page. Landscape photos at least 2400px wide work best.
+    editor: { preview: false }
+    files:
+      - name: slots
+        label: Site photos
+        file: src/data/photos.json
+        fields:
+          - { name: hero-1, label: 'Home cover, slide 1', widget: image, required: false, hint: Also opens Portfolio > Photography. }
+          - { name: hero-2, label: 'Home cover, slide 2', widget: image, required: false, hint: Also opens Portfolio > Videography. }
+          - { name: hero-3, label: 'Home cover, slide 3', widget: image, required: false }
+          - { name: craft-photography, label: 'In this issue: Photography', widget: image, required: false }
+          - { name: craft-videography, label: 'In this issue: Videography (a film still)', widget: image, required: false }
+          - { name: craft-design, label: 'In this issue: Design (a logo or branding mockup)', widget: image, required: false }
+          - { name: craft-events, label: 'In this issue: Show galleries', widget: image, required: false, hint: Also opens the Events page. }
+          - { name: craft-shop, label: 'In this issue: Shop', widget: image, required: false, hint: Also opens the Shop page. }
+          - { name: feature, label: 'Home feature: you with a horse', widget: image, required: false, hint: Portrait (upright) photo. }
+          - { name: portrait, label: 'About: your portrait with your horse', widget: image, required: false, hint: Portrait (upright) photo. }
+          - { name: ribbon-1, label: 'Photo strip 1', widget: image, required: false }
+          - { name: ribbon-2, label: 'Photo strip 2', widget: image, required: false, hint: Also opens the 404 page. }
+          - { name: ribbon-3, label: 'Photo strip 3', widget: image, required: false, hint: Also opens Portfolio > Design. }
+          - { name: ribbon-4, label: 'Photo strip 4', widget: image, required: false, hint: Also opens the thank-you page. }
+          - { name: ribbon-5, label: 'Photo strip 5', widget: image, required: false, hint: Also behind "Let's make something together". }
+          - { name: ribbon-6, label: 'Photo strip 6', widget: image, required: false, hint: Also opens the inquiry-sent page. }
+          - { name: ribbon-7, label: 'Photo strip 7', widget: image, required: false, hint: Also opens Services & Booking. }
+          - { name: ribbon-8, label: 'Photo strip 8', widget: image, required: false }
+
+  # ── Settings ───────────────────────────────────────────────────
+  - name: settings
+    label: Settings
+    editor: { preview: false }
+    files:
+      - name: settings
+        label: Contact, links & switches
+        file: src/data/settings.json
+        fields:
+          - name: contact
+            label: Contact
+            widget: object
+            fields:
+              - { name: email, label: Email, widget: string }
+              - { name: phone, label: Phone for tap-to-call, widget: string, hint: 'Digits only, with +1 in front, e.g. +13525550123' }
+              - { name: phoneDisplay, label: Phone as shown, widget: string, hint: 'e.g. (352) 555-0123' }
+              - { name: replyTime, label: Reply time, widget: string, hint: 'e.g. "one business day"' }
+              - { name: textEnabled, label: Show a Text button on phones, widget: boolean }
+              - { name: region, label: Region, widget: string, hint: 'e.g. "Ocala, Florida & the Southeast"' }
+              - { name: serviceArea, label: Areas served, widget: list }
+          - name: social
+            label: Social links
+            widget: object
+            hint: Leave a link empty to hide it.
+            fields:
+              - { name: instagram, label: Instagram, widget: string, required: false }
+              - { name: facebook, label: Facebook, widget: string, required: false }
+              - { name: youtube, label: YouTube, widget: string, required: false }
+              - { name: vimeo, label: Vimeo, widget: string, required: false }
+          - name: galleries
+            label: Pixieset
+            widget: object
+            fields:
+              - { name: url, label: Gallery home, widget: string }
+              - { name: loginUrl, label: Client Login link, widget: string }
+          - name: booking
+            label: Pixieset Studio Manager
+            widget: object
+            fields:
+              - { name: inquiryUrl, label: Inquiry form link, widget: string, required: false }
+              - { name: inquiryEmbed, label: Inquiry form embed code, widget: text, required: false, hint: Replaces the site's own inquiry form. }
+              - { name: schedulerUrl, label: Scheduler link, widget: string, required: false }
+              - { name: schedulerEmbed, label: Scheduler embed code, widget: text, required: false }
+          - name: newsletter
+            label: Email sign-up
+            widget: object
+            fields:
+              - { name: provider, label: Provider, widget: string, required: false }
+              - { name: embed, label: Sign-up form embed code, widget: text, required: false }
+          - name: shop
+            label: Shop
+            widget: object
+            fields:
+              - { name: shopEnabled, label: Shop is open, widget: boolean, hint: 'Off hides the shop everywhere and shows an "opening soon" sign-up instead.' }
+          - name: protection
+            label: Image protection
+            widget: object
+            fields:
+              - { name: watermark, label: Watermark show previews, widget: boolean }
+              - { name: watermarkText, label: Watermark text, widget: string }
+              - { name: watermarkPortfolio, label: Also watermark portfolio photos, widget: boolean }
+          - name: analytics
+            label: Google Analytics
+            widget: object
+            fields:
+              - { name: ga4Id, label: GA4 measurement ID, widget: string, required: false, hint: 'e.g. G-XXXXXXXXXX. Leave empty for no analytics.' }

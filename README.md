@@ -1,43 +1,36 @@
-# Astro Starter Kit: Minimal
+# EKWINE Media website
 
-```sh
-npm create astro@latest -- --template minimal
-```
+The website for EKWINE Media (EK White Photo Design LLC): equine photography, film and design. Built with [Astro](https://astro.build) as a static site, hosted on Netlify, edited through [Sveltia CMS](https://sveltiacms.app) at `/admin`.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+- **Editing the site day to day:** [EDITING-GUIDE.md](EDITING-GUIDE.md)
+- **What's been built and what's left:** [PROGRESS.md](PROGRESS.md)
+- **Business facts and rules:** [PRODUCT.md](PRODUCT.md)
+- **Design system (colors, type, components):** [DESIGN.md](DESIGN.md)
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro project, you'll see the following folders and files:
+| Command | What it does |
+|---|---|
+| `npm install` | Install dependencies (once) |
+| `npm run dev` | Preview at http://localhost:4321 |
+| `npm run build` | Build the site into `dist/` |
+| `npm run preview` | Preview the built site |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Where things live
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+| Path | What |
+|---|---|
+| `src/content/` | Shows, products, portfolio, testimonials, policies (one Markdown file each) |
+| `src/data/*.json` | Page text, site photos (`photos.json`) and settings (`settings.json`) |
+| `src/config/site.ts` | Brand name, menus; reads `settings.json` |
+| `src/assets/photos/` | Site photos (see the README there) |
+| `src/assets/uploads/` | Photos uploaded through the editing panel |
+| `public/admin/config.yml` | Editing panel setup. Field names must match `src/content.config.ts` and the JSON files |
+| `public/brand/`, `brand-source/` | Logo files and the scripts that make them |
+| `public/_redirects` | Redirects from the old Pixieset site |
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Editing panel sign-in (set up at launch)
+The panel signs in with GitHub through Netlify:
+1. Put the repository name in `backend.repo` in `public/admin/config.yml`.
+2. Create a GitHub OAuth app (callback URL `https://api.netlify.com/auth/done`).
+3. In Netlify: **Site configuration → Access & security → OAuth**, add a GitHub provider with that app's client ID and secret.

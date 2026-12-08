@@ -1,6 +1,8 @@
 # Your photos
 
-Drop photos here, named after the spot they fill. They appear on the site automatically.
+The easiest way to change these is **Site photos** in the editing panel (see `EDITING-GUIDE.md`), which records your choice in `src/data/photos.json`.
+
+By hand: drop photos here, named after the spot they fill. They appear on the site automatically when that spot has no entry in `photos.json`.
 
 | File name | Where it shows |
 |---|---|

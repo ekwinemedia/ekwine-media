@@ -1,6 +1,6 @@
 # EKWINE Media website: progress
 
-_Last updated: 2026-12-08, Stage 7 (legal, search, accessibility)._
+_Last updated: 2026-12-08, Stage 8 (editing panel)._
 
 ## How to preview
 1. Open Terminal (or VS Code's terminal) in `Documents/ekwine-media`.
@@ -51,7 +51,7 @@ _Last updated: 2026-12-08, Stage 7 (legal, search, accessibility)._
   - design review: every fix applied (verdict: ship), and DESIGN.md updated
 - [x] **Stage 5, Services & Booking, Client Galleries, About:**
   - `/booking` leads with an inquiry form styled like a show entry blank, with every field from your brief (it emails you via Netlify Forms). "Rather talk?" sits beside it with Call, Text, email and reply time
-  - once you paste your Pixieset Studio Manager form code into `src/config/site.ts` (`inquiryEmbed`), it replaces the site form automatically; a scheduler link or embed adds a "Pick a time" section
+  - once you paste your Pixieset Studio Manager form code into **Settings** in the editing panel (`inquiryEmbed`), it replaces the site form automatically; a scheduler link or embed adds a "Pick a time" section
   - services price list (placeholder "From $—" prices), the 5-step "How booking works", and "Where I'll be", built from your upcoming events
   - `/galleries`: an "Open my gallery" button, four steps for after a session, and an FAQ on downloads, gallery expiry and prints
   - `/about`: portrait, story, "How I work", areas served, testimonials
@@ -81,28 +81,34 @@ _Last updated: 2026-12-08, Stage 7 (legal, search, accessibility)._
   - `/shop` opens on your photo, then shows every product in one grid. Collection buttons (All, Prints, Digital Downloads, Design, Apparel) filter it, and links like `/shop#prints` open on that collection
   - each product has its own page, e.g. `/shop/fine-art-print`: a large photo, the price and description, and the Shopify buy button once you add it. Until then it says "Coming soon" with an "Email me when it's ready" form
   - "Good to know" notes on checkout, show photos and session prints, then a "Hear about new prints first" sign-up
-  - **On/off switch:** `shopEnabled` in `src/config/site.ts`. Off hides Shop from the menu, footer and Home, builds no product pages, and turns `/shop` into an "opening soon" sign-up hidden from search engines
+  - **On/off switch:** **Settings → Shop** in the editing panel (`shopEnabled`). Off hides Shop from the menu, footer and Home, builds no product pages, and turns `/shop` into an "opening soon" sign-up hidden from search engines
   - shop page text lives in `src/data/shop.json`; product photos are `product-<file-name>.jpg` in `src/assets/photos/`
 
 - [x] **Stage 7, Legal pages, search engines, accessibility, image protection:**
   - **Policy pages:** `/legal/privacy`, `/legal/terms` and `/legal/image-use`, linked from the footer. They are plain-language **templates**: fill in the parts in [square brackets] and have them checked, ideally by a lawyer. Until you set `draft: false` in each file (`src/content/legal/`), the page shows a "Template, not yet reviewed" notice and search engines skip it
   - **Search engines:** a sitemap (`/sitemap.xml`) and `robots.txt`, both built automatically. Sample events and products, draft policies, thank-you pages and the style guide are left out. Home tells Google your business name, logo and links; your phone, email and region are added once they're real
   - **Share picture:** `public/og-default.jpg`, your cover photo with the logo, shown when a page is shared. Show and product pages use their own photo. To remake it: `node brand-source/make-og.mjs`
-  - **Analytics:** Google Analytics turns on when you paste a GA4 ID into `ga4Id` in `src/config/site.ts`. If you do, keep the analytics sentence in the Privacy Policy
+  - **Analytics:** Google Analytics turns on when you paste a GA4 ID into **Settings → Google Analytics** in the editing panel. If you do, keep the analytics sentence in the Privacy Policy
   - **Redirects:** `public/_redirects` is ready for your old Pixieset page addresses, with examples
   - **Accessibility:** an automated WCAG 2.2 AA check of every kind of page, on computer and phone sizes. All pass. The one fix: the photo ribbon can now be reached and scrolled by keyboard
   - **Image protection:** show previews are low-resolution and watermarked, right-click and drag are off on previews and portfolio photos, and the Image Use page explains the rules. These discourage copying but can't fully prevent it
 
+- [x] **Stage 8, Editing panel and guides:**
+  - an editing panel at `/admin` (Sveltia CMS) with sections for Shows, Shop products, the three Portfolio sections, Testimonials, Policies, Page text, Site photos and Settings. Every field has a hint
+  - before launch you can use it on this computer: run `npm run dev`, open http://localhost:4321/admin/index.html in Chrome or Edge, choose **Work with Local Repository** and pick the project folder. After launch you'll sign in with GitHub at ekwinemedia.com/admin
+  - your contact details, links and switches moved into `src/data/settings.json`, so the panel can edit them; the big page photos are chosen in `src/data/photos.json` (**Site photos**)
+  - photos uploaded in the panel go to `src/assets/uploads/`
+  - **[EDITING-GUIDE.md](EDITING-GUIDE.md)**: the plain-language guide to adding shows, posting galleries, selling products and changing photos. `README.md` is the technical overview
+
 ## Next
-- [ ] Stage 8: Editing panel and README guides
 - [ ] Stage 9: Going live (GitHub, Netlify, DNS)
 
-## How to add an event (until the editing panel arrives in Stage 8)
+## How to add an event by hand (the editing panel does this for you; see EDITING-GUIDE.md)
 1. Copy a file in `src/content/events/` and rename it, e.g. `spring-classic-2027.md`. The file name becomes the web address.
 2. Change the name, the dates (YYYY-MM-DD), the location and the gallery link (leave `galleryUrl: ''` until the gallery is live).
 3. Delete the `sample: true` line. Delete the sample event files when you no longer need them.
 
-## How to add a product (until the editing panel arrives in Stage 8)
+## How to add a product by hand (the editing panel does this for you; see EDITING-GUIDE.md)
 1. Copy a file in `src/content/products/` and rename it, e.g. `winter-print.md`. The file name becomes the web address (`/shop/winter-print`).
 2. Change the name, collection (Prints, Digital Downloads, Design or Apparel), price, `priceNote` (e.g. `from`, or `''`) and description. Anything you write below the second `---` appears on the product page as extra details (sizes, materials, delivery).
 3. Add its photo as `src/assets/photos/product-winter-print.jpg`, and describe it in `imageAlt`.
@@ -126,7 +132,7 @@ _Last updated: 2026-12-08, Stage 7 (legal, search, accessibility)._
 - [ ] Old Pixieset page addresses to redirect
 - [ ] Your real show list (name, dates, venue, organizer, Pixieset gallery link, divisions) and cover or preview photos
 - [ ] Starting prices for each service (`src/data/booking.json`)
-- [ ] How quickly you reply to inquiries (`replyTime` in `src/config/site.ts`)
+- [ ] How quickly you reply to inquiries (**Settings** in the editing panel)
 - [ ] How many days client galleries stay online (`src/data/galleries.json`)
 - [ ] Your About story in your own words (`src/data/about.json`)
 - [ ] GitHub account (Stage 9)

@@ -1,7 +1,7 @@
 ---
 /**
  * The shop. Products are grouped by collection; each card opens the
- * product's own page. When shopEnabled is false in src/config/site.ts,
+ * product's own page. When shopEnabled is off in Settings (src/data/settings.json),
  * this page becomes an "opening soon" sign-up and is hidden from search.
  */
 import { getCollection } from 'astro:content';
@@ -16,7 +16,7 @@ import { byOrder, collectionOrder, collectionSlug } from '../../lib/shop';
 
 const products = (await getCollection('products')).sort(byOrder);
 const groups = collectionOrder
-  .map((name) => ({ name, slug: collectionSlug(name), deck: shop.collections[name], items: products.filter((p) => p.data.collection === name) }))
+  .map((name) => ({ name, slug: collectionSlug(name), deck: shop.collections.find((c) => c.name === name)?.deck ?? '', items: products.filter((p) => p.data.collection === name) }))
   .filter((g) => g.items.length > 0);
 ---
 {showShop ? (

@@ -1,0 +1,45 @@
+{
+  "contact": {
+    "email": "hello@ekwinemedia.com",
+    "phone": "+15555550123",
+    "phoneDisplay": "(555) 555-0123",
+    "replyTime": "[time]",
+    "textEnabled": true,
+    "region": "Your Region",
+    "serviceArea": [
+      "Your home base",
+      "Travel by request"
+    ]
+  },
+  "social": {
+    "instagram": "https://instagram.com/",
+    "facebook": "https://facebook.com/",
+    "youtube": "",
+    "vimeo": ""
+  },
+  "galleries": {
+    "url": "https://ekwhitephotodesignllc.mypixieset.com",
+    "loginUrl": "https://ekwhitephotodesignllc.mypixieset.com"
+  },
+  "protection": {
+    "watermark": true,
+    "watermarkText": "© EKWINE Media",
+    "watermarkPortfolio": false
+  },
+  "booking": {
+    "inquiryUrl": "",
+    "inquiryEmbed": "",
+    "schedulerUrl": "",
+    "schedulerEmbed": ""
+  },
+  "newsletter": {
+    "provider": "",
+    "embed": ""
+  },
+  "shop": {
+    "shopEnabled": true
+  },
+  "analytics": {
+    "ga4Id": ""
+  }
+}

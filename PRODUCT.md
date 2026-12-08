@@ -35,7 +35,7 @@ One equine specialist covering photography, videography and design, so a barn or
 
 - No card data or payment handling on the site; payments live in Pixieset/Shopify.
 - Video is embedded from Vimeo/YouTube, never self-hosted.
-- All business details live in one config file (`src/config/site.ts`).
+- All business details live in one settings file (`src/data/settings.json`), edited through the panel at `/admin`.
 - Undecided: service region (placeholder until provided), email sign-up provider, shop collections (default: Prints, Digital Downloads, Design, Apparel), final logo (text wordmark until supplied).
 
 ## Brand Commitments

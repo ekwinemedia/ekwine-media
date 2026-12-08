@@ -3,12 +3,24 @@
   "title": "The shop",
   "intro": "Prints, phone wallpapers, barn design kits and a few things to wear, all made from my work.",
   "openerPhoto": "craft-shop",
-  "collections": {
-    "Prints": "Signature images printed for your wall.",
-    "Digital Downloads": "Files sent straight to your inbox.",
-    "Design": "Ready-made branding for your barn or business.",
-    "Apparel": "Embroidered with the EKWINE horse."
-  },
+  "collections": [
+    {
+      "name": "Prints",
+      "deck": "Signature images printed for your wall."
+    },
+    {
+      "name": "Digital Downloads",
+      "deck": "Files sent straight to your inbox."
+    },
+    {
+      "name": "Design",
+      "deck": "Ready-made branding for your barn or business."
+    },
+    {
+      "name": "Apparel",
+      "deck": "Embroidered with the EKWINE horse."
+    }
+  ],
   "notes": [
     {
       "title": "Checkout",
