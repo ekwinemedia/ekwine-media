@@ -20,6 +20,7 @@ const years = [...new Set(all.map((e) => e.data.start.getUTCFullYear()))].sort((
 const locations = [...new Set(all.map((e) => e.data.location))].sort();
 ---
 <Base
+  share="craft-events"
   title="Horse Show Photo Galleries & Events"
   description={`Horse show photography by ${site.name}: current, upcoming and past shows in ${site.region}. Find your show and order photos.`}
 >

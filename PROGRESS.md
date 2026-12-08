@@ -102,6 +102,22 @@ _Last updated: 2026-12-08, Stage 8 (editing panel)._
 
 ## Next
 - [ ] Stage 9: Going live (GitHub, Netlify, DNS). Prepared: **[LAUNCH.md](LAUNCH.md)** has the step-by-step for GoDaddy + Zoho; `netlify.toml` (build settings) and the daily rebuild (`.github/workflows/daily-rebuild.yml`) are in place. Domain is at GoDaddy and stays there; only the website A and `www` records change, and the Zoho email records stay as they are
+- [x] **Launch checklist pass** (Dec 8):
+  - **Above the fold:** desktop cover has "Book a Session"; on phones the gold Book Now in the call bar is on screen from the start (the cover's own button is hidden there because it would sit behind the bar)
+  - **Sticky phone bar:** Call · Text · Book Now (already built)
+  - **Breadcrumbs** on portfolio sections, case studies, shows, products and policies, with Google's BreadcrumbList data
+  - **Case studies:** new section on the Portfolio page plus a page each (brief, approach, result). Two marked samples; add real ones under **Portfolio: Case studies**
+  - **FAQs:** five on Services & Booking (one bracket to fill in: travel area), plus the six on Client Galleries; both marked up for Google
+  - **404 page:** now lists show photos, private gallery, portfolio, booking (and shop when open)
+  - **Thank-you pages:** /inquiry-sent after an inquiry, /thanks after sign-ups (already built); both record a Google Analytics event
+  - **Titles and descriptions:** every page has its own; Home now has its own description
+  - **Share images:** each page shares its own photo, cropped to 1200 × 630 (Home and policies use the branded image)
+  - **Photo descriptions:** every meaningful photo is described; decorative copies are deliberately blank. New **Site photos → Photo descriptions**
+  - **robots.txt and sitemap** (already built; case studies added to the sitemap)
+  - **Privacy Policy** (already built; draft until reviewed)
+  - **Google Analytics:** ready; switches on when you paste a GA4 ID in Settings (see EDITING-GUIDE.md)
+  - **Speed:** Lighthouse on phone 96–100 performance, 100 accessibility, best practices and SEO on public pages. Styles are now inlined into each page, and smaller photo sizes are offered to phones
+  - **Links:** no broken links (`npm run check-links`)
 - [x] **Link check:** every link, image and #jump link on all 27 pages checked (`npm run check-links`). Fixed: shop collection links from product pages (now `/shop/#prints` etc., and they also work when the shop is already open); bare instagram.com / facebook.com links are hidden until real profile links are entered. Still to do by you: a real phone number (Call and Text links use the 555 placeholder), and click the Pixieset link once (it blocks automated checks)
 
 ## How to add an event by hand (the editing panel does this for you; see EDITING-GUIDE.md)
@@ -138,4 +154,6 @@ _Last updated: 2026-12-08, Stage 8 (editing panel)._
 - [ ] Your About story in your own words (`src/data/about.json`)
 - [ ] GitHub and Netlify accounts, and your GitHub username (Stage 9, see LAUNCH.md)
 - [ ] Fill in and review the three policy pages, then set `draft: false` (see Stage 7)
-- [ ] Optional: a Google Analytics GA4 ID
+- [ ] Optional: a Google Analytics GA4 ID (how-to in EDITING-GUIDE.md)
+- [ ] Real case studies (two or three projects: brief, approach, result, ideally a client quote)
+- [ ] How far you travel for sessions (first answer under "Good to know" on Services & Booking)

@@ -1,0 +1,140 @@
+---
+/**
+ * One case study: the brief, the approach and the result, with links to the
+ * crafts involved and to booking. Written in src/content/cases/.
+ */
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import SectionHead from '../../../components/SectionHead.astro';
+import CaseCard from '../../../components/CaseCard.astro';
+import BookBand from '../../../components/BookBand.astro';
+import Icon from '../../../components/Icon.astro';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((item) => ({ params: { id: item.id }, props: { item, all } }));
+}
+
+interface Props { item: CollectionEntry<'cases'>; all: CollectionEntry<'cases'>[] }
+const { item, all } = Astro.props;
+const d = item.data;
+const { Content } = await render(item);
+const hasBody = Boolean(item.body?.trim());
+const others = all.filter((c) => c.id !== item.id).slice(0, 2);
+const craftHref = { Photography: '/portfolio/photography', Videography: '/portfolio/videography', Design: '/portfolio/design' } as const;
+const parts = [
+  { title: 'The brief', text: d.brief },
+  { title: 'The approach', text: d.approach },
+  { title: 'The result', text: d.result },
+];
+---
+<Base
+  title={`${d.title}: Case Study`}
+  description={d.summary}
+  share={d.cover ?? (d.photo || undefined)}
+  shareAlt={d.coverAlt}
+  noindex={d.sample}
+>
+  <PageHead
+    script="Case study"
+    title={d.title}
+    lede={d.summary}
+    photo={d.cover ? undefined : d.photo || `case-${item.id}`}
+    src={d.cover}
+    alt={d.coverAlt || undefined}
+    crumbs={[{ label: 'Portfolio', href: '/portfolio' }, { label: 'Case studies', href: '/portfolio/#case-studies' }, { label: d.title }]}
+  />
+
+  <article class="cs wrap">
+    {d.sample && (
+      <p class="cs__sample">
+        <strong>Sample case study.</strong> Replace the parts in [square brackets] with a real project, or delete it in the editing panel under <em>Case studies</em>.
+      </p>
+    )}
+
+    <dl class="cs__facts">
+      <div><dt>Client</dt><dd>{d.client}</dd></div>
+      {d.services.length > 0 && (
+        <div>
+          <dt>Services</dt>
+          <dd>
+            {d.services.map((s, i) => (<>{i > 0 && ', '}<a href={craftHref[s]}>{s}</a></>))}
+          </dd>
+        </div>
+      )}
+      {d.year && <div><dt>Year</dt><dd>{d.year}</dd></div>}
+    </dl>
+
+    <ol class="cs__parts">
+      {parts.map((p, i) => (
+        <li class="cs__part">
+          <span class="cs__no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h2>{p.title}</h2>
+          <p>{p.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    {d.quote && (
+      <blockquote class="cs__quote">
+        <p>{d.quote}</p>
+        {d.quoteBy && <footer>{d.quoteBy}</footer>}
+      </blockquote>
+    )}
+
+    {hasBody && <div class="cs__body"><Content /></div>}
+
+    <p class="cs__next">
+      Planning something similar? <a href="/booking#inquire">Tell me about it</a>, or see <a href="/booking">services and starting prices</a>.
+    </p>
+  </article>
+
+  {others.length > 0 && (
+    <section class="more wrap" aria-labelledby="more-title">
+      <SectionHead id="more-title" title="More case studies" variant="rule">
+        <a class="link-arrow" href="/portfolio/#case-studies">All case studies <Icon name="arrow" size={16} /></a>
+      </SectionHead>
+      <div class="more__grid">
+        {others.map((c) => <CaseCard item={c} />)}
+      </div>
+    </section>
+  )}
+
+  <BookBand />
+</Base>
+
+<style>
+  .cs { padding-block: var(--space-xl) var(--space-2xl); }
+  .cs__sample { max-width: 50rem; margin-bottom: var(--space-l); padding: var(--space-s) var(--space-m); border: 1px solid rgb(176 138 79 / 0.8); font-size: 0.9375rem; }
+
+  .cs__facts { display: flex; flex-wrap: wrap; gap: var(--space-s) var(--space-xl); margin: 0 0 var(--space-xl); }
+  .cs__facts dt { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--forest-muted); }
+  .cs__facts dd { margin: 0.25rem 0 0; font-family: var(--font-display); font-style: italic; font-size: var(--step-1); }
+  .cs__facts a { color: var(--forest); }
+
+  .cs__parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-l) clamp(1.5rem, 0.5rem + 3vw, 3.5rem); }
+  .cs__part { display: grid; align-content: start; gap: var(--space-xs); padding-top: var(--space-s); border-top: 1px solid var(--gold); }
+  .cs__no { font-family: var(--font-display); font-size: var(--step-3); font-weight: 500; line-height: 1; color: var(--emerald); }
+  .cs__part h2 { font-size: var(--step-1); letter-spacing: 0.16em; }
+  .cs__part p { color: var(--forest-muted); line-height: 1.6; }
+
+  .cs__quote { margin: var(--space-2xl) 0 0; max-width: 40ch; }
+  .cs__quote p { font-family: var(--font-display); font-style: italic; font-size: clamp(1.5rem, 1rem + 1.6vw, 2.25rem); line-height: 1.3; }
+  .cs__quote p::before { content: '“'; }
+  .cs__quote p::after { content: '”'; }
+  .cs__quote footer { margin-top: var(--space-s); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--forest-muted); }
+
+  .cs__body { max-width: 62ch; margin-top: var(--space-xl); line-height: 1.7; }
+  .cs__body :global(p + p) { margin-top: var(--space-s); }
+
+  .cs__next { margin-top: var(--space-xl); font-family: var(--font-display); font-style: italic; font-size: var(--step-1); }
+  .cs__next a { color: var(--forest); }
+
+  .more { padding-block: var(--space-xl) var(--space-2xl); border-top: 1px solid rgb(16 47 39 / 0.15); }
+  .more__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) clamp(1.5rem, 0.5rem + 3vw, 3.5rem); margin-top: var(--space-l); }
+
+  @media (max-width: 52rem) {
+    .cs__parts, .more__grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

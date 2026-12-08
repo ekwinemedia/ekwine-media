@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import SectionHead from '../components/SectionHead.astro';
+import Faq from '../components/Faq.astro';
 import ScheduleRow from '../components/ScheduleRow.astro';
 import Icon from '../components/Icon.astro';
 import booking from '../data/booking.json';
@@ -16,8 +17,11 @@ const upcoming = sortForHome(
   (await getCollection('events')).filter((e) => statusOf(e) !== 'past'),
 ).slice(0, 4);
 const f = booking.form;
+// Each service group links to its portfolio section
+const workHref: Record<string, string> = { Photography: '/portfolio/photography', Videography: '/portfolio/videography', Design: '/portfolio/design' };
 ---
 <Base
+  share="ribbon-7"
   title="Services & Booking"
   description={`Book equine photography, video and design with ${site.name}. Starting prices, how booking works, and an inquiry form. Or call ${site.phoneDisplay}.`}
 >
@@ -137,10 +141,11 @@ const f = booking.form;
                 </li>
               ))}
             </ul>
+            {workHref[g.title] && <a class="link-arrow prize-group__more" href={workHref[g.title]}>See the {g.title.toLowerCase()} <Icon name="arrow" size={16} /></a>}
           </div>
         ))}
       </div>
-      <p class="prizes__note">{booking.servicesNote}</p>
+      <p class="prizes__note">{booking.servicesNote} Whole projects, start to finish, are in the <a href="/portfolio/#case-studies">case studies</a>.</p>
     </div>
   </section>
 
@@ -174,6 +179,8 @@ const f = booking.form;
       </div>
     </section>
   )}
+
+  <Faq id="booking-faq" title="Good to know" items={booking.faq} />
 </Base>
 
 <style>
@@ -283,6 +290,8 @@ const f = booking.form;
   }
   .prize__note { grid-column: 1 / -1; font-size: 0.875rem; color: var(--forest-muted); margin-top: 0.15rem; }
   .prizes__note { margin: var(--space-xl) 0 0; max-width: 56ch; font-size: 0.9375rem; color: var(--forest-muted); }
+  .prizes__note a { color: var(--forest); }
+  .prize-group__more { margin-top: var(--space-s); }
 
   /* ── Order of go ── */
   .order { background: var(--emerald); padding-block: var(--space-2xl); }

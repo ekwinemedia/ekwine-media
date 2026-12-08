@@ -5,41 +5,142 @@
     {
       "title": "Photography",
       "items": [
-        { "name": "Portrait session", "note": "At your barn or on location", "price": "From $—" },
-        { "name": "Sale horse photos", "note": "Conformation, under saddle and details", "price": "From $—" },
-        { "name": "Barn & brand photography", "note": "Facilities, people and products", "price": "From $—" },
-        { "name": "Horse show coverage", "note": "Riders buy photos from the show gallery", "price": "Per show" }
+        {
+          "name": "Portrait session",
+          "note": "At your barn or on location",
+          "price": "From $—"
+        },
+        {
+          "name": "Sale horse photos",
+          "note": "Conformation, under saddle and details",
+          "price": "From $—"
+        },
+        {
+          "name": "Barn & brand photography",
+          "note": "Facilities, people and products",
+          "price": "From $—"
+        },
+        {
+          "name": "Horse show coverage",
+          "note": "Riders buy photos from the show gallery",
+          "price": "Per show"
+        }
       ]
     },
     {
       "title": "Videography",
       "items": [
-        { "name": "Sale horse video", "note": "Flatwork, jumping and conformation", "price": "From $—" },
-        { "name": "Show reel or highlight film", "note": "Your season or a single show", "price": "From $—" },
-        { "name": "Barn or brand film", "note": "A short film for your website and social", "price": "From $—" }
+        {
+          "name": "Sale horse video",
+          "note": "Flatwork, jumping and conformation",
+          "price": "From $—"
+        },
+        {
+          "name": "Show reel or highlight film",
+          "note": "Your season or a single show",
+          "price": "From $—"
+        },
+        {
+          "name": "Barn or brand film",
+          "note": "A short film for your website and social",
+          "price": "From $—"
+        }
       ]
     },
     {
       "title": "Design",
       "items": [
-        { "name": "Logo & identity", "note": "Marks, colors and type for your barn or brand", "price": "From $—" },
-        { "name": "Barn branding suite", "note": "Signage, stall cards, stationery", "price": "From $—" },
-        { "name": "Show program ad", "note": "Print-ready, built from your photos", "price": "From $—" },
-        { "name": "Merch & apparel", "note": "Designs for shirts, saddle pads and more", "price": "From $—" }
+        {
+          "name": "Logo & identity",
+          "note": "Marks, colors and type for your barn or brand",
+          "price": "From $—"
+        },
+        {
+          "name": "Barn branding suite",
+          "note": "Signage, stall cards, stationery",
+          "price": "From $—"
+        },
+        {
+          "name": "Show program ad",
+          "note": "Print-ready, built from your photos",
+          "price": "From $—"
+        },
+        {
+          "name": "Merch & apparel",
+          "note": "Designs for shirts, saddle pads and more",
+          "price": "From $—"
+        }
       ]
     }
   ],
   "servicesNote": "Prices shown are placeholders until confirmed. Combining photo, video and design? Ask for one quote.",
   "steps": [
-    { "title": "Inquire", "text": "Send the form or call. Tell me what you have in mind and when." },
-    { "title": "Proposal & Contract", "text": "I send a tailored proposal. You approve it and sign the contract online." },
-    { "title": "Deposit", "text": "A deposit holds your date. Payment happens in the secure client portal, never on this site." },
-    { "title": "Session or Show", "text": "We shoot at your barn, on location or ringside." },
-    { "title": "Gallery Delivery", "text": "Your edited photos, films or design files arrive in a private online gallery." }
+    {
+      "title": "Inquire",
+      "text": "Send the form or call. Tell me what you have in mind and when."
+    },
+    {
+      "title": "Proposal & Contract",
+      "text": "I send a tailored proposal. You approve it and sign the contract online."
+    },
+    {
+      "title": "Deposit",
+      "text": "A deposit holds your date. Payment happens in the secure client portal, never on this site."
+    },
+    {
+      "title": "Session or Show",
+      "text": "We shoot at your barn, on location or ringside."
+    },
+    {
+      "title": "Gallery Delivery",
+      "text": "Your edited photos, films or design files arrive in a private online gallery."
+    }
   ],
   "form": {
-    "services": ["Photography session", "Sale horse photos or video", "Videography", "Design", "Horse show coverage", "Not sure yet"],
-    "budgets": ["Under $500", "$500 – $1,000", "$1,000 – $2,500", "$2,500 +", "Not sure yet"],
-    "found": ["Instagram", "Facebook", "Google search", "At a horse show", "A friend or trainer", "Other"]
-  }
+    "services": [
+      "Photography session",
+      "Sale horse photos or video",
+      "Videography",
+      "Design",
+      "Horse show coverage",
+      "Not sure yet"
+    ],
+    "budgets": [
+      "Under $500",
+      "$500 – $1,000",
+      "$1,000 – $2,500",
+      "$2,500 +",
+      "Not sure yet"
+    ],
+    "found": [
+      "Instagram",
+      "Facebook",
+      "Google search",
+      "At a horse show",
+      "A friend or trainer",
+      "Other"
+    ]
+  },
+  "faq": [
+    {
+      "q": "Do you come to my barn?",
+      "a": "Yes. Sessions happen at your barn, on location or ringside at a show. [Say how far you travel and whether a travel fee applies.]"
+    },
+    {
+      "q": "How do I book and pay?",
+      "a": "Send the inquiry form or call. I'll reply with a tailored proposal and an online contract, and a deposit holds your date. Payment happens in a secure client portal, never on this website."
+    },
+    {
+      "q": "When will I receive my photos or film?",
+      "a": "Everything arrives in a private online gallery. Your proposal gives the delivery date for your session. See [Client Galleries](/galleries) for how galleries work."
+    },
+    {
+      "q": "How do I buy photos from a horse show?",
+      "a": "Go to [Events](/events), find your show and choose View & Purchase Photos to order prints and downloads from the show gallery. If the photos aren't up yet, leave your email on the show's page and you'll hear when they're live."
+    },
+    {
+      "q": "Can I use my photos in a sale ad or for my business?",
+      "a": "Sharing on your personal social media, with credit, is included. Sale listings, advertising and other business use need permission first. Just ask before posting; most requests are simple to arrange. See [Image Use & Copyright](/legal/image-use)."
+    }
+  ]
 }

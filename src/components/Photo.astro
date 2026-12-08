@@ -6,7 +6,7 @@
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { photo } from '../lib/photos';
+import { photo, photoAlt } from '../lib/photos';
 
 interface Props {
   name?: string;
@@ -18,8 +18,10 @@ interface Props {
   eager?: boolean;
   class?: string;
 }
-const { name, src, alt = '', label, sizes = '100vw', widths = [640, 960, 1440, 2000, 2600], eager = false, class: cls } = Astro.props;
+const { name, src, alt: altIn, label, sizes = '100vw', widths = [640, 960, 1440, 2000, 2600], eager = false, class: cls } = Astro.props;
 const img = src ?? (name ? photo(name) : undefined);
+// No alt given: use the slot's saved description. alt="" marks a decorative copy.
+const alt = altIn ?? photoAlt(name);
 // A stable hue shift per slot so stand-ins don't all look identical
 const seed = [...(name ?? label ?? 'x')].reduce((a, c) => a + c.charCodeAt(0), 0);
 const tone = (seed % 5) - 2;

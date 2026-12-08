@@ -49,7 +49,7 @@ const business = {
   ...(sameAs.length ? { sameAs } : {}),
 };
 ---
-<Base>
+<Base description={`${site.name}: equine photographer, videographer and designer in ${site.region}. Horse show galleries, sale-horse photos and video, barn branding and prints.`}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(business)} />
   <CoverHero
     slides={home.cover.slides}

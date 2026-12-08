@@ -509,6 +509,15 @@ A show's gallery as a magazine cover.
 - Product page: ivory, a sticky 4:5 photograph beside the info column (crumbs, capitals name, Spectral price, italic lede, then the buy area between two forest rules). The buy area holds the Shopify Buy Button, or a forest "Coming soon" stamp over a light-ground notify form. "Also in the shop" (italic head) shows three cards, same collection first. On phones the photo runs edge to edge on top.
 - Switched off (`shopEnabled: false`): no product pages; `/shop` becomes a noindex photo opener with a sign-up.
 
+### Breadcrumbs
+`Breadcrumbs.astro`: a small "Home / Portfolio / Photography" trail above the title on every page below the main menu (portfolio sections, case studies, shows, products, policies). 0.875rem, colour follows the surrounding text (ivory on photo openers, forest on paper); the current page is unlinked. Also outputs BreadcrumbList data for Google. Top-level pages don't get one.
+
+### Questions (FAQ)
+`Faq.astro`: questions that open one at a time (details/summary), forest hairlines, emerald plus that turns to a minus. Used on Client Galleries and Services & Booking. Answers accept `[text](/link)`. Outputs FAQPage data for Google.
+
+### Case Study
+`CaseCard.astro` on the Portfolio page (two columns, one on phones): a 3:2 photo, the services in emerald spaced caps, the title in Spectral italic, client in muted text, one-line summary, "Read the case study". The case study page: photo opener with breadcrumbs, a Client / Services / Year row (services link to their portfolio section), then **01 The brief · 02 The approach · 03 The result** in three columns on gold rules (the same pattern as "How booking works"), an optional large italic quote, and links to booking. Samples carry a gold-bordered notice and stay out of search.
+
 ### Pull Quote
 - An emerald quotation mark beside the quote in pull-quote italic, with the name in Karla 600 and a muted detail line. Square 2.75rem forest-outline arrows and a tabular counter. No autoplay.
 

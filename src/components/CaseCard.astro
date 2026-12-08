@@ -1,0 +1,44 @@
+---
+/**
+ * One case study in a list: photo, the crafts involved, title and summary.
+ * The whole card links to the case study.
+ */
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+
+interface Props { item: CollectionEntry<'cases'>; headingLevel?: 'h2' | 'h3' }
+const { item, headingLevel: H = 'h3' } = Astro.props;
+const d = item.data;
+const sizes = '(max-width: 52rem) 100vw, 50vw';
+---
+<article class="case">
+  <a class="case__link" href={`/portfolio/case-studies/${item.id}`}>
+    <span class="case__media">
+      {d.cover
+        ? <Image src={d.cover} alt="" widths={[600, 900, 1300]} sizes={sizes} />
+        : <Photo name={d.photo || `case-${item.id}`} alt="" label={`${d.title} cover`} sizes={sizes} widths={[600, 900, 1300]} />}
+    </span>
+    <span class="case__services">{d.services.join(' · ')}{d.sample && <span class="case__sample"> · Sample</span>}</span>
+    <H class="case__title">{d.title}</H>
+    <span class="case__client">{d.client}</span>
+    <span class="case__summary">{d.summary}</span>
+    <span class="case__go">Read the case study <Icon name="arrow" size={16} /></span>
+  </a>
+</article>
+
+<style>
+  .case__link { display: grid; justify-items: start; gap: var(--space-2xs); text-decoration: none; color: var(--forest); }
+  .case__media { position: relative; display: block; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; margin-bottom: var(--space-xs); }
+  .case__media :global(img), .case__media :global(.photo) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease-out); }
+  .case__link:hover .case__media :global(img) { transform: scale(1.03); }
+  .case__services { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--emerald); }
+  .case__sample { color: var(--forest-muted); }
+  .case__title { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(1.6rem, 1.1rem + 1.6vw, 2.4rem); line-height: 1.1; letter-spacing: 0; text-transform: none; }
+  .case__client { font-size: 0.9375rem; color: var(--forest-muted); }
+  .case__summary { max-width: 46ch; line-height: 1.55; }
+  .case__go { display: inline-flex; align-items: center; gap: 0.6em; margin-top: var(--space-2xs); padding-block: 0.4em; border-bottom: 1px solid currentColor; font-weight: 500; }
+  .case__go :global(svg) { transition: transform 0.3s var(--ease-out); }
+  .case__link:hover .case__go :global(svg) { transform: translateX(4px); }
+</style>

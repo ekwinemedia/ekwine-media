@@ -17,8 +17,8 @@ const live = isLive(product);
   <a class="product__link" href={`/shop/${product.id}`}>
     <div class="product__media">
       {p.image
-        ? <Image src={p.image} alt={p.imageAlt} widths={[400, 640, 880, 1200]} sizes={sizes} />
-        : <Photo name={`product-${product.id}`} alt={p.imageAlt} label={`${p.collection} product photo`} sizes={sizes} widths={[400, 640, 880, 1200]} />}
+        ? <Image src={p.image} alt="" widths={[400, 640, 880, 1200]} sizes={sizes} />
+        : <Photo name={`product-${product.id}`} alt="" label={`${p.collection} product photo`} sizes={sizes} widths={[400, 640, 880, 1200]} />}
       {!live && <span class="product__soon">Coming soon</span>}
     </div>
     <div class="product__body">

@@ -8,5 +8,6 @@ summary: Sample event. Replace with your real show, or delete this file.
 official: true
 divisions: [Hunters, Jumpers]
 sample: true
+coverAlt: 'A dapple grey horse stands by a black board fence under a bright sky.'
 ---
 A short write-up about the show goes here.

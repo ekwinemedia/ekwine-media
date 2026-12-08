@@ -9,5 +9,6 @@ galleryUrl: https://ekwhitephotodesignllc.mypixieset.com
 official: true
 divisions: [Hunters, Equitation]
 sample: true
+coverAlt: 'A handler walks beside a bay horse on grass in front of red autumn trees.'
 ---
 A short write-up about the show goes here.

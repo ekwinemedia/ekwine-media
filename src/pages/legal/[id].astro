@@ -20,7 +20,7 @@ const { Content } = await render(page);
 const updated = d.updated.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 ---
 <Base title={d.title} description={`${d.summary} ${site.name}.`} noindex={d.draft}>
-  <PageHead title={d.title} lede={d.summary} />
+  <PageHead title={d.title} lede={d.summary} crumbs={[{ label: d.title }]} />
 
   <div class="wrap legal">
     <aside class="legal__side" aria-label="Policies">

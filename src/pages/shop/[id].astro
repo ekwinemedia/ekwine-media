@@ -9,6 +9,7 @@ import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import Icon from '../../components/Icon.astro';
@@ -41,22 +42,18 @@ const jsonLd = p.sample ? null : {
   ...(live ? { offers: { '@type': 'Offer', price: p.price, priceCurrency: 'USD', availability: 'https://schema.org/InStock' } } : {}),
 };
 ---
-<Base title={p.name} description={p.description || `${p.name} from the ${site.name} shop.`} image={p.image?.src} noindex={p.sample}>
+<Base title={p.name} description={p.description || `${p.name} from the ${site.name} shop.`} share={p.image ?? `product-${product.id}`} shareAlt={p.imageAlt} noindex={p.sample}>
   {jsonLd && <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />}
 
   <article class="pd wrap">
     <div class="pd__media">
       {p.image
         ? <Image src={p.image} alt={p.imageAlt} widths={[640, 960, 1440]} sizes={sizes} loading="eager" />
-        : <Photo name={`product-${product.id}`} alt={p.imageAlt} label={`${p.collection} product photo`} sizes={sizes} widths={[640, 960, 1440]} eager />}
+        : <Photo name={`product-${product.id}`} alt={p.imageAlt || undefined} label={`${p.collection} product photo`} sizes={sizes} widths={[640, 960, 1440]} eager />}
     </div>
 
     <div class="pd__info">
-      <nav class="crumbs" aria-label="Breadcrumb">
-        <a href="/shop">Shop</a>
-        <span aria-hidden="true">/</span>
-        <a href={`/shop/#${collectionSlug(p.collection)}`}>{p.collection}</a>
-      </nav>
+      <Breadcrumbs items={[{ label: 'Shop', href: '/shop' }, { label: p.collection, href: `/shop/#${collectionSlug(p.collection)}` }, { label: p.name }]} class="pd-crumbs" />
       <h1>{p.name}</h1>
       <p class="pd__price">{priceLabel(product)}</p>
       {p.description && <p class="pd__lede">{p.description}</p>}
@@ -116,8 +113,7 @@ const jsonLd = p.sample ? null : {
   .pd__media :global(img), .pd__media :global(.ph) { width: 100%; height: 100%; object-fit: cover; }
 
   .pd__info { display: grid; gap: var(--space-s); justify-items: start; padding-top: var(--space-s); }
-  .crumbs { display: flex; flex-wrap: wrap; gap: 0.6rem; font-size: 0.875rem; color: var(--forest-muted); }
-  .crumbs a { color: var(--forest); }
+  .pd__info :global(.pd-crumbs) { color: var(--forest); }
   h1 { font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.8rem); letter-spacing: 0.06em; line-height: 1.05; max-width: 14ch; }
   .pd__price { font-family: var(--font-display); font-size: var(--step-2); font-variant-numeric: lining-nums; }
   .pd__lede { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); line-height: 1.45; max-width: 40ch; }

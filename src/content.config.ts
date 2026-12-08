@@ -84,6 +84,30 @@ const portfolio = defineCollection({
     }),
 });
 
+// Case studies at /portfolio/case-studies/<file name>: one project told
+// as brief, approach and result. Real projects only; samples are marked.
+const cases = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/cases' }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      client: z.string(), // a description is fine, e.g. "A hunter/jumper sales barn"
+      services: z.array(z.enum(['Photography', 'Videography', 'Design'])).default([]),
+      cover: image().optional(),
+      coverAlt: z.string().default(''),
+      photo: z.string().default(''), // a site photo slot, used when there's no cover
+      summary: z.string(),
+      brief: z.string(),
+      approach: z.string(),
+      result: z.string(),
+      quote: z.string().default(''),
+      quoteBy: z.string().default(''),
+      year: z.number().optional(),
+      order: z.number().default(100),
+      sample: z.boolean().default(false),
+    }),
+});
+
 // Policy pages at /legal/<file name>. `draft: true` shows a review notice
 // and hides the page from search engines until you've had it checked.
 const legal = defineCollection({
@@ -97,4 +121,4 @@ const legal = defineCollection({
   }),
 });
 
-export const collections = { events, products, testimonials, portfolio, legal };
+export const collections = { events, products, testimonials, portfolio, cases, legal };

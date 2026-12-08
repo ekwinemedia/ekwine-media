@@ -6,13 +6,16 @@
  * Without: an ivory opener, title left and lede right, on a forest rule.
  */
 import Photo from './Photo.astro';
-interface Props { script?: string; title: string; lede?: string; photo?: string; focus?: string; alt?: string; label?: string }
-const { script, title, lede, photo, focus, alt = '', label } = Astro.props;
+import Breadcrumbs from './Breadcrumbs.astro';
+import type { ImageMetadata } from 'astro';
+interface Props { script?: string; title: string; lede?: string; photo?: string; focus?: string; alt?: string; label?: string; crumbs?: { label: string; href?: string }[]; src?: ImageMetadata }
+const { script, title, lede, photo, focus, alt, label, crumbs, src } = Astro.props;
 ---
-{photo ? (
+{photo || src ? (
   <header class="opener opener--photo on-dark" style={focus ? `--focus:${focus}` : undefined}>
-    <div class="opener__media"><Photo name={photo} alt={alt} label={label ?? title} eager widths={[960, 1440, 2000]} /></div>
+    <div class="opener__media"><Photo name={photo} src={src} alt={alt} label={label ?? title} eager widths={[640, 960, 1440, 2000]} /></div>
     <div class="opener__body wrap">
+      {crumbs && <Breadcrumbs items={crumbs} class="opener__crumbs" />}
       {script && <p class="script" aria-hidden="true">{script}</p>}
       <h1>{title}</h1>
       {lede && <p class="opener__lede">{lede}</p>}
@@ -22,6 +25,7 @@ const { script, title, lede, photo, focus, alt = '', label } = Astro.props;
 ) : (
   <header class="opener opener--paper wrap">
     <div>
+      {crumbs && <Breadcrumbs items={crumbs} class="opener__crumbs" />}
       {script && <p class="script" aria-hidden="true">{script}</p>}
       <h1>{title}</h1>
     </div>
@@ -33,6 +37,9 @@ const { script, title, lede, photo, focus, alt = '', label } = Astro.props;
 <style>
   .opener h1 { font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 400; line-height: 1; font-size: clamp(2.8rem, 1.6rem + 5vw, 6.2rem); }
   .opener .script { margin-bottom: -0.05em; }
+  .opener :global(.opener__crumbs) { margin-bottom: var(--space-2xs); }
+  .opener--photo :global(.opener__crumbs) { color: var(--ivory); }
+  .opener--paper :global(.opener__crumbs) { color: var(--forest); }
 
   /* Photo opener */
   .opener--photo { position: relative; display: grid; align-items: end; min-height: clamp(22rem, 52svh, 36rem); overflow: hidden; isolation: isolate; background: var(--forest); }

@@ -1,6 +1,6 @@
 /**
  * The sitemap search engines read (ekwinemedia.com/sitemap.xml).
- * Built automatically: new events, products and policy pages appear here
+ * Built automatically: new events, products, case studies and policy pages appear here
  * on the next build. Sample entries, draft policies and private pages
  * (thank-you pages, the style guide) are left out.
  */
@@ -14,9 +14,10 @@ export const GET: APIRoute = async () => {
 
   const events = (await getCollection('events', (e) => !e.data.sample)).map((e) => `/events/${e.id}`);
   const products = showShop ? (await getCollection('products', (p) => !p.data.sample)).map((p) => `/shop/${p.id}`) : [];
+  const cases = (await getCollection('cases', (c) => !c.data.sample)).map((c) => `/portfolio/case-studies/${c.id}`);
   const legal = (await getCollection('legal', (l) => !l.data.draft)).map((l) => `/legal/${l.id}`);
 
-  const urls = [...pages, ...events, ...products, ...legal]
+  const urls = [...pages, ...events, ...products, ...cases, ...legal]
     .map((path) => `  <url><loc>${new URL(path === '/' ? '/' : `${path}/`, site.url).href}</loc></url>`)
     .join('\n');
 

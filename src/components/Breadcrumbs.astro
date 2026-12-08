@@ -1,0 +1,48 @@
+---
+/**
+ * "You are here" trail for pages below the main menu, e.g.
+ * Portfolio / Photography. Also tells Google the trail (BreadcrumbList),
+ * so search results can show it. Home is added automatically.
+ * Colour follows the surrounding text, so it works on photo and paper.
+ */
+import { site } from '../config/site';
+
+interface Crumb { label: string; href?: string }
+interface Props { items: Crumb[]; class?: string }
+const { items, class: cls } = Astro.props;
+
+const trail = [{ label: 'Home', href: '/' }, ...items];
+const abs = (href: string) => new URL(href.endsWith('/') || href.includes('#') ? href : `${href}/`, site.url).href;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(c.href ? { item: abs(c.href) } : { item: new URL(Astro.url.pathname, site.url).href }),
+  })),
+};
+---
+<nav class:list={['crumbs', cls]} aria-label="Breadcrumb">
+  <ol>
+    {trail.map((c, i) => (
+      <li>
+        {c.href && i < trail.length - 1
+          ? <a href={c.href}>{c.label}</a>
+          : <span aria-current="page">{c.label}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+<style>
+  .crumbs ol { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0; list-style: none; margin: 0; padding: 0; font-size: 0.875rem; }
+  .crumbs li { display: inline-flex; align-items: baseline; }
+  .crumbs li + li::before { content: '/'; margin-inline: 0.6rem; opacity: 0.7; }
+  .crumbs a { color: inherit; text-underline-offset: 0.2em; }
+  .crumbs [aria-current] { opacity: 0.85; }
+  /* Comfortable tap height on phones without spreading the line */
+  .crumbs a, .crumbs [aria-current] { padding-block: 0.35rem; display: inline-block; }
+</style>

@@ -5,6 +5,11 @@ import Photo from '../../components/Photo.astro';
 import BookBand from '../../components/BookBand.astro';
 import Icon from '../../components/Icon.astro';
 import { site } from '../../config/site';
+import { getCollection } from 'astro:content';
+import SectionHead from '../../components/SectionHead.astro';
+import CaseCard from '../../components/CaseCard.astro';
+
+const cases = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
 
 // Each craft opens as a full-width photograph; swap the photo by name in src/assets/photos/
 const crafts = [
@@ -13,14 +18,14 @@ const crafts = [
   { title: 'Design', href: '/portfolio/design', text: 'Logos, barn identities, show ads and merch.', photo: 'craft-design', label: 'a design piece', focus: '50% 50%' },
 ];
 ---
-<Base title="Portfolio" description={`The portfolio of ${site.name}: equine photography, videography and design.`}>
+<Base share="craft-photography" title="Portfolio" description={`The portfolio of ${site.name}: equine photography, videography and design.`}>
   <PageHead script="Portfolio" title="The work" lede="Three crafts, one eye: photographs, films and design made by someone who knows horses." />
 
   <ol class="crafts">
     {crafts.map((c, i) => (
       <li class:list={['craft', { 'craft--flip': i % 2 === 1 }]}>
         <a href={c.href} class="craft__link">
-          <span class="craft__img" style={`--focus:${c.focus}`} data-unveil><span><Photo name={c.photo} label={c.label} sizes="(max-width: 52rem) 100vw, 62vw" widths={[700, 1100, 1600]} /></span></span>
+          <span class="craft__img" style={`--focus:${c.focus}`} data-unveil><span><Photo name={c.photo} alt="" label={c.label} sizes="(max-width: 52rem) 100vw, 62vw" widths={[700, 1100, 1600]} /></span></span>
           <span class="craft__text">
             <h2>{c.title}</h2>
             <span class="craft__deck">{c.text}</span>
@@ -30,6 +35,18 @@ const crafts = [
       </li>
     ))}
   </ol>
+
+  {cases.length > 0 && (
+    <section class="cases wrap" id="case-studies" aria-labelledby="cases-title">
+      <SectionHead id="cases-title" title="Case studies" variant="caps">
+        <p>Whole projects, start to finish: what the client needed, what I made, and how it turned out.</p>
+      </SectionHead>
+      <div class="cases__grid">
+        {cases.map((c) => <CaseCard item={c} />)}
+      </div>
+    </section>
+  )}
+
   <BookBand />
 </Base>
 
@@ -49,7 +66,10 @@ const crafts = [
   .craft__go { display: inline-flex; align-items: center; gap: 0.6em; margin-top: var(--space-2xs); padding-block: 0.4em; border-bottom: 1px solid currentColor; font-weight: 500; }
   .craft__go :global(svg) { transition: transform 0.3s var(--ease-out); }
   .craft__link:hover .craft__go :global(svg) { transform: translateX(4px); }
+  .cases { padding-block: var(--space-xl) var(--space-2xl); border-top: 1px solid var(--forest); scroll-margin-top: 6rem; }
+  .cases__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) clamp(1.5rem, 0.5rem + 3vw, 3.5rem); margin-top: var(--space-xl); }
   @media (max-width: 52rem) {
+    .cases__grid { grid-template-columns: minmax(0, 1fr); }
     .craft__link, .craft--flip .craft__link { grid-template-columns: minmax(0, 1fr); padding: 0; gap: var(--space-m); }
     .craft--flip .craft__img { order: 0; }
     .craft__text { padding-inline: var(--gutter); }

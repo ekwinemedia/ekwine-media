@@ -12,7 +12,7 @@ const {
 } = Astro.props;
 ---
 <section class="book on-dark" aria-labelledby="book-title">
-  <div class="book__media" aria-hidden="true"><Photo name={photo} label="closing photo" widths={[960, 1440, 2000]} /></div>
+  <div class="book__media" aria-hidden="true"><Photo name={photo} alt="" label="closing photo" widths={[640, 960, 1440, 2000]} /></div>
   <div class="wrap book__inner">
     <p class="script" aria-hidden="true">{script}</p>
     <h2 id="book-title">{title}</h2>

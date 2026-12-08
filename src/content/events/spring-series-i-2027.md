@@ -7,5 +7,6 @@ organizer: Sample Organizer
 summary: Sample event. Replace with your real show, or delete this file.
 official: false
 sample: true
+coverAlt: 'A bay horse with a white blaze looks toward the camera beside a board fence in summer.'
 ---
 A short write-up about the show goes here.

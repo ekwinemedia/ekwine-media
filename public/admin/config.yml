@@ -177,6 +177,37 @@ collections:
       - { name: ratio, widget: hidden, default: 1.5 }
       - { name: sample, label: Sample, widget: boolean, default: false }
 
+  # ── Case studies ───────────────────────────────────────────────
+  - name: cases
+    label: 'Portfolio: Case studies'
+    label_singular: Case study
+    description: Whole projects told as the brief, the approach and the result. Shown on the Portfolio page. Real projects and real outcomes only.
+    folder: src/content/cases
+    create: true
+    slug: '{{title}}'
+    summary: '{{title}}'
+    sortable_fields: [order, title, year]
+    media_folder: /src/assets/uploads/cases
+    public_folder: ../../assets/uploads/cases
+    editor: { preview: false }
+    fields:
+      - { name: title, label: Title, widget: string, hint: 'Short and specific, e.g. "A sale horse, start to finish"' }
+      - { name: client, label: Client, widget: string, hint: 'A name (with permission) or a description, e.g. "A hunter/jumper sales barn"' }
+      - { name: services, label: Services, widget: select, multiple: true, options: [Photography, Videography, Design], default: [] }
+      - { name: cover, label: Cover photo, widget: image, required: false, hint: 'Landscape, at least 2000px wide.' }
+      - { name: coverAlt, label: Cover photo description, widget: string, required: false, default: '' }
+      - { name: photo, widget: hidden, default: '' }
+      - { name: summary, label: One-line summary, widget: text, hint: Shown on the Portfolio page and in Google. }
+      - { name: brief, label: The brief, widget: text, hint: What the client needed and why. }
+      - { name: approach, label: The approach, widget: text, hint: What you did. }
+      - { name: result, label: The result, widget: text, hint: What happened. Real outcomes only. }
+      - { name: quote, label: Client quote, widget: text, required: false, default: '' }
+      - { name: quoteBy, label: Quote by, widget: string, required: false, default: '', hint: 'e.g. "Barn owner, Kentucky"' }
+      - { name: year, label: Year, widget: number, value_type: int, required: false }
+      - { name: order, label: Order, widget: number, value_type: int, default: 100 }
+      - { name: sample, label: Sample, widget: boolean, default: false }
+      - { name: body, label: More of the story (optional), widget: markdown, required: false }
+
   # ── Testimonials ───────────────────────────────────────────────
   - name: testimonials
     label: Testimonials
@@ -317,6 +348,13 @@ collections:
               - { name: services, label: Services, widget: list }
               - { name: budgets, label: Budgets, widget: list }
               - { name: found, label: How did you hear about me, widget: list }
+          - name: faq
+            label: Good to know (questions)
+            widget: list
+            hint: 'Five is a good number. To link, write [link text](/page), e.g. [Events](/events).'
+            fields:
+              - { name: q, label: Question, widget: string }
+              - { name: a, label: Answer, widget: text }
 
       - name: galleries
         label: Client Galleries
@@ -421,6 +459,17 @@ collections:
           - { name: ribbon-6, label: 'Photo strip 6', widget: image, required: false, hint: Also opens the inquiry-sent page. }
           - { name: ribbon-7, label: 'Photo strip 7', widget: image, required: false, hint: Also opens Services & Booking. }
           - { name: ribbon-8, label: 'Photo strip 8', widget: image, required: false }
+      - name: descriptions
+        label: Photo descriptions
+        file: src/data/photo-alts.json
+        # One plain sentence per photo. Home's cover, strip and feature photos are described in Page text > Home.
+        fields:
+          - { name: craft-photography, label: 'In this issue: Photography', widget: string, required: false, hint: "One plain sentence about what's in the photo, for visually impaired visitors and Google. Home's cover, strip and feature photos are described in Page text > Home." }
+          - { name: craft-videography, label: 'In this issue: Videography', widget: string, required: false }
+          - { name: craft-design, label: 'In this issue: Design', widget: string, required: false }
+          - { name: craft-events, label: 'In this issue: Show galleries', widget: string, required: false, hint: Also used at the top of the Events page. }
+          - { name: craft-shop, label: 'In this issue: Shop', widget: string, required: false, hint: Also used at the top of the Shop page. }
+          - { name: portrait, label: 'About: your portrait with your horse', widget: string, required: false }
 
   # ── Settings ───────────────────────────────────────────────────
   - name: settings

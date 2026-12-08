@@ -8,7 +8,7 @@ const { event } = Astro.props;
 const d = event.data;
 ---
 <a class="sc" href={`/events/${event.id}`}>
-  <span class="sc__media"><Photo src={d.cover} name={`event-${event.id}`} label={d.name} sizes="(max-width: 36rem) 78vw, 22rem" widths={[400, 700, 1000]} /></span>
+  <span class="sc__media"><Photo src={d.cover} name={`event-${event.id}`} alt="" label={d.name} sizes="(max-width: 36rem) 78vw, 22rem" widths={[400, 700, 1000]} /></span>
   <span class="sc__top">
     <span class="sc__mast" aria-hidden="true"><Logo variant="mark" tone="ivory" alt="" /></span>
     <span class="sc__name">{d.name}</span>

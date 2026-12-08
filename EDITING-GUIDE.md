@@ -19,10 +19,11 @@ This is the everyday guide to keeping the EKWINE Media site up to date. You don'
 | **Shows** | Add a horse show, paste its Pixieset gallery link, add preview photos |
 | **Shop products** | Add products, set prices, paste Shopify Buy Button codes |
 | **Portfolio: Photography / Videography / Design** | Your portfolio pieces |
+| **Portfolio: Case studies** | Whole projects told as the brief, the approach and the result. Shown on the Portfolio page |
 | **Testimonials** | Client quotes for Home and About (real ones only) |
 | **Policies** | Privacy Policy, Terms of Sale, Image Use & Copyright |
 | **Page text** | The words on Home, Services & Booking, Client Galleries, About and Shop |
-| **Site photos** | The big photos on Home and at the top of each page |
+| **Site photos** | The big photos on Home and at the top of each page, and their descriptions (**Photo descriptions**) |
 | **Settings** | Phone, email, region, social links, Pixieset links, the shop on/off switch, watermark, analytics |
 
 Every field has a short hint underneath it explaining what goes there.
@@ -57,6 +58,22 @@ Open the show, paste the Pixieset link into **Pixieset gallery link**, add a few
 
 ### Remove the sample content
 Every placeholder show, product, portfolio piece and testimonial has **Sample** switched on. Delete each one once your real content is in (open it, then **Delete**).
+
+### Add a case study
+1. **Portfolio: Case studies → New Case study.**
+2. Give it a short title, describe the client (a name only with their permission), and tick the services involved.
+3. Add a landscape cover photo and describe it.
+4. Fill in **The brief** (what they needed), **The approach** (what you did) and **The result** (what happened: real outcomes only, ideally in the client's words). Add a client quote if you have one.
+5. Save. It appears under **Case studies** on the Portfolio page, with its own page. Delete the two samples once you have real ones.
+
+### Edit the questions on Services & Booking
+**Page text → Services & Booking → Good to know (questions).** Five is a good number. Google can show these under your site in search results. The first answer has a part in [square brackets] for you to fill in (how far you travel). To link to another page, write `[link text](/page)`, e.g. `[Events](/events)`.
+
+### Turn on Google Analytics
+1. At analytics.google.com, create a GA4 property for ekwinemedia.com and a **Web** data stream. Copy the **Measurement ID** (it starts with `G-`).
+2. **Settings → Analytics → GA4 measurement ID**: paste it and save.
+3. Sent inquiries are recorded as **generate_lead** and sign-ups as **sign_up**. In GA, mark **generate_lead** as a key event to count inquiries.
+4. Keep the Google Analytics lines in the Privacy Policy (they're marked there).
 
 ### Add your social links
 **Settings → Contact, links & switches → Social links.** Paste the full address of your profile, e.g. `https://instagram.com/yourname`. The icon appears in the header and footer once it's a real profile link; a bare `instagram.com` is ignored.

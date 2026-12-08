@@ -4,19 +4,41 @@ import { site } from '../config/site';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CallBar from '../components/CallBar.astro';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { photo, photoAlt } from '../lib/photos';
 
 interface Props {
   title?: string;
   description?: string;
-  image?: string;
+  /** Picture shown when the page is shared: a photo slot name (e.g. "hero-1")
+   *  or an uploaded image. Without one, the branded og-default.jpg is used. */
+  share?: string | ImageMetadata;
+  /** Description of that picture, if it isn't a described photo slot */
+  shareAlt?: string;
   noindex?: boolean;
+  /** Google Analytics event to record when this page opens, e.g. a sent inquiry */
+  gaEvent?: string;
 }
 const {
   title,
   description = `${site.name}: ${site.tagline.toLowerCase()} in ${site.region}. Horse show coverage, barn sessions and equine brand design.`,
-  image = '/og-default.jpg',
+  share,
+  shareAlt,
   noindex = false,
+  gaEvent = '',
 } = Astro.props;
+
+// Share picture: cropped to 1200 x 630, the size Facebook, iMessage, LinkedIn
+// and X expect. Falls back to the branded default if the slot is still empty.
+const shareSrc = typeof share === 'string' ? photo(share) : share;
+const shareImg = shareSrc
+  ? await getImage({ src: shareSrc, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 78 })
+  : undefined;
+const image = shareImg?.src ?? '/og-default.jpg';
+const imageAlt = shareImg
+  ? (shareAlt || (typeof share === 'string' ? photoAlt(share) : '') || title || site.name)
+  : `${site.name}: ${site.tagline}`;
 
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Equine Photographer & Videographer, ${site.region}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
@@ -46,16 +68,22 @@ const ga4 = site.analytics.ga4Id.trim();
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <script is:inline>document.documentElement.classList.add('js');</script>
     {ga4 && (
       <>
         <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>
-        <script is:inline define:vars={{ ga4 }}>
+        <script is:inline define:vars={{ ga4, gaEvent }}>
           window.dataLayer = window.dataLayer || [];
-          function gtag() { dataLayer.push(arguments); }
+          window.gtag = function () { dataLayer.push(arguments); };
           gtag('js', new Date());
           gtag('config', ga4);
+          // Conversions: a sent inquiry or a sign-up shows up in GA as a key event
+          if (gaEvent) gtag('event', gaEvent);
         </script>
       </>
     )}

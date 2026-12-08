@@ -1,15 +1,63 @@
 ---
+/**
+ * Shown for any address that doesn't exist (Netlify serves it automatically).
+ * Most visitors here followed an old link, often from the previous Pixieset
+ * site, so the likeliest destinations are one tap away.
+ */
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { site, showShop } from '../config/site';
+
+const places = [
+  { label: 'Show photos', text: 'Find your horse show and order photos', href: '/events' },
+  { label: 'My private gallery', text: 'Photos and films from your session', href: site.galleries.loginUrl, external: true },
+  { label: 'Portfolio', text: 'Photography, videography and design', href: '/portfolio' },
+  { label: 'Services & booking', text: 'Starting prices and the inquiry form', href: '/booking' },
+  ...(showShop ? [{ label: 'Shop', text: 'Prints, downloads, design kits and apparel', href: '/shop' }] : []),
+];
 ---
-<Base title="Page not found" noindex>
-  <PageHead script="Whoa" title="Page not found" photo="ribbon-2" focus="35% 45%" lede="This page may have moved when the site was rebuilt, or it isn't finished yet.">
+<Base title="Page not found" description={`This page may have moved. Find show photos, galleries, the portfolio and booking at ${site.name}.`} noindex>
+  <PageHead script="Whoa" title="Page not found" photo="ribbon-2" focus="35% 45%" lede="This page may have moved when the site was rebuilt. Here's where most people are headed.">
     <div class="actions">
       <a class="btn btn--ivory" href="/">Back to home</a>
-      <a class="btn btn--ghost-light" href="/events">Find a show</a>
     </div>
   </PageHead>
+
+  <nav class="places wrap" aria-label="Popular pages">
+    <ul>
+      {places.map((p) => (
+        <li>
+          <a class="places__link" href={p.href} {...(p.external ? { target: '_blank', rel: 'noopener' } : {})}>
+            <span class="places__label">{p.label}{p.external && <span class="visually-hidden"> (opens in a new tab)</span>}</span>
+            <span class="places__text">{p.text}</span>
+            <Icon name={p.external ? 'external' : 'arrow'} size={18} class="places__icon" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="places__help">Still can't find it? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </nav>
 </Base>
+
 <style>
   .actions { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-xs); }
+  .places { padding-block: var(--space-xl) var(--space-2xl); }
+  .places ul { list-style: none; margin: 0; padding: 0; width: min(100%, 50rem); border-top: 1px solid var(--forest); }
+  .places li { border-bottom: 1px solid rgb(16 47 39 / 0.2); }
+  .places__link {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.2rem var(--space-m);
+    align-items: center;
+    padding-block: var(--space-s);
+    text-decoration: none;
+    color: var(--forest);
+  }
+  .places__label { font-family: var(--font-display); font-style: italic; font-size: var(--step-2); line-height: 1.15; }
+  .places__text { grid-column: 1; font-size: 0.9375rem; color: var(--forest-muted); }
+  .places :global(.places__icon) { grid-column: 2; grid-row: 1 / span 2; color: var(--emerald); transition: transform 0.3s var(--ease-out); }
+  .places__link:hover :global(.places__icon) { transform: translateX(4px); }
+  .places__help { margin-top: var(--space-l); font-size: 0.9375rem; color: var(--forest-muted); }
+  .places__help a { color: var(--forest); }
 </style>

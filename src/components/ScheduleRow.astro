@@ -26,7 +26,7 @@ const iso = d.start.toISOString().slice(0, 10);
     <span class="row__month">{month} {year}</span>
   </time>
   <span class="row__thumb" aria-hidden="true">
-    <Photo src={d.cover} name={`event-${event.id}`} label={d.name} sizes="160px" widths={[160, 320]} />
+    <Photo src={d.cover} name={`event-${event.id}`} alt="" label={d.name} sizes="160px" widths={[160, 320]} />
   </span>
   <span class="row__main">
     <span class="row__name">{d.name}</span>

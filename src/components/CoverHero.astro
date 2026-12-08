@@ -225,7 +225,9 @@ const { slides, scriptWord, headline, lines, buttonLabel, buttonHref } = Astro.p
     .cover__lines .btn { margin-top: var(--space-2xs); }
   }
 
-  /* Phones: the photo is the cover image on top; the cover lines sit on forest below it */
+  /* Phones: the photo is the cover image on top; the cover lines sit on forest below it.
+     The gold Book Now in the call bar is the first-screen call to action here, so the
+     cover's own button (which would sit behind the bar) is left out. */
   @media (max-width: 52rem) {
     .cover { display: block; min-height: 0; }
     .cover__slides { position: relative; inset: auto; z-index: 0; aspect-ratio: 4 / 5; max-height: 64svh; width: 100%; }
@@ -242,5 +244,6 @@ const { slides, scriptWord, headline, lines, buttonLabel, buttonHref } = Astro.p
     .cover__controls { display: none; }
     .cover__lines a:not(.btn) { padding-block: 0.55rem; }
     .cover__lines .script { font-size: 3.2rem; }
+    .cover__lines .btn { display: none; }
   }
 </style>

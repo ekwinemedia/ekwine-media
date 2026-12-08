@@ -8,7 +8,7 @@ import { site } from '../../config/site';
 
 const items = (await getCollection('portfolio', (p) => p.data.kind === 'design')).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title="Equine Brand & Barn Design" description={`Logos, barn branding, show ads and merch for equine businesses by ${site.name}.`}>
+<Base share="ribbon-3" title="Equine Brand & Barn Design" description={`Logos, barn branding, show ads and merch for equine businesses by ${site.name}.`}>
   <PortfolioHead script="Identity" title="Design" current="design" photo="ribbon-3" focus="30% 35%" lede="Logos, barn identities, show ads and merch." />
   <div class="wrap spreads">
     {items.map((item, i) => <DesignSpread item={item} flip={i % 2 === 1} />)}

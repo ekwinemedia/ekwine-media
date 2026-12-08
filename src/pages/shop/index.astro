@@ -20,7 +20,7 @@ const groups = collectionOrder
   .filter((g) => g.items.length > 0);
 ---
 {showShop ? (
-  <Base title="Shop" description={`Fine art prints, phone wallpapers, barn design kits and apparel from ${site.name}.`}>
+  <Base share={shop.openerPhoto} title="Shop" description={`Fine art prints, phone wallpapers, barn design kits and apparel from ${site.name}.`}>
     <PageHead script={shop.scriptWord} title={shop.title} lede={shop.intro} photo={shop.openerPhoto} focus="50% 45%" />
 
     <section class="wrap catalog" aria-labelledby="catalog-title" data-shop>

@@ -12,7 +12,7 @@ const tabs = [
   { id: 'design', label: 'Design', href: '/portfolio/design' },
 ];
 ---
-<PageHead script={script} title={title} lede={lede} photo={photo} focus={focus}>
+<PageHead script={script} title={title} lede={lede} photo={photo} focus={focus} crumbs={[{ label: 'Portfolio', href: '/portfolio' }, { label: title }]}>
   <nav class="tabs" aria-label="Portfolio">
     {tabs.map((t) => (
       <a href={t.href} aria-current={current === t.id ? 'page' : undefined}>{t.label}</a>

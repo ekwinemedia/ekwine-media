@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { site } from '../config/site';
 ---
-<Base title="Inquiry sent" noindex>
+<Base gaEvent="generate_lead" title="Inquiry sent" description="Your inquiry has been received. A personal reply is on its way." noindex>
   <PageHead script="Thank you" title="Inquiry received" photo="ribbon-6" focus="40% 40%" lede={`I'll be in touch personally. If your date is close, call or text ${site.phoneDisplay}.`}>
     <div class="actions">
       <a class="btn btn--ivory" href="/portfolio">See the portfolio</a>

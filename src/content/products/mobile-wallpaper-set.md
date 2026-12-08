@@ -8,4 +8,5 @@ buyButton: ''
 featured: true
 order: 2
 sample: true
+imageAlt: 'A bay horse stands in profile on grass beside black board fencing.'
 ---

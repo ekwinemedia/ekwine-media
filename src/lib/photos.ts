@@ -7,6 +7,8 @@
  */
 import type { ImageMetadata } from 'astro';
 import chosen from '../data/photos.json';
+import home from '../data/home.json';
+import alts from '../data/photo-alts.json';
 
 const files = import.meta.glob<{ default: ImageMetadata }>(
   '../assets/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
@@ -31,4 +33,20 @@ export function photo(name: string): ImageMetadata | undefined {
     if (img) return img;
   }
   return byName.get(name.toLowerCase());
+}
+
+/**
+ * The description (alt text) for a photo slot, used wherever the slot
+ * appears as a real picture (e.g. the big photo at the top of a page).
+ * Home's cover, strip and feature photos are described in Page text → Home;
+ * the rest in src/data/photo-alts.json (Site photos → Photo descriptions).
+ */
+
+const described = new Map<string, string>(Object.entries(alts as Record<string, string>));
+for (const s of home.cover.slides) if (s.alt) described.set(s.name, s.alt);
+for (const s of home.ribbon.photos) if (s.alt) described.set(s.name, s.alt);
+if (home.feature.alt) described.set(home.feature.photo ?? 'feature', home.feature.alt);
+
+export function photoAlt(name?: string): string {
+  return (name && described.get(name)) || '';
 }
