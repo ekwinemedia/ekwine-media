@@ -101,7 +101,7 @@ _Last updated: 2026-12-08, Stage 8 (editing panel)._
   - **[EDITING-GUIDE.md](EDITING-GUIDE.md)**: the plain-language guide to adding shows, posting galleries, selling products and changing photos. `README.md` is the technical overview
 
 ## Next
-- [ ] Stage 9: Going live (GitHub, Netlify, DNS)
+- [ ] Stage 9: Going live (GitHub, Netlify, DNS). Prepared: **[LAUNCH.md](LAUNCH.md)** has the step-by-step for GoDaddy + Zoho; `netlify.toml` (build settings) and the daily rebuild (`.github/workflows/daily-rebuild.yml`) are in place. Domain is at GoDaddy and stays there; only the website A and `www` records change, and the Zoho email records stay as they are
 
 ## How to add an event by hand (the editing panel does this for you; see EDITING-GUIDE.md)
 1. Copy a file in `src/content/events/` and rename it, e.g. `spring-classic-2027.md`. The file name becomes the web address.
@@ -135,6 +135,6 @@ _Last updated: 2026-12-08, Stage 8 (editing panel)._
 - [ ] How quickly you reply to inquiries (**Settings** in the editing panel)
 - [ ] How many days client galleries stay online (`src/data/galleries.json`)
 - [ ] Your About story in your own words (`src/data/about.json`)
-- [ ] GitHub account (Stage 9)
+- [ ] GitHub and Netlify accounts, and your GitHub username (Stage 9, see LAUNCH.md)
 - [ ] Fill in and review the three policy pages, then set `draft: false` (see Stage 7)
 - [ ] Optional: a Google Analytics GA4 ID

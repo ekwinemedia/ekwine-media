@@ -1,0 +1,23 @@
+# Rebuilds the site once a day so shows move from Upcoming to Current to Past
+# on their own. Needs a Netlify build hook saved in GitHub as the secret
+# NETLIFY_BUILD_HOOK (see LAUNCH.md, step 5). Does nothing until it is set.
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: '0 9 * * *' # every day at 09:00 UTC (early morning in the US)
+  workflow_dispatch: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Netlify to rebuild
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "NETLIFY_BUILD_HOOK is not set yet; skipping."
+            exit 0
+          fi
+          curl -fsS -X POST -d '{}' "$HOOK"

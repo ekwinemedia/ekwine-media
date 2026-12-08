@@ -6,6 +6,7 @@ The website for EKWINE Media (EK White Photo Design LLC): equine photography, fi
 - **What's been built and what's left:** [PROGRESS.md](PROGRESS.md)
 - **Business facts and rules:** [PRODUCT.md](PRODUCT.md)
 - **Design system (colors, type, components):** [DESIGN.md](DESIGN.md)
+- **Going live (GitHub, Netlify, GoDaddy DNS, keeping Zoho email):** [LAUNCH.md](LAUNCH.md)
 
 ## Commands
 
@@ -28,6 +29,8 @@ The website for EKWINE Media (EK White Photo Design LLC): equine photography, fi
 | `public/admin/config.yml` | Editing panel setup. Field names must match `src/content.config.ts` and the JSON files |
 | `public/brand/`, `brand-source/` | Logo files and the scripts that make them |
 | `public/_redirects` | Redirects from the old Pixieset site |
+| `netlify.toml` | Netlify build settings |
+| `.github/workflows/daily-rebuild.yml` | Daily rebuild via a Netlify build hook (secret `NETLIFY_BUILD_HOOK`) |
 
 ## Editing panel sign-in (set up at launch)
 The panel signs in with GitHub through Netlify:
