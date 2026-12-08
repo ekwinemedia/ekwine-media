@@ -1,0 +1,70 @@
+---
+/**
+ * Policy pages, written in src/content/legal/. A page marked `draft: true`
+ * shows a review notice and stays out of search engines.
+ */
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { site } from '../../config/site';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('legal')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((page) => ({ params: { id: page.id }, props: { page, all } }));
+}
+
+interface Props { page: CollectionEntry<'legal'>; all: CollectionEntry<'legal'>[] }
+const { page, all } = Astro.props;
+const d = page.data;
+const { Content } = await render(page);
+const updated = d.updated.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Base title={d.title} description={`${d.summary} ${site.name}.`} noindex={d.draft}>
+  <PageHead title={d.title} lede={d.summary} />
+
+  <div class="wrap legal">
+    <aside class="legal__side" aria-label="Policies">
+      <p class="legal__date">Updated <time datetime={d.updated.toISOString().slice(0, 10)}>{updated}</time></p>
+      <ul>
+        {all.map((p) => (
+          <li><a href={`/legal/${p.id}`} aria-current={p.id === page.id ? 'page' : undefined}>{p.data.title}</a></li>
+        ))}
+      </ul>
+    </aside>
+
+    <article class="prose legal__body">
+      {d.draft && (
+        <p class="legal__draft">
+          <strong>Template, not yet reviewed.</strong> Fill in the parts in [square brackets] and have this page checked, ideally by a lawyer, before launch. Then set <code>draft: false</code> in the page's file.
+        </p>
+      )}
+      <Content />
+      <p class="legal__legal">{site.legalName}, doing business as {site.name}.</p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .legal { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: var(--space-xl); padding-bottom: var(--space-2xl); align-items: start; }
+  .legal__side { position: sticky; top: 6rem; display: grid; gap: var(--space-s); }
+  .legal__date { font-size: 0.875rem; color: var(--forest-muted); }
+  .legal__side ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--forest); }
+  .legal__side li { border-bottom: 1px solid rgb(16 47 39 / 0.18); }
+  .legal__side a { display: flex; align-items: center; min-height: 2.75rem; font-family: var(--font-display); font-style: italic; font-size: 1.0625rem; color: var(--forest-muted); text-decoration: none; }
+  .legal__side a:hover { color: var(--forest); }
+  .legal__side a[aria-current='page'] { color: var(--forest); text-decoration: underline; text-underline-offset: 0.3em; text-decoration-thickness: 1px; }
+
+  .legal__draft { margin-bottom: var(--space-l); padding: var(--space-s) var(--space-m); border: 1px solid rgb(176 138 79 / 0.8); font-size: 0.9375rem; }
+  .legal__draft code { font-size: 0.875em; }
+
+  .legal__body :global(h2) { font-size: var(--step-2); font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 400; margin: var(--space-l) 0 var(--space-xs); }
+  .legal__body :global(ul) { margin: var(--space-xs) 0; padding-left: 1.2em; display: grid; gap: 0.35em; }
+  .legal__body :global(ul + p), .legal__body :global(p + ul) { margin-top: var(--space-s); }
+  .legal__body :global(li::marker) { color: var(--emerald); }
+  .legal__legal { margin-top: var(--space-l); padding-top: var(--space-s); border-top: 1px solid rgb(16 47 39 / 0.18); font-size: 0.875rem; color: var(--forest-muted); }
+
+  @media (max-width: 52rem) {
+    .legal { grid-template-columns: minmax(0, 1fr); gap: var(--space-l); }
+    .legal__side { position: static; order: 2; }
+  }
+</style>

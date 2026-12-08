@@ -1,0 +1,12 @@
+# Redirects from the old Pixieset website to the new pages.
+# Netlify reads this file. One rule per line: old address, new address, 301.
+# Lines starting with # are notes and are ignored.
+#
+# Examples (replace with the real old addresses before launch):
+# /about-me        /about       301
+# /contact         /booking     301
+# /shows           /events      301
+# /portfolio-1     /portfolio   301
+#
+# Old gallery links can point straight to Pixieset:
+# /client-galleries   https://ekwhitephotodesignllc.mypixieset.com   301

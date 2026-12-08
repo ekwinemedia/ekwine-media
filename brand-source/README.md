@@ -18,3 +18,6 @@ icons `public/favicon-32.png`, `public/apple-touch-icon.png` and `public/icon-51
 
 An SVG (vector) version or a larger PNG (2000px wide or more) would make the
 logo sharper on high-resolution screens. The current files are 640px.
+
+## Share picture
+`public/og-default.jpg` is the picture shown when a page is shared on social media or by text. To remake it after changing `hero-1.jpg` or the logo, run `node brand-source/make-og.mjs`.

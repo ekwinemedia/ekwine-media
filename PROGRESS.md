@@ -1,6 +1,6 @@
 # EKWINE Media website: progress
 
-_Last updated: 2026-12-08, Stage 6 (Shop)._
+_Last updated: 2026-12-08, Stage 7 (legal, search, accessibility)._
 
 ## How to preview
 1. Open Terminal (or VS Code's terminal) in `Documents/ekwine-media`.
@@ -84,8 +84,16 @@ _Last updated: 2026-12-08, Stage 6 (Shop)._
   - **On/off switch:** `shopEnabled` in `src/config/site.ts`. Off hides Shop from the menu, footer and Home, builds no product pages, and turns `/shop` into an "opening soon" sign-up hidden from search engines
   - shop page text lives in `src/data/shop.json`; product photos are `product-<file-name>.jpg` in `src/assets/photos/`
 
+- [x] **Stage 7, Legal pages, search engines, accessibility, image protection:**
+  - **Policy pages:** `/legal/privacy`, `/legal/terms` and `/legal/image-use`, linked from the footer. They are plain-language **templates**: fill in the parts in [square brackets] and have them checked, ideally by a lawyer. Until you set `draft: false` in each file (`src/content/legal/`), the page shows a "Template, not yet reviewed" notice and search engines skip it
+  - **Search engines:** a sitemap (`/sitemap.xml`) and `robots.txt`, both built automatically. Sample events and products, draft policies, thank-you pages and the style guide are left out. Home tells Google your business name, logo and links; your phone, email and region are added once they're real
+  - **Share picture:** `public/og-default.jpg`, your cover photo with the logo, shown when a page is shared. Show and product pages use their own photo. To remake it: `node brand-source/make-og.mjs`
+  - **Analytics:** Google Analytics turns on when you paste a GA4 ID into `ga4Id` in `src/config/site.ts`. If you do, keep the analytics sentence in the Privacy Policy
+  - **Redirects:** `public/_redirects` is ready for your old Pixieset page addresses, with examples
+  - **Accessibility:** an automated WCAG 2.2 AA check of every kind of page, on computer and phone sizes. All pass. The one fix: the photo ribbon can now be reached and scrolled by keyboard
+  - **Image protection:** show previews are low-resolution and watermarked, right-click and drag are off on previews and portfolio photos, and the Image Use page explains the rules. These discourage copying but can't fully prevent it
+
 ## Next
-- [ ] Stage 7: Legal pages, SEO, accessibility and image protection
 - [ ] Stage 8: Editing panel and README guides
 - [ ] Stage 9: Going live (GitHub, Netlify, DNS)
 
@@ -122,3 +130,5 @@ _Last updated: 2026-12-08, Stage 6 (Shop)._
 - [ ] How many days client galleries stay online (`src/data/galleries.json`)
 - [ ] Your About story in your own words (`src/data/about.json`)
 - [ ] GitHub account (Stage 9)
+- [ ] Fill in and review the three policy pages, then set `draft: false` (see Stage 7)
+- [ ] Optional: a Google Analytics GA4 ID

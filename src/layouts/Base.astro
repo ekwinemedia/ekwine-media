@@ -21,6 +21,8 @@ const {
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | Equine Photographer & Videographer, ${site.region}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = new URL(image, site.url).href;
+// Google Analytics loads only once a GA4 ID is set in src/config/site.ts
+const ga4 = site.analytics.ga4Id.trim();
 ---
 <!doctype html>
 <html lang="en">
@@ -46,6 +48,17 @@ const ogImage = new URL(image, site.url).href;
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>document.documentElement.classList.add('js');</script>
+    {ga4 && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>
+        <script is:inline define:vars={{ ga4 }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', ga4);
+        </script>
+      </>
+    )}
     <slot name="head" />
   </head>
   <body>

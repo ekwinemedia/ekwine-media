@@ -84,4 +84,17 @@ const portfolio = defineCollection({
     }),
 });
 
-export const collections = { events, products, testimonials, portfolio };
+// Policy pages at /legal/<file name>. `draft: true` shows a review notice
+// and hides the page from search engines until you've had it checked.
+const legal = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/legal' }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+    updated: z.coerce.date(),
+    order: z.number().default(100),
+    draft: z.boolean().default(true),
+  }),
+});
+
+export const collections = { events, products, testimonials, portfolio, legal };

@@ -17,7 +17,7 @@ const items = photos
 ---
 {items.length > 0 && (
   <section class="ribbon" id="recent-work" aria-label="Recent photographs" data-ribbon>
-    <div class="ribbon__viewport">
+    <div class="ribbon__viewport" tabindex="0" role="group" aria-label="Photo strip">
       <div class="ribbon__track">
         {[0, 1].map((copy) => (
           <ul class="ribbon__set" aria-hidden={copy === 1 ? 'true' : undefined}>
@@ -68,6 +68,7 @@ const items = photos
   .ribbon__viewport { --rh: clamp(13rem, 7rem + 15vw, 25rem); overflow: hidden; }
   .ribbon__track { display: flex; width: max-content; }
   .ribbon__set { display: flex; gap: clamp(0.5rem, 0.25rem + 0.6vw, 1rem); list-style: none; margin: 0; padding: 0 clamp(0.25rem, 0.125rem + 0.3vw, 0.5rem); }
+  .ribbon__viewport:focus-visible { outline: 2px solid var(--emerald); outline-offset: 4px; }
   .ribbon__set li { height: var(--rh); aspect-ratio: var(--ar); overflow: hidden; }
   .ribbon__set :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
   .ribbon__set li:hover :global(img) { transform: scale(1.04); }

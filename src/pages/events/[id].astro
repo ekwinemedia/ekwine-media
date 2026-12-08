@@ -40,7 +40,7 @@ const jsonLd = {
   ...(d.summary ? { description: d.summary } : {}),
 };
 ---
-<Base title={`${d.name} ${year} Photos`} description={description} image={d.cover?.src}>
+<Base title={`${d.name} ${year} Photos`} description={description} image={d.cover?.src} noindex={d.sample}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
 
   <article>

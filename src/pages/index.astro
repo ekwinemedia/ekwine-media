@@ -30,8 +30,27 @@ const season = m === 11 || m < 2 ? 'Winter' : m < 5 ? 'Spring' : m < 8 ? 'Summer
 const folio = season === 'Winter'
   ? (m === 11 ? `Winter ${y}–${String(y + 1).slice(2)}` : `Winter ${y - 1}–${String(y).slice(2)}`)
   : `${season} ${y}`;
+// Business details for search engines (Google's business panel, map results).
+// Placeholder contact details are left out until they're real.
+const isReal = (v: string) => v && !v.includes('555') && !/your/i.test(v);
+const sameAs = Object.values(site.social).filter((u) => u && new URL(u).pathname.length > 1);
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  legalName: site.legalName,
+  description: `Equine photography, videography and design. Horse show coverage, barn sessions and equine brand design.`,
+  url: site.url,
+  logo: new URL('/icon-512.png', site.url).href,
+  image: new URL('/og-default.jpg', site.url).href,
+  ...(isReal(site.phone) ? { telephone: site.phone } : {}),
+  ...(isReal(site.email) ? { email: site.email } : {}),
+  ...(isReal(site.region) ? { areaServed: site.region } : {}),
+  ...(sameAs.length ? { sameAs } : {}),
+};
 ---
 <Base>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(business)} />
   <CoverHero
     slides={home.cover.slides}
     scriptWord={home.cover.scriptWord}
