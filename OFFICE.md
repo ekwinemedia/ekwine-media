@@ -26,7 +26,7 @@ Client details are kept in your Stripe account, not in the website files.
 
 ## The four tabs
 
-At the top of the Office page: **Today** (sessions, printing, editing), **Clients**, **Inquiries** (with a count of ones waiting) and **Money** (income, expenses, settings).
+At the top of the Office page: **Today** (sessions, printing, editing), **Calendar**, **Clients**, **Inquiries** (with a count of ones waiting) and **Money** (income, expenses, settings).
 
 ## Day to day
 
@@ -39,6 +39,15 @@ At the top of the Office page: **Today** (sessions, printing, editing), **Client
 - **Waiting for payment:** card payments move to **Paid** on their own. For cash or check, press **Paid: cash or check**.
 - **Miles and travel fee:** on the session form, type the round-trip **Miles**. They go into your mileage log automatically. Tick **Add a travel fee** to put "Travel: 40 miles at $0.75 a mile" on the invoice. Set your per-mile fee once under **Money → Settings**.
 - **Show day: add many riders:** under the session form. Fill in the show, date and grounds once, plus the usual service and price, then one row per rider (name, email or leave blank for paper, how many, price). **Add all riders** makes one session for each.
+
+## Calendar
+
+A month view (or **Week**, for more detail) of every session and every gallery due date. Use the arrows to move between months and **Today** to jump back.
+
+- **Sessions** are green, **not paid yet** gold, **paid** sage. **Gallery due** has a gold outline, and a **late** gallery is red.
+- Click a day (or anything on it) to see that day underneath, with the usual buttons: Edit, Send now, Paid, Print and so on.
+- **Add a session on this day** opens the form with the date already filled in.
+- On a phone, days show small colored bars; tap a day to see what's on it.
 
 ## Clients
 

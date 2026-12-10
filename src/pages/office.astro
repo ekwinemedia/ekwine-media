@@ -47,6 +47,7 @@ const services = booking.services.flatMap((g) =>
     <main id="app" class="wrap app" hidden>
       <nav class="tabs" aria-label="Office">
         <a class="tab" href="#today" data-go="today">Today</a>
+        <a class="tab" href="#calendar" data-go="calendar">Calendar</a>
         <a class="tab" href="#clients" data-go="clients">Clients</a>
         <a class="tab" href="#inquiries" data-go="inquiries">Inquiries <span class="tab__count" id="inq-count" hidden></span></a>
         <a class="tab" href="#money" data-go="money">Money</a>
@@ -203,6 +204,33 @@ const services = booking.services.flatMap((g) =>
       <section class="block" data-tab="today" aria-labelledby="paid-title">
         <h2 class="head" id="paid-title">Paid</h2>
         <ul class="rows" id="paid-list"></ul>
+      </section>
+
+      <!-- Calendar: sessions and gallery due dates by month or week -->
+      <section class="block cal" data-tab="calendar" aria-labelledby="cal-title">
+        <h2 class="visually-hidden" id="cal-title">Calendar</h2>
+        <div class="cal__bar">
+          <p class="cal__label" id="cal-label" aria-live="polite"></p>
+          <div class="cal__nav">
+            <button class="mini mini--ghost" type="button" id="cal-prev" aria-label="Previous month">&larr;</button>
+            <button class="mini mini--ghost" type="button" id="cal-today">Today</button>
+            <button class="mini mini--ghost" type="button" id="cal-next" aria-label="Next month">&rarr;</button>
+          </div>
+          <div class="seg" role="group" aria-label="Show">
+            <button type="button" class="seg__b" data-view="month" aria-pressed="true">Month</button>
+            <button type="button" class="seg__b" data-view="week" aria-pressed="false">Week</button>
+          </div>
+        </div>
+        <p class="cal__key">
+          <span class="chip chip--session">Session</span>
+          <span class="chip chip--session chip--owed">Not paid yet</span>
+          <span class="chip chip--session chip--paid">Paid</span>
+          <span class="chip chip--due">Gallery due</span>
+          <span class="chip chip--due chip--late">Gallery late</span>
+        </p>
+        <div class="cal__head" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+        <ol class="cal__grid" id="cal-grid"></ol>
+        <div class="cal__day" id="cal-day"></div>
       </section>
 
       <!-- Client book -->
@@ -570,6 +598,7 @@ const services = booking.services.flatMap((g) =>
         show('app');
         render();
         renderInquiries();
+        renderCal();
         renderClientNames();
         fillSettings();
         syncTravel();
@@ -577,7 +606,7 @@ const services = booking.services.flatMap((g) =>
       }
 
       // ── Tabs: Today, Clients, Inquiries, Money (the address keeps the tab, so Back works) ──
-      const TABS = ['today', 'clients', 'inquiries', 'money'];
+      const TABS = ['today', 'calendar', 'clients', 'inquiries', 'money'];
       let moneyLoaded = false;
       function route() {
         const want = location.hash.slice(1);
@@ -684,6 +713,7 @@ const services = booking.services.flatMap((g) =>
       // ── Editing a session that hasn't gone out yet ──
       let editing: Row | null = null;
       function startEdit(r: Row) {
+        if ($('app').dataset.at !== 'today') goTab('today');
         editing = r;
         form.classList.add('is-editing');
         nameIn.required = false; // the client can't change while editing, and their field is hidden
@@ -735,6 +765,157 @@ const services = booking.services.flatMap((g) =>
         deliverIn.value = d.toISOString().slice(0, 10);
       });
       addItemRow();
+
+      // ── Calendar: month or week, click a day to see it below ──
+      let calView: 'month' | 'week' = 'month';
+      let calAnchor = ''; // a day inside the month or week on screen
+      let calPick = '';   // the day shown below the calendar
+      let calFocus = '';  // a session to point out in that day's list
+      const ymd = (d: Date) => d.toISOString().slice(0, 10);
+      const at = (s: string) => new Date(`${s}T12:00:00Z`);
+      const shift = (s: string, days: number) => { const d = at(s); d.setUTCDate(d.getUTCDate() + days); return ymd(d); };
+      const fmt = (s: string, o: Intl.DateTimeFormatOptions) => at(s).toLocaleDateString('en-US', { ...o, timeZone: 'UTC' });
+      const live = (r: Row) => r.status !== 'void' && r.status !== 'uncollectible';
+      const kindOf = (r: Row): Parameters<typeof row>[1] =>
+        r.status === 'draft' ? 'up' : r.status === 'paid' ? 'paid' : r.delivery === 'paper' && !r.printed ? 'print' : 'owed';
+      const shortTime = (hm: string) => clock(hm).replace(':00', '').replace(' ', '');
+
+      function dayEvents(day: string) {
+        const s = state!.sessions.filter(live);
+        return {
+          sessions: s.filter((r) => r.date === day).sort((a, b) => (a.time || '99').localeCompare(b.time || '99')),
+          due: s.filter((r) => r.deliverBy === day && r.date && r.stage !== 'delivered'),
+        };
+      }
+
+      function chip(r: Row, type: 'session' | 'due', day: string) {
+        const late = type === 'due' && day < state!.today;
+        const cls = ['chip', `chip--${type}`, late && 'chip--late', type === 'session' && r.status === 'open' && 'chip--owed', type === 'session' && r.status === 'paid' && 'chip--paid'].filter(Boolean).join(' ');
+        const who = r.client || '(no name)';
+        const label = type === 'session'
+          ? `${r.time ? `${shortTime(r.time)} ` : ''}${who}`
+          : `${late ? 'Late' : 'Due'}: ${who}`;
+        const b = el('button', { type: 'button', class: cls },
+          el('span', { class: 'chip__t', textContent: label }),
+          calView === 'week' && type === 'session' ? el('span', { class: 'chip__s', textContent: [r.service, r.location].filter(Boolean).join(' · ') }) : null,
+        );
+        b.dataset.id = r.id;
+        b.title = type === 'session'
+          ? [`${who}: ${r.service}`, r.time && clock(r.time), r.location, r.status === 'open' ? 'Not paid yet' : r.status === 'paid' ? 'Paid' : ''].filter(Boolean).join(' · ')
+          : `${who}'s gallery ${late ? 'was due' : 'is due'} ${nice(day)}`;
+        return el('li', {}, b);
+      }
+
+      function renderCal() {
+        if (!state) return;
+        const today = state.today;
+        calAnchor ||= today;
+        calPick ||= today;
+        let start: string, end: string;
+        const month = calAnchor.slice(0, 7);
+        if (calView === 'month') {
+          const first = `${month}-01`;
+          const last = shift(ymd(new Date(Date.UTC(at(first).getUTCFullYear(), at(first).getUTCMonth() + 1, 1, 12))), -1);
+          start = shift(first, -at(first).getUTCDay());
+          end = shift(last, 6 - at(last).getUTCDay());
+          $('cal-label').textContent = fmt(first, { month: 'long', year: 'numeric' });
+        } else {
+          start = shift(calAnchor, -at(calAnchor).getUTCDay());
+          end = shift(start, 6);
+          const sameMonth = start.slice(0, 7) === end.slice(0, 7);
+          $('cal-label').textContent = `${fmt(start, { month: 'short', day: 'numeric' })} – ${sameMonth ? Number(end.slice(8)) : fmt(end, { month: 'short', day: 'numeric' })}, ${end.slice(0, 4)}`;
+        }
+        const unit = calView === 'month' ? 'month' : 'week';
+        $('cal-prev').setAttribute('aria-label', `Previous ${unit}`);
+        $('cal-next').setAttribute('aria-label', `Next ${unit}`);
+        document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === calView)));
+        $('cal-grid').classList.toggle('cal__grid--week', calView === 'week');
+
+        const cells: HTMLElement[] = [];
+        for (let d = start; d <= end; d = shift(d, 1)) {
+          const { sessions, due } = dayEvents(d);
+          const chips = [...sessions.map((r) => chip(r, 'session', d)), ...due.map((r) => chip(r, 'due', d))];
+          const max = 3;
+          const shown = calView === 'month' && chips.length > max + 1 ? [...chips.slice(0, max), el('li', { class: 'cal__more', textContent: `+${chips.length - max} more` })] : chips;
+          const num = el('button', { type: 'button', class: 'cal__num' },
+            el('span', { class: 'cal__dow', textContent: fmt(d, { weekday: 'short' }) }),
+            el('span', { textContent: String(Number(d.slice(8))) }),
+          );
+          const parts = [sessions.length && `${sessions.length} session${sessions.length === 1 ? '' : 's'}`, due.length && `${due.length} gallery due`].filter(Boolean);
+          num.setAttribute('aria-label', `${fmt(d, { weekday: 'long', month: 'long', day: 'numeric' })}${parts.length ? `: ${parts.join(', ')}` : ''}`);
+          if (d === calPick) num.setAttribute('aria-pressed', 'true');
+          const cls = ['cal__cell', calView === 'month' && d.slice(0, 7) !== month && 'is-out', d === today && 'is-today', d === calPick && 'is-pick', d < today && 'is-past', !chips.length && 'is-empty'].filter(Boolean).join(' ');
+          const li = el('li', { class: cls }, num, el('ul', { class: 'cal__chips' }, ...shown));
+          li.addEventListener('click', (e) => {
+            const c = (e.target as HTMLElement).closest<HTMLElement>('[data-id]');
+            pickDay(d, c?.dataset.id ?? '');
+          });
+          cells.push(li);
+        }
+        $('cal-grid').replaceChildren(...cells);
+        renderDay();
+      }
+
+      function pickDay(d: string, focus = '') {
+        calPick = d;
+        calFocus = focus;
+        if (calView === 'month' && d.slice(0, 7) !== calAnchor.slice(0, 7)) calAnchor = d;
+        renderCal();
+        const target = (focus && $('cal-day').querySelector<HTMLElement>(`[data-id="${focus}"]`)) || $('cal-day');
+        target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function renderDay() {
+        const d = calPick;
+        const { sessions, due } = dayEvents(d);
+        const add = el('button', { type: 'button', class: 'btn btn--primary', textContent: 'Add a session on this day' });
+        add.addEventListener('click', () => addOn(d));
+        const list = (rows: HTMLElement[]) => el('ul', { class: 'rows' }, ...rows);
+        const sessionRows = sessions.map((r) => {
+          const li = row(r, kindOf(r));
+          li.dataset.id = r.id;
+          if (r.id === calFocus) li.classList.add('is-focus');
+          return li;
+        });
+        const dueRows = due.map((r) => {
+          const li = editRow(r);
+          li.dataset.id = r.id;
+          if (r.id === calFocus) li.classList.add('is-focus');
+          return li;
+        });
+        $('cal-day').replaceChildren(...[
+          el('div', { class: 'block__head' },
+            el('h3', { class: 'cal__dayhead', textContent: fmt(d, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) }),
+            add,
+          ),
+          sessions.length ? list(sessionRows) : el('p', { class: 'hint', textContent: d < state!.today ? 'No sessions on this day.' : 'Nothing booked on this day yet.' }),
+          due.length ? el('h4', { class: 'sub sub--gap', textContent: 'Galleries due' }) : null,
+          due.length ? list(dueRows) : null,
+        ].filter((n): n is HTMLElement => !!n));
+      }
+
+      function addOn(d: string) {
+        goTab('today');
+        resetForm();
+        dateIn.value = d;
+        dateIn.dispatchEvent(new Event('input'));
+        $('add-block').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        nameIn.focus({ preventScroll: true });
+      }
+
+      function calStep(dir: number) {
+        if (calView === 'week') calAnchor = shift(calAnchor, 7 * dir);
+        else { const a = at(`${calAnchor.slice(0, 7)}-01`); calAnchor = ymd(new Date(Date.UTC(a.getUTCFullYear(), a.getUTCMonth() + dir, 1, 12))); }
+        renderCal();
+      }
+      $('cal-prev').addEventListener('click', () => calStep(-1));
+      $('cal-next').addEventListener('click', () => calStep(1));
+      $('cal-today').addEventListener('click', () => { calAnchor = state!.today; calPick = state!.today; calFocus = ''; renderCal(); });
+      document.querySelectorAll<HTMLButtonElement>('[data-view]').forEach((b) => b.addEventListener('click', () => {
+        calView = b.dataset.view as 'month' | 'week';
+        calAnchor = calPick || calAnchor;
+        renderCal();
+      }));
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -1369,11 +1550,12 @@ const services = booking.services.flatMap((g) =>
       .office .tab[aria-current='page'] { color: var(--forest); border-bottom-color: var(--emerald); }
       .office .tab__count { min-width: 1.4rem; padding: 0.1rem 0.4rem; background: var(--emerald); color: var(--ivory); font-size: 0.72rem; letter-spacing: 0; text-align: center; }
       .office .app:not([data-at='today']) [data-tab='today'],
+      .office .app:not([data-at='calendar']) [data-tab='calendar'],
       .office .app:not([data-at='clients']) [data-tab='clients'],
       .office .app:not([data-at='inquiries']) [data-tab='inquiries'],
       .office .app:not([data-at='money']) [data-tab='money'] { display: none; }
       /* The first section on each tab sits right under the tabs, without a rule */
-      .office #print-block, .office #edit-block, .office #income, .office [data-tab='clients'], .office [data-tab='inquiries'] { border-top: 0; }
+      .office #print-block, .office #edit-block, .office #income, .office [data-tab='clients'], .office [data-tab='inquiries'], .office [data-tab='calendar'] { border-top: 0; }
       .office #print-block:not([hidden]) + #edit-block { padding-top: 0; }
       .office .msg--top:empty { display: none; }
       /* hidden always wins, even over display set by a component class */
@@ -1522,17 +1704,73 @@ const services = booking.services.flatMap((g) =>
       .office .mini--ghost:hover { background: var(--forest); color: var(--ivory); }
       .office .mini:disabled { opacity: 0.5; cursor: wait; }
 
+
+      /* Calendar */
+      .office .cal__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-s); margin-bottom: var(--space-s); }
+      .office .cal__label { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: var(--step-3); line-height: 1.1; margin: 0 auto 0 0; min-width: 9ch; }
+      .office .cal__nav { display: inline-flex; gap: var(--space-3xs); }
+      .office .cal__nav .mini { min-width: 2.75rem; justify-content: center; }
+      .office .cal__key { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin: 0 0 var(--space-s); }
+      .office .cal__key .chip { width: auto; cursor: default; }
+      .office .cal__head { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid var(--forest); font: 600 0.72rem var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--forest-muted); }
+      .office .cal__head span { padding: 0.5rem 0.45rem; }
+      .office .cal__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; border-left: 1px solid rgb(16 47 39 / 0.18); }
+      .office .cal__cell { display: flex; flex-direction: column; gap: 0.25rem; min-height: 7.25rem; padding: 0.3rem; background: var(--paper); border-right: 1px solid rgb(16 47 39 / 0.18); border-bottom: 1px solid rgb(16 47 39 / 0.18); cursor: pointer; min-width: 0; }
+      .office .cal__cell:hover { background: #FBF8F2; }
+      .office .cal__cell.is-out { background: transparent; }
+      .office .cal__cell.is-out .cal__num { color: var(--forest-muted); }
+      .office .cal__cell.is-pick { box-shadow: inset 0 0 0 2px var(--emerald); }
+      .office .cal__num { align-self: flex-start; display: inline-flex; gap: 0.35rem; align-items: center; justify-content: center; min-width: 2rem; min-height: 2rem; padding: 0 0.35rem; background: none; border: 0; font: 600 0.875rem var(--font-body); color: var(--forest); cursor: pointer; }
+      .office .cal__num:focus-visible, .office .chip:focus-visible { outline: 2px solid var(--emerald); outline-offset: 1px; }
+      .office .cal__dow { display: none; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.72rem; color: var(--forest-muted); }
+      .office .cal__cell.is-today .cal__num { background: var(--emerald); color: var(--ivory); }
+      .office .cal__cell.is-today .cal__dow { color: var(--ivory-muted); }
+      .office .cal__chips { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.2rem; min-width: 0; }
+      .office .cal__more { font-size: 0.75rem; font-weight: 600; color: var(--forest-muted); padding-left: 0.35rem; }
+      .office .chip { display: grid; width: 100%; min-width: 0; text-align: left; padding: 0.2rem 0.4rem; font: 500 0.78rem/1.3 var(--font-body); border: 1px solid transparent; cursor: pointer; border-radius: 0; }
+      .office .chip__t, .office .chip__s { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .office .chip__s { font-size: 0.72rem; opacity: 0.85; }
+      .office .chip--session { background: var(--emerald); color: var(--ivory); }
+      .office .chip--session:hover { background: var(--forest); }
+      .office .chip--paid { background: var(--sage-tag); color: var(--forest); }
+      .office .chip--paid:hover { background: var(--sage); }
+      .office .chip--owed { background: var(--gold-lit); color: var(--forest); }
+      .office .chip--owed:hover { background: var(--gold); }
+      .office .chip--due { background: transparent; border-color: var(--gold); color: var(--forest); }
+      .office .chip--due:hover { background: var(--ivory-deep); }
+      .office .chip--late { background: rgb(138 43 30 / 0.08); border-color: var(--alert); color: var(--alert); font-weight: 600; }
+      .office .cal__grid--week .cal__cell { min-height: 16rem; }
+      .office .cal__grid--week .chip { padding-block: 0.35rem; }
+      .office .cal__day { margin-top: var(--space-m); scroll-margin-top: var(--space-m); }
+      .office .cal__day > .block__head { align-items: center; margin-bottom: var(--space-xs); }
+      .office .cal__dayhead { font-family: var(--font-display); font-weight: 500; font-size: var(--step-2); text-transform: none; letter-spacing: 0; margin: 0 0 var(--space-xs); }
+      .office .row.is-focus { background: var(--ivory-deep); padding-inline: var(--space-s); }
+
       @media (max-width: 52rem) {
+        .office .cal__grid--week, .office .cal__head:has(+ .cal__grid--week) { grid-template-columns: 1fr; }
+        .office .cal__head:has(+ .cal__grid--week) { display: none; }
+        .office .cal__grid--week .cal__cell { min-height: 0; flex-direction: row; align-items: flex-start; gap: var(--space-xs); }
+        .office .cal__grid--week .cal__num { min-width: 5rem; justify-content: flex-start; }
+        .office .cal__grid--week .cal__dow { display: inline; }
+        .office .cal__grid--week .cal__chips { flex: 1; }
         .office .book { grid-template-columns: 1fr; }
         .office .names { max-height: 40vh; }
       }
       @media (max-width: 36rem) {
+        .office .cal__grid:not(.cal__grid--week) .cal__cell { min-height: 3.6rem; padding: 0.15rem; align-items: center; }
+        .office .cal__grid:not(.cal__grid--week) .cal__num { align-self: center; }
+        .office .cal__grid:not(.cal__grid--week) .cal__chips { width: 100%; }
+        .office .cal__grid:not(.cal__grid--week) .chip { height: 0.35rem; padding: 0; font-size: 0; border-width: 1px; }
+        .office .cal__grid:not(.cal__grid--week) .chip__t { display: none; }
+        .office .cal__grid:not(.cal__grid--week) .cal__more { font-size: 0.65rem; padding: 0; text-align: center; }
+        .office .cal__head span { padding-inline: 0; text-align: center; letter-spacing: 0.06em; }
+        .office .cal__label { font-size: var(--step-2); }
         .office .bar .logo { height: 1.25rem; }
         .office .bar__inner { gap: var(--space-s); }
         .office .row { grid-template-columns: 1fr; }
         .office .rider { grid-template-columns: 1fr 1fr; }
         .office .rider .f:nth-child(-n+3) { grid-column: 1 / -1; }
-        .office .tab { padding-inline: 0.8rem; letter-spacing: 0.12em; }
+        .office .tab { padding-inline: 0.5rem; letter-spacing: 0.06em; font-size: 0.72rem; }
         .office .item { grid-template-columns: 1fr 1fr; }
         .office .item__service { grid-column: 1 / -1; }
         .office .item__line { grid-column: 1 / -1; }
