@@ -29,6 +29,7 @@ const services = booking.services.flatMap((g) =>
       <div class="wrap bar__inner">
         <Logo variant="name" tone="ivory" alt="EKWINE Media" />
         <span class="bar__title">Office</span>
+        <a class="bar__link" href="#income" id="income-link" hidden>Income</a>
         <button class="bar__out" type="button" id="signout" hidden>Sign out</button>
       </div>
     </header>
@@ -142,6 +143,50 @@ const services = booking.services.flatMap((g) =>
         <h2 class="head" id="paid-title">Paid</h2>
         <ul class="rows" id="paid-list"></ul>
       </section>
+
+      <!-- The year's income, for taxes -->
+      <section class="block income" id="income" aria-labelledby="income-title">
+        <div class="income__head">
+          <h2 class="head" id="income-title">Income</h2>
+          <div class="income__pick">
+            <label for="income-year">Year</label>
+            <select id="income-year"></select>
+            <button class="mini" type="button" id="income-show">Show</button>
+          </div>
+        </div>
+        <p class="hint">Every paid invoice in your Stripe account, by the day it was paid, including cash and check you marked paid. For your accountant: download the spreadsheet, or print this page.</p>
+        <p class="msg" role="status" id="income-msg"></p>
+        <div id="income-body" hidden>
+          <dl class="tiles">
+            <div class="tile tile--lead"><dt>Total earned</dt><dd id="t-total"></dd></div>
+            <div class="tile"><dt>Paid by card</dt><dd id="t-card"></dd></div>
+            <div class="tile"><dt>Cash or check</dt><dd id="t-cash"></dd></div>
+            <div class="tile"><dt>Stripe fees</dt><dd id="t-fees"></dd></div>
+            <div class="tile"><dt>Refunds</dt><dd id="t-refunds"></dd></div>
+          </dl>
+          <p class="hint" id="income-note"></p>
+          <div class="income__tables">
+            <div>
+              <h3 class="sub">By month</h3>
+              <table class="table" id="income-months">
+                <thead><tr><th scope="col">Month</th><th scope="col">Card</th><th scope="col">Cash or check</th><th scope="col">Total</th></tr></thead>
+                <tbody></tbody><tfoot></tfoot>
+              </table>
+            </div>
+            <div>
+              <h3 class="sub">By service</h3>
+              <table class="table" id="income-services">
+                <thead><tr><th scope="col">Service</th><th scope="col">How many</th><th scope="col">Amount</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="income__tools">
+            <button class="btn btn--primary" type="button" id="income-csv">Download spreadsheet</button>
+            <button class="btn btn--ghost" type="button" id="income-print">Print</button>
+          </div>
+        </div>
+      </section>
     </main>
 
     <script>
@@ -171,6 +216,7 @@ const services = booking.services.flatMap((g) =>
         $('signin').hidden = which !== 'signin';
         $('app').hidden = which !== 'app';
         $('signout').hidden = which !== 'app';
+        $('income-link').hidden = which !== 'app';
         if (which === 'signin') $('pw').focus();
       }
 
@@ -292,6 +338,11 @@ const services = booking.services.flatMap((g) =>
         fill('paid-list', paid, 'paid', 'No paid invoices yet.');
         $('clients').replaceChildren(...state.clients.map((c) => el('option', { value: c.name || c.email, textContent: c.email || c.phone || 'paper invoice' })));
         $('send-note').textContent = `The invoice goes out ${state.sendAfter} days after the session date.`;
+        const yearSel = $<HTMLSelectElement>('income-year');
+        if (!yearSel.options.length) {
+          const y = Number(state.today.slice(0, 4));
+          for (let i = 0; i < 6; i++) yearSel.append(el('option', { value: String(y - i), textContent: String(y - i) }));
+        }
       }
 
       async function load() {
@@ -438,6 +489,108 @@ const services = booking.services.flatMap((g) =>
         btn.disabled = false;
       });
 
+      // ── Income for taxes ──
+      type Income = {
+        year: number; timezone: string;
+        totals: { total: number; card: number; cash: number; fees: number; refunds: number; cardGross: number };
+        months: { month: number; card: number; cash: number }[];
+        services: { service: string; qty: number; amount: number }[];
+        payments: { date: string; number: string; client: string; services: string; method: 'card' | 'cash'; amount: number }[];
+      };
+      let income: Income | null = null;
+      const monthName = (m: number) => new Date(Date.UTC(2000, m - 1, 15)).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
+
+      async function showIncome() {
+        const year = $<HTMLSelectElement>('income-year').value;
+        const msg = $('income-msg');
+        msg.textContent = `Adding up ${year}…`;
+        $<HTMLButtonElement>('income-show').disabled = true;
+        try {
+          income = await api(`income?year=${year}`) as Income;
+          renderIncome(income);
+          msg.textContent = '';
+        } catch (e) { msg.textContent = (e as Error).message; }
+        $<HTMLButtonElement>('income-show').disabled = false;
+      }
+
+      function renderIncome(d: Income) {
+        const t = d.totals;
+        $('income-title').textContent = `Income ${d.year}`;
+        $('t-total').textContent = money(t.total);
+        $('t-card').textContent = money(t.card);
+        $('t-cash').textContent = money(t.cash);
+        $('t-fees').textContent = money(t.fees);
+        $('t-refunds').textContent = money(t.refunds);
+        const notes = [`${d.payments.length} paid invoice${d.payments.length === 1 ? '' : 's'} in ${d.year}.`];
+        if (t.cardGross > t.card + 100) notes.push(`Stripe also received ${money(t.cardGross - t.card)} in card payments that weren't invoices (for example, payment links). Those are in Stripe's own reports, not in the tables below.`);
+        if (t.refunds) notes.push('Refunds are shown separately and not taken off the totals.');
+        $('income-note').textContent = notes.join(' ');
+
+        const mBody = $('income-months').querySelector('tbody')!;
+        mBody.replaceChildren(...d.months.map((m) => el('tr', {},
+          el('th', { scope: 'row', textContent: monthName(m.month) }),
+          el('td', { textContent: m.card ? money(m.card) : '–' }),
+          el('td', { textContent: m.cash ? money(m.cash) : '–' }),
+          el('td', { textContent: m.card + m.cash ? money(m.card + m.cash) : '–' }),
+        )));
+        $('income-months').querySelector('tfoot')!.replaceChildren(el('tr', {},
+          el('th', { scope: 'row', textContent: 'Year' }),
+          el('td', { textContent: money(t.card) }), el('td', { textContent: money(t.cash) }), el('td', { textContent: money(t.total) }),
+        ));
+        const sBody = $('income-services').querySelector('tbody')!;
+        sBody.replaceChildren(...(d.services.length
+          ? d.services.map((r) => el('tr', {},
+              el('th', { scope: 'row', textContent: r.service }),
+              el('td', { textContent: r.qty ? String(r.qty) : '' }),
+              el('td', { textContent: money(r.amount) }),
+            ))
+          : [el('tr', {}, el('td', { colSpan: 3, textContent: 'No paid invoices this year yet.' }))]));
+        $('income-body').hidden = false;
+      }
+
+      // Spreadsheet (CSV): every payment, then the totals. Opens in Excel, Numbers or Google Sheets.
+      function csv() {
+        if (!income) return;
+        const cell = (v: string | number) => {
+          let x = String(v);
+          if (/^[=+\-@]/.test(x)) x = `'${x}`; // never treated as a formula
+          return /[",\n]/.test(x) ? `"${x.replace(/"/g, '""')}"` : x;
+        };
+        const dollars = (c: number) => (c / 100).toFixed(2);
+        const rows: (string | number)[][] = [
+          [`EKWINE Media income ${income.year}`],
+          [],
+          ['Date paid', 'Invoice', 'Client', 'Services', 'Paid by', 'Amount (USD)'],
+          ...income.payments.map((p) => [p.date, p.number, p.client, p.services, p.method === 'card' ? 'Card (Stripe)' : 'Cash or check', dollars(p.amount)]),
+          [],
+          ['Totals'],
+          ['Paid by card', '', '', '', '', dollars(income.totals.card)],
+          ['Cash or check', '', '', '', '', dollars(income.totals.cash)],
+          ['Total earned', '', '', '', '', dollars(income.totals.total)],
+          ['Stripe fees', '', '', '', '', dollars(income.totals.fees)],
+          ['Refunds', '', '', '', '', dollars(income.totals.refunds)],
+          [],
+          ['By month', 'Card', 'Cash or check', 'Total'],
+          ...income.months.map((m) => [monthName(m.month), dollars(m.card), dollars(m.cash), dollars(m.card + m.cash)]),
+          [],
+          ['By service', 'How many', 'Amount'],
+          ...income.services.map((r) => [r.service, r.qty || '', dollars(r.amount)]),
+        ];
+        const blob = new Blob(['\ufeff' + rows.map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+        const a = el('a', { href: URL.createObjectURL(blob), download: `ekwine-media-income-${income.year}.csv` });
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+
+      $('income-show').addEventListener('click', showIncome);
+      $('income-year').addEventListener('change', () => { if (!$('income-body').hidden) showIncome(); });
+      $('income-csv').addEventListener('click', csv);
+      $('income-print').addEventListener('click', () => {
+        document.body.classList.add('print-income');
+        window.print();
+        document.body.classList.remove('print-income');
+      });
+
       // ── Sign in / out ──
       $('signin-form').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -467,6 +620,10 @@ const services = booking.services.flatMap((g) =>
       .office .bar__title { font-family: var(--font-display); font-style: italic; font-size: 1.25rem; color: var(--ivory); }
       .office .bar__out { margin-left: auto; flex-shrink: 0; white-space: nowrap; min-height: 2.75rem; background: none; border: 0; color: var(--ivory); font: 600 0.75rem var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
 
+      .office .bar__link { margin-left: auto; color: var(--ivory); font: 600 0.75rem var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; padding: 0.8rem 0; }
+      .office .bar__link:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+      .office .bar__link:not([hidden]) + .bar__out { margin-left: var(--space-m); }
+
       .office .head { font-family: var(--font-display); font-style: italic; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: var(--step-3); line-height: 1.12; margin: 0 0 var(--space-s); }
       .office .signin { padding-block: var(--space-2xl); max-width: 28rem; }
       .office .signin__form { display: grid; gap: var(--space-xs); }
@@ -490,6 +647,35 @@ const services = booking.services.flatMap((g) =>
       .office input:focus-visible, .office textarea:focus-visible { outline: 2px solid var(--emerald); outline-offset: 1px; }
       .office .radio { display: inline-flex; gap: 0.5rem; align-items: center; margin-right: var(--space-m); font-weight: 500; }
       .office .radio input { width: auto; min-height: 0; accent-color: var(--emerald); }
+
+      /* Income */
+      .office .income__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-s); }
+      .office .income__pick { display: flex; align-items: center; gap: var(--space-2xs); }
+      .office .income__pick select { font: inherit; color: var(--forest); background: var(--paper); border: 1px solid var(--forest-muted); border-radius: 0; min-height: 2.5rem; padding: 0 0.6rem; }
+      .office .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1px; background: rgb(16 47 39 / 0.18); border: 1px solid rgb(16 47 39 / 0.18); margin: var(--space-m) 0 var(--space-s); }
+      .office .tile { background: var(--ivory); padding: var(--space-s) var(--space-m); }
+      .office .tile--lead { background: var(--forest); color: var(--ivory); }
+      .office .tile dt { font-size: 0.875rem; color: var(--forest-muted); }
+      .office .tile--lead dt { color: var(--ivory-muted); }
+      .office .tile dd { margin: 0.2rem 0 0; font-family: var(--font-display); font-size: 1.6rem; font-variant-numeric: tabular-nums; }
+      .office .income__tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--space-l); margin-top: var(--space-m); }
+      .office .sub { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 var(--space-xs); }
+      .office .table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+      .office .table th, .office .table td { text-align: right; padding: 0.5rem 0.4rem; border-bottom: 1px solid rgb(16 47 39 / 0.14); font-weight: 400; }
+      .office .table th:first-child { text-align: left; }
+      .office .table thead th { font-size: 0.8125rem; color: var(--forest-muted); font-weight: 600; border-bottom-color: var(--forest); }
+      .office .table tfoot th, .office .table tfoot td { font-weight: 700; border-top: 1px solid var(--forest); border-bottom: 0; }
+      .office .income__tools { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-l); }
+
+      /* Print: only the income section */
+      @media print {
+        body.print-income .bar, body.print-income .app > :not(#income), body.print-income .income__pick,
+        body.print-income .income__tools, body.print-income #income > .hint { display: none !important; }
+        body.print-income .app { padding: 0; }
+        body.print-income .income { border: 0; }
+        body.print-income .tile, body.print-income .tile--lead { background: #fff !important; color: #102F27; } body.print-income .tile--lead { border: 2px solid #102F27; }
+        body.print-income .tile--lead dt { color: inherit; }
+      }
 
       /* Services: service, how many, price each */
       .office .items { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-s); }

@@ -57,6 +57,8 @@ export default handle(async (req, { params }) => {
       // Cash or check: finalize if needed (without emailing), then record it as paid outside Stripe
       const open = inv.status === 'draft' ? await s.invoices.finalizeInvoice(id, { auto_advance: false }) : inv;
       if (open.status !== 'open') throw new HttpError(409, `This invoice is ${open.status}.`);
+      // Tagged so the income summary counts it as cash or check
+      await s.invoices.update(id, { metadata: { paid_by: 'cash_check' } });
       await s.invoices.pay(id, { paid_out_of_band: true });
       break;
     }

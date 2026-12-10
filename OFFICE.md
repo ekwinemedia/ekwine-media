@@ -30,3 +30,14 @@ Client details are kept in your Stripe account, not in the website files.
 - **Waiting for payment:** card payments move to **Paid** on their own. For cash or check, press **Paid: cash or check**.
 
 Everything also shows in Stripe under **Invoices**, so you can always check or change things there.
+
+## Income for taxes
+
+At the bottom of the Office page (or **Income** in the top bar), pick a year and press **Show**. You'll see:
+
+- **Total earned**, split into **paid by card** and **cash or check**, plus **Stripe fees** and **refunds**
+- a **month-by-month** table and a **by-service** table
+
+**Download spreadsheet** saves a file your accountant can open in Excel, Numbers or Google Sheets. It lists every payment (date, invoice, client, services, how it was paid, amount), then the totals. **Print** prints just the summary.
+
+It counts every paid invoice in your Stripe account, including ones made before the Office page, by the day it was paid. Cash and check only count if the invoice was marked paid, so press **Paid: cash or check** when you're paid. Card payments that weren't invoices (such as Stripe payment links) aren't in the tables; the page tells you if there are any, and Stripe's own reports have them.
