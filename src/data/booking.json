@@ -13,17 +13,17 @@
         {
           "name": "Sale horse photos",
           "note": "Conformation, under saddle and details",
-          "price": "From $—"
+          "price": "From $200"
         },
         {
           "name": "Barn & brand photography",
           "note": "Facilities, people and products",
-          "price": "From $—"
+          "price": "From $200"
         },
         {
           "name": "Horse show coverage",
           "note": "Riders buy photos from the show gallery",
-          "price": "Per show"
+          "price": "starting at $150"
         }
       ]
     },
@@ -32,18 +32,18 @@
       "items": [
         {
           "name": "Sale horse video",
-          "note": "Flatwork, jumping and conformation",
-          "price": "From $—"
+          "note": "weanling, yearling, in hand, driving, etc.",
+          "price": "starting at $80"
         },
         {
           "name": "Show reel or highlight film",
-          "note": "Your season or a single show",
-          "price": "From $—"
+          "note": "event highlights, farm highlights, or horse marketing",
+          "price": "starting at $150 per reel"
         },
         {
           "name": "Barn or brand film",
           "note": "A short film for your website and social",
-          "price": "From $—"
+          "price": "From $150"
         }
       ]
     },
@@ -52,23 +52,23 @@
       "items": [
         {
           "name": "Logo & identity",
-          "note": "Marks, colors and type for your barn or brand",
-          "price": "From $—"
+          "note": "make a lasting impression",
+          "price": "starting at $500"
         },
         {
           "name": "Barn branding suite",
           "note": "Signage, stall cards, stationery",
-          "price": "From $—"
+          "price": "Starting at $300"
         },
         {
-          "name": "Show program ad",
+          "name": "Custom Ad Design",
           "note": "Print-ready, built from your photos",
-          "price": "From $—"
+          "price": "Starting at $150"
         },
         {
           "name": "Merch & apparel",
           "note": "Designs for shirts, saddle pads and more",
-          "price": "From $—"
+          "price": "From $100 - up"
         }
       ]
     }
@@ -80,20 +80,12 @@
       "text": "Send the form or call. Tell me what you have in mind and when."
     },
     {
-      "title": "Proposal & Contract",
-      "text": "I send a tailored proposal. You approve it and sign the contract online."
-    },
-    {
-      "title": "Deposit",
-      "text": "A deposit holds your date. Payment happens in the secure client portal, never on this site."
+      "title": "Confirm your Date and Request",
+      "text": "I'll follow up with pricing and available dates. Once we agree on the details, your session is on my calendar."
     },
     {
       "title": "Session or Show",
       "text": "We shoot at your barn, on location or ringside."
-    },
-    {
-      "title": "Gallery Delivery",
-      "text": "Your edited photos, films or design files arrive in a private online gallery."
     }
   ],
   "form": {
@@ -102,21 +94,19 @@
       "Sale horse photos or video",
       "Videography",
       "Design",
-      "Horse show coverage",
+      "Other coverage",
       "Not sure yet"
     ],
     "budgets": [
-      "Under $500",
-      "$500 – $1,000",
-      "$1,000 – $2,500",
-      "$2,500 +",
+      "Under $100",
+      "Over $100",
       "Not sure yet"
     ],
     "found": [
       "Instagram",
       "Facebook",
       "Google search",
-      "At a horse show",
+      "At a horse show/ Event",
       "A friend or trainer",
       "Other"
     ]
@@ -124,23 +114,23 @@
   "faq": [
     {
       "q": "Do you come to my barn?",
-      "a": "Yes. Sessions happen at your barn, on location or ringside at a show. [Say how far you travel and whether a travel fee applies.]"
+      "a": "Yes! Sessions can happen at your barn, on location, or ringside at an event. Any travel fees will be included in your quote."
     },
     {
       "q": "How do I book and pay?",
-      "a": "Send the inquiry form or call. I'll reply with a tailored proposal and an online contract, and a deposit holds your date. Payment happens in a secure client portal, never on this website."
+      "a": "Send the inquiry form or call. Once your session has been booked, an invoice will be sent via email (or though mail)."
     },
     {
       "q": "When will I receive my photos or film?",
-      "a": "Everything arrives in a private online gallery. Your proposal gives the delivery date for your session. See [Client Galleries](/galleries) for how galleries work."
+      "a": "Everything arrives in a private online gallery. Depending on your needs, we will agree on a set delivery date."
     },
     {
-      "q": "How do I buy photos from a horse show?",
-      "a": "Go to [Events](/events), find your show and choose View & Purchase Photos to order prints and downloads from the show gallery. If the photos aren't up yet, leave your email on the show's page and you'll hear when they're live."
+      "q": "How do I buy photos?",
+      "a": "Go to [Events](/events), find your desired event and choose View & Purchase Photos to order prints and downloads from the show gallery. If the photos aren't up yet, leave your email on the show's page and you'll hear when they're live."
     },
     {
-      "q": "Can I use my photos in a sale ad or for my business?",
-      "a": "Sharing on your personal social media, with credit, is included. Sale listings, advertising and other business use need permission first. Just ask before posting; most requests are simple to arrange. See [Image Use & Copyright](/legal/image-use)."
+      "q": "Can I use my photos in a digital or printed ad?",
+      "a": "Yes, if you've bought the high-resolution digital download. Buying it gives you unlimited use, so you can use the photo in sale ads, websites, social media and print. Photos you haven't purchased, including watermarked previews and screenshots, can't be used in any ad or publication.See [Image Use & Copyright](/legal/image-use)."
     }
   ]
 }

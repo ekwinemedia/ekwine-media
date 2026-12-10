@@ -16,6 +16,7 @@ const schedulerEmbed = b.schedulerEmbed.trim();
 const upcoming = sortForHome(
   (await getCollection('events')).filter((e) => statusOf(e) !== 'past'),
 ).slice(0, 4);
+const hasCases = (await getCollection('cases')).length > 0;
 const f = booking.form;
 // Each service group links to its portfolio section
 const workHref: Record<string, string> = { Photography: '/portfolio/photography', Videography: '/portfolio/videography', Design: '/portfolio/design' };
@@ -145,7 +146,7 @@ const workHref: Record<string, string> = { Photography: '/portfolio/photography'
           </div>
         ))}
       </div>
-      <p class="prizes__note">{booking.servicesNote} Whole projects, start to finish, are in the <a href="/portfolio/#case-studies">case studies</a>.</p>
+      <p class="prizes__note">{booking.servicesNote}{hasCases && <> Whole projects, start to finish, are in the <a href="/portfolio/#case-studies">case studies</a>.</>}</p>
     </div>
   </section>
 

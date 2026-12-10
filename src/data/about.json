@@ -4,23 +4,13 @@
   "portraitLabel": "Your portrait, with your horse",
   "portraitCaption": "Caption: you and your horse, where and when (replace with your own).",
   "story": [
-    "My name is [your name]: the rider, photographer, filmmaker and designer behind EKWINE Media. I grew up around horses, and I still ride, so I know the moments that matter: the ear flick before a fence, the quiet at the in-gate, the way a good horse carries itself on the walk back to the barn.",
-    "[How EKWINE Media started, and why photo, film and design live under one roof. A sentence or two about the barns, riders and brands you work with, and what you love about the work.]",
-    "[A closing line in your own voice, and an invitation to get in touch.]"
+    "\tHorses have been a part of my life for as long as I can remember. With over 14 years of riding experience, the equestrian world has shaped who I am and continues to inspire me every day. From long days at the barn to unforgettable moments in and out of the saddle, I've developed a deep appreciation for the unique bond between horse and rider.\n\n\tMy passion for photography began over a decade ago when I started borrowing my dad’s camera and capturing everything I saw. As the years passed, I knew I wanted to combine my love for horses and photography.\n\n\tI recently graduated from Miami University with a degree in Strategic Communication and Digital Marketing. My time there broadened my passion for photography and horses into the fields of strategic marketing and purposeful branding.\n\n\tToday, I’m fortunate to bring all of these passions together through my work. Whether I’m photographing horses, riders, families, couples, or graduates, my mission is to create timeless, eye-catching photos, videos, and designs that reflect your unique vision."
   ],
   "approach": [
     {
-      "title": "I know horses",
-      "text": "Years in the saddle mean I read a horse's mood, keep sessions calm, and time the shutter for the moment you'd choose."
-    },
-    {
       "title": "One eye, three crafts",
       "text": "Photography, film and design from one studio, so your barn or brand looks like itself everywhere it appears."
-    },
-    {
-      "title": "Edited like editorial",
-      "text": "Every image is finished by hand with an artistic, editorial eye, never batch-processed show-photo output."
     }
   ],
-  "draftNote": "Draft: replace this story with your own words."
+  "draftNote": ""
 }

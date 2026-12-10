@@ -1,7 +1,7 @@
 {
-  "scriptWord": "Collected",
-  "title": "The shop",
-  "intro": "Prints, phone wallpapers, barn design kits and a few things to wear, all made from my work.",
+  "scriptWord": "The Shop",
+  "title": "EKWINE Essentials",
+  "intro": "Prints, decor, apparel, and more , all made from my work!",
   "openerPhoto": "craft-shop",
   "collections": [
     {
@@ -18,13 +18,19 @@
     },
     {
       "name": "Apparel",
-      "deck": "Embroidered with the EKWINE horse."
+      "deck": "Support EKWINE Media with logo merch!"
+    },
+    {
+      "name": "Apparel",
+      "deck": "a wide range of clothing tailored to horse lovers"
     }
   ],
   "notes": [
     {
       "title": "Checkout",
-      "text": "Checkout is handled securely by Shopify. No card details are entered on this site."
+      "text": "Checkout is handled securely by Shopify. No card details are entered on this site.",
+      "linkLabel": "",
+      "href": ""
     },
     {
       "title": "Looking for show photos?",

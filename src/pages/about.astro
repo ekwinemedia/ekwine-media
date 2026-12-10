@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Placeholder from '../components/Placeholder.astro';
@@ -7,6 +8,10 @@ import BookBand from '../components/BookBand.astro';
 import Icon from '../components/Icon.astro';
 import a from '../data/about.json';
 import { site } from '../config/site';
+import { statusOf } from '../lib/events';
+
+// "Where I'll be next" points at the booking page's show list, which only shows when there are upcoming shows
+const hasUpcoming = (await getCollection('events')).some((e) => statusOf(e) !== 'past');
 ---
 <Base
   share="feature"
@@ -54,7 +59,7 @@ import { site } from '../config/site';
       <ul class="area__list">
         {site.serviceArea.map((x) => <li>{x}</li>)}
       </ul>
-      <a class="link-arrow" href="/booking#where-title">Where I'll be next <Icon name="arrow" size={16} /></a>
+      <a class="link-arrow" href={hasUpcoming ? '/booking#where-title' : '/events'}>Where I'll be next <Icon name="arrow" size={16} /></a>
     </div>
   </section>
 
