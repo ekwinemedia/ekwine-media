@@ -11,6 +11,7 @@ This policy explains how EK White Photo Design LLC, doing business as EKWINE Med
 ## What I collect
 
 **What you send me.** When you fill in a form on this site, I receive what you type:
+
 - the inquiry form: your name, email, phone number, and the details of your session or project
 - the "Notify me" and sign-up forms: your email address, and the show or product you asked about
 
@@ -33,17 +34,13 @@ Some of the work is done by other companies, each with its own privacy policy:
 - **Netlify** hosts this site and receives the forms you send.
 - **Pixieset** runs the client and show galleries, print orders, and [if you use Studio Manager: contracts, invoices and session booking].
 - **Shopify** runs checkout for the shop. Your payment and shipping details go to Shopify, not to this site.
-- **[Your email provider, e.g. Flodesk or MailerLite]** sends the sign-up emails.
-- **YouTube or Vimeo** play portfolio films, only after you press play.
-- [**Google Analytics**, if used.]
-
-## Photos of riders and horses
-
-Horse show photos appear in public galleries so riders and families can find them. If you'd like a photo of you, your child or your horse taken out of a public gallery, email ella@ekwinemedia.com with the show and photo number. Requests for junior riders are handled first.
+- **Zoho** sends the sign-up emails.
+- **YouTube** plays portfolio films, only after you press play.
+- **Google Analytics** helps me improve user experiences 
 
 ## How long I keep it
 
-I keep inquiries and client records for as long as needed to provide the service and meet tax and business record requirements, [e.g. seven years]. You can leave the email list at any time.
+I keep inquiries and client records for as long as needed to provide the service and meet tax and business record requirements. You can leave the email list at any time.
 
 ## Your choices
 
