@@ -54,10 +54,11 @@ const services = booking.services.flatMap((g) =>
         <ul class="rows" id="print-list"></ul>
       </section>
 
-      <section class="block" aria-labelledby="add-title">
+      <section class="block" aria-labelledby="add-title" id="add-block">
         <h2 class="head" id="add-title">Add a session</h2>
         <form id="add-form" class="sheet add">
-          <fieldset>
+          <p class="editing" id="editing" hidden></p>
+          <fieldset class="client-fields">
             <legend>Client</legend>
             <div class="grid">
               <div class="f f--wide">
@@ -91,14 +92,26 @@ const services = booking.services.flatMap((g) =>
             <label class="radio"><input type="radio" name="delivery" value="paper" /> Paper copy (I'll print it)</label>
           </fieldset>
           <fieldset>
+            <legend>Services</legend>
+            <datalist id="services">{services.map((s) => <option value={s.name} data-price={s.price} />)}</datalist>
+            <ol class="items" id="items"></ol>
+            <template id="item-tpl">
+              <li class="item">
+                <div class="f item__service"><label>Service</label><input class="i-service" list="services" required autocomplete="off" /></div>
+                <div class="f item__qty"><label>How many</label><input class="i-qty" type="number" min="1" max="999" step="1" value="1" inputmode="numeric" required /></div>
+                <div class="f item__price"><label>Price each ($)</label><input class="i-price" type="number" min="0" step="0.01" inputmode="decimal" required /></div>
+                <p class="item__line" aria-live="polite"></p>
+                <button class="item__remove" type="button">Remove</button>
+              </li>
+            </template>
+            <div class="items__foot">
+              <button class="mini mini--ghost" type="button" id="add-item">+ Add another service</button>
+              <p class="items__total">Total <strong id="total">$0.00</strong></p>
+            </div>
+          </fieldset>
+          <fieldset>
             <legend>Session</legend>
             <div class="grid">
-              <div class="f f--wide">
-                <label for="service">Service</label>
-                <input id="service" name="service" list="services" required autocomplete="off" />
-                <datalist id="services">{services.map((s) => <option value={s.name} data-price={s.price} />)}</datalist>
-              </div>
-              <div class="f"><label for="price">Price ($)</label><input id="price" name="price" type="number" min="1" step="0.01" inputmode="decimal" required /></div>
               <div class="f"><label for="date">Date</label><input id="date" name="date" type="date" required /></div>
               <div class="f"><label for="time">Start time <span class="opt">(optional)</span></label><input id="time" name="time" type="time" /></div>
               <div class="f f--wide"><label for="location">Where <span class="opt">(optional)</span></label><input id="location" name="location" autocomplete="off" /></div>
@@ -107,7 +120,8 @@ const services = booking.services.flatMap((g) =>
           </fieldset>
           <p class="msg" role="alert" id="add-msg"></p>
           <div class="add__go">
-            <button class="btn btn--primary" type="submit">Add session</button>
+            <button class="btn btn--primary" type="submit" id="add-go">Add session</button>
+            <button class="btn btn--ghost" type="button" id="edit-cancel" hidden>Cancel</button>
             <p class="hint" id="send-note"></p>
           </div>
         </form>
@@ -115,7 +129,7 @@ const services = booking.services.flatMap((g) =>
 
       <section class="block" aria-labelledby="up-title">
         <h2 class="head" id="up-title">Coming up</h2>
-        <p class="hint">Invoices not sent yet. You can still change the price until the morning it goes out.</p>
+        <p class="hint">Invoices not sent yet. You can still edit them until the morning the invoice goes out.</p>
         <ul class="rows" id="up-list"></ul>
       </section>
 
@@ -133,10 +147,11 @@ const services = booking.services.flatMap((g) =>
     <script>
       type Row = {
         id: string; number: string | null; status: string; client: string; email: string; phone: string;
-        service: string; location: string; notes: string; date: string; time: string; sendOn: string;
+        service: string; items: Item[]; location: string; notes: string; date: string; time: string; sendOn: string;
         delivery: 'email' | 'paper'; printed: boolean; total: number; due: number; currency: string;
         pdf: string | null; link: string | null;
       };
+      type Item = { service: string; qty: number; unit: number };
       type Client = { id: string; name: string; email: string; phone: string; paper: boolean };
 
       const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -184,7 +199,9 @@ const services = booking.services.flatMap((g) =>
           const next = new Date(`${r.date}T12:00:00Z`); next.setUTCDate(next.getUTCDate() + 1);
           dates = `${d}/${next.toISOString().slice(0, 10).replaceAll('-', '')}`;
         }
-        const details = [`${r.service}, ${money(r.total)}`, r.phone && `Phone: ${r.phone}`, r.email && `Email: ${r.email}`, r.notes].filter(Boolean).join('\n');
+        const lines = (r.items?.length ? r.items : [{ service: r.service, qty: 1, unit: r.total }])
+          .map((i) => `${i.service}${i.qty > 1 ? ` × ${i.qty}` : ''}: ${money(i.qty * i.unit)}`);
+        const details = [...lines, `Total: ${money(r.total)}`, r.phone && `Phone: ${r.phone}`, r.email && `Email: ${r.email}`, r.notes].filter(Boolean).join('\n');
         const q = new URLSearchParams({ action: 'TEMPLATE', text: `${r.service}: ${r.client}`, dates, details, location: r.location, ctz: state?.timezone ?? 'America/New_York' });
         return `https://calendar.google.com/calendar/render?${q}`;
       }
@@ -212,7 +229,7 @@ const services = booking.services.flatMap((g) =>
         if (kind === 'up') {
           tools.append(
             el('a', { class: 'mini mini--ghost', href: calendarLink(r), target: '_blank', rel: 'noopener', textContent: 'Add to Google Calendar' }),
-            changePrice(r),
+            editButton(r),
             action(r.delivery === 'paper' ? 'Ready to print now' : 'Send now', 'send', r, { ghost: true, confirm: r.delivery === 'paper' ? undefined : `Email the invoice to ${r.email} now?` }),
             action('Paid already', 'paid', r, { ghost: true, confirm: `Record ${money(r.total)} from ${r.client} as paid in cash or check? No invoice will be emailed.` }),
             action('Remove', 'remove', r, { ghost: true, confirm: `Remove ${r.client}'s ${nice(r.date)} session? Nothing has been sent yet.` }),
@@ -250,15 +267,9 @@ const services = booking.services.flatMap((g) =>
         );
       }
 
-      function changePrice(r: Row) {
-        const b = el('button', { type: 'button', class: 'mini mini--ghost', textContent: 'Change price' });
-        b.addEventListener('click', async () => {
-          const v = prompt(`New price for ${r.client}'s ${r.service}, in dollars:`, String(r.total / 100));
-          if (v === null) return;
-          b.disabled = true;
-          try { await api(`sessions/${r.id}`, { action: 'change', price: Number(v.replace(/[$,]/g, '')) }); await load(); }
-          catch (e) { say((e as Error).message, true); b.disabled = false; }
-        });
+      function editButton(r: Row) {
+        const b = el('button', { type: 'button', class: 'mini mini--ghost', textContent: 'Edit' });
+        b.addEventListener('click', () => startEdit(r));
         return b;
       }
 
@@ -314,24 +325,111 @@ const services = booking.services.flatMap((g) =>
       nameIn.addEventListener('input', syncClient);
       emailIn.addEventListener('input', syncClient);
 
-      $<HTMLInputElement>('service').addEventListener('input', (e) => {
-        const v = (e.target as HTMLInputElement).value;
-        const opt = [...$('services').querySelectorAll('option')].find((o) => o.value === v);
-        const price = $<HTMLInputElement>('price');
-        if (opt?.dataset.price && !price.value) price.value = opt.dataset.price;
-      });
+      // ── Services: one row each, with how many and price each ──
+      const itemsList = $('items');
+      let itemNo = 0;
+      function addItemRow(item?: Item) {
+        const li = ($<HTMLTemplateElement>('item-tpl').content.firstElementChild as HTMLElement).cloneNode(true) as HTMLElement;
+        const n = ++itemNo;
+        li.querySelectorAll('input').forEach((input) => {
+          input.id = `${input.className}-${n}`;
+          (input.previousElementSibling as HTMLLabelElement).htmlFor = input.id;
+        });
+        const svc = li.querySelector('.i-service') as HTMLInputElement;
+        const qty = li.querySelector('.i-qty') as HTMLInputElement;
+        const price = li.querySelector('.i-price') as HTMLInputElement;
+        if (item) { svc.value = item.service; qty.value = String(item.qty); price.value = String(item.unit / 100); }
+        // Picking a service fills its starting price from Services & Booking
+        svc.addEventListener('input', () => {
+          const opt = [...$('services').querySelectorAll('option')].find((o) => o.value === svc.value);
+          if (opt?.dataset.price && !price.value) price.value = opt.dataset.price;
+          updateTotal();
+        });
+        qty.addEventListener('input', updateTotal);
+        price.addEventListener('input', updateTotal);
+        (li.querySelector('.item__remove') as HTMLButtonElement).addEventListener('click', () => {
+          li.remove();
+          if (!itemsList.children.length) addItemRow();
+          updateTotal();
+          (itemsList.querySelector('.i-service') as HTMLInputElement)?.focus();
+        });
+        itemsList.append(li);
+        updateTotal();
+        return svc;
+      }
+      function readItems(): Item[] {
+        return [...itemsList.querySelectorAll<HTMLElement>('.item')].map((li) => ({
+          service: (li.querySelector('.i-service') as HTMLInputElement).value.trim(),
+          qty: Number((li.querySelector('.i-qty') as HTMLInputElement).value) || 0,
+          unit: Math.round(Number((li.querySelector('.i-price') as HTMLInputElement).value) * 100) || 0,
+        }));
+      }
+      function updateTotal() {
+        const items = readItems();
+        itemsList.querySelectorAll<HTMLElement>('.item').forEach((li, i) => {
+          const it = items[i];
+          (li.querySelector('.item__line') as HTMLElement).textContent = it.qty > 1 && it.unit ? `= ${money(it.qty * it.unit)}` : '';
+          (li.querySelector('.item__remove') as HTMLElement).hidden = items.length < 2;
+        });
+        $('total').textContent = money(items.reduce((a, i) => a + i.qty * i.unit, 0));
+      }
+      $('add-item').addEventListener('click', () => addItemRow().focus());
+
+      // ── Editing a session that hasn't gone out yet ──
+      let editing: Row | null = null;
+      function startEdit(r: Row) {
+        editing = r;
+        form.classList.add('is-editing');
+        nameIn.required = false; // the client can't change while editing, and their field is hidden
+        $('editing').hidden = false;
+        $('editing').textContent = `Editing ${r.client}'s session on ${nice(r.date)}`;
+        $('add-title').textContent = 'Edit a session';
+        itemsList.replaceChildren();
+        (r.items?.length ? r.items : [{ service: r.service, qty: 1, unit: r.total }]).forEach((i) => addItemRow(i));
+        $<HTMLInputElement>('date').value = r.date;
+        $<HTMLInputElement>('time').value = r.time;
+        $<HTMLInputElement>('location').value = r.location;
+        $<HTMLTextAreaElement>('notes').value = r.notes;
+        $('add-go').textContent = 'Save changes';
+        $('edit-cancel').hidden = false;
+        $('add-block').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      function resetForm() {
+        editing = null;
+        form.reset();
+        form.classList.remove('is-editing');
+        nameIn.required = true;
+        $('editing').hidden = true;
+        $('add-title').textContent = 'Add a session';
+        $('add-go').textContent = 'Add session';
+        $('edit-cancel').hidden = true;
+        $('add-msg').textContent = '';
+        itemsList.replaceChildren();
+        addItemRow();
+        syncClient();
+      }
+      $('edit-cancel').addEventListener('click', resetForm);
+      addItemRow();
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const msg = $('add-msg');
         msg.textContent = '';
         const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
-        const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+        const items = readItems().map((i) => ({ service: i.service, qty: i.qty, price: i.unit / 100 }));
+        const btn = $<HTMLButtonElement>('add-go');
         btn.disabled = true;
         try {
-          const { session } = await api('sessions', { ...data, clientId: picked?.id, delivery: form.classList.contains('is-paper') ? 'paper' : data.delivery });
-          form.reset();
-          syncClient();
+          if (editing) {
+            const { session } = await api(`sessions/${editing.id}`, { action: 'change', items, date: data.date, time: data.time, location: data.location, notes: data.notes });
+            resetForm();
+            await load();
+            say(`Saved ${session.client}'s session. If you changed the date or time, update it in Google Calendar too.`);
+            btn.disabled = false;
+            return;
+          }
+          const { session } = await api('sessions', { ...data, items, clientId: picked?.id, delivery: form.classList.contains('is-paper') ? 'paper' : data.delivery });
+          resetForm();
           await load();
           say(`Added ${session.client}'s session. Add it to your calendar:`);
           $('status').append(' ', el('a', { href: calendarLink(session), target: '_blank', rel: 'noopener', textContent: 'Add to Google Calendar' }));
@@ -393,6 +491,20 @@ const services = booking.services.flatMap((g) =>
       .office .radio { display: inline-flex; gap: 0.5rem; align-items: center; margin-right: var(--space-m); font-weight: 500; }
       .office .radio input { width: auto; min-height: 0; accent-color: var(--emerald); }
 
+      /* Services: service, how many, price each */
+      .office .items { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-s); }
+      .office .item { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem 9rem auto; gap: var(--space-2xs) var(--space-s); align-items: end; padding-bottom: var(--space-s); border-bottom: 1px solid rgb(16 47 39 / 0.12); }
+      .office .item__line { grid-column: 1 / 4; margin: 0; font-size: 0.875rem; color: var(--forest-muted); }
+      .office .item__line:empty { display: none; }
+      .office .item__remove { grid-column: 4; grid-row: 1; align-self: end; min-height: 2.9rem; background: none; border: 0; color: var(--forest-muted); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; font: inherit; font-size: 0.875rem; }
+      .office .item__remove:hover { color: var(--alert); }
+      .office .items__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-s); margin-top: var(--space-s); }
+      .office .items__total { margin: 0; font-size: 1.05rem; }
+      .office .items__total strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; margin-left: 0.4em; }
+      /* Editing: the client is fixed, so their fields step aside */
+      .office .editing { margin: 0 0 var(--space-m); padding: var(--space-xs) var(--space-s); background: var(--ivory-deep); border-left: 3px solid var(--emerald); font-weight: 600; }
+      .office .add.is-editing .client-fields, .office .add.is-editing .send-choice { display: none; }
+
       /* Returning clients: their details are already in Stripe */
       .office .add.is-returning .new-only { display: none; }
       /* Address only matters on paper invoices */
@@ -428,6 +540,10 @@ const services = booking.services.flatMap((g) =>
         .office .bar .logo { height: 1.25rem; }
         .office .bar__inner { gap: var(--space-s); }
         .office .row { grid-template-columns: 1fr; }
+        .office .item { grid-template-columns: 1fr 1fr; }
+        .office .item__service { grid-column: 1 / -1; }
+        .office .item__line { grid-column: 1 / -1; }
+        .office .item__remove { grid-column: 1 / -1; grid-row: auto; justify-self: start; min-height: 2.25rem; padding: 0; }
         .office .row__side { text-align: left; }
       }
     </style>

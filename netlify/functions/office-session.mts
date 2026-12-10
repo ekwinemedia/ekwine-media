@@ -1,13 +1,14 @@
 /**
  * POST /api/office/sessions/:id  { action, ...changes }
- *   change   update the price, service, date or notes (before it is sent)
+ *   change   update the services, date, place or notes (before it is sent)
  *   send     send it now instead of waiting
  *   printed  tick off a paper invoice as printed and handed over
  *   paid     record a cash or check payment
  *   remove   delete a session not yet sent, or void a sent invoice
  */
 import {
-  HttpError, SEND_AFTER_DAYS, addDays, handle, isDate, isSession, json, requireSignIn, sendSession, stripe, toRow,
+  HttpError, SEND_AFTER_DAYS, addDays, addItems, handle, isDate, isSession, json, longDate, parseItems, requireSignIn,
+  sendSession, stripe, summary, toRow,
 } from '../lib/office.mts';
 
 export default handle(async (req, { params }) => {
@@ -25,19 +26,24 @@ export default handle(async (req, { params }) => {
     case 'change': {
       if (inv.status !== 'draft') throw new HttpError(409, 'This invoice has already gone out. Void it and add the session again to change it.');
       const meta: Record<string, string> = {};
-      if (typeof b.service === 'string' && b.service.trim()) meta.service = b.service.trim().slice(0, 120);
       if (typeof b.notes === 'string') meta.notes = b.notes.trim().slice(0, 450);
       if (typeof b.location === 'string') meta.location = b.location.trim().slice(0, 200);
       if (isDate(b.date)) { meta.session_date = b.date; meta.send_on = addDays(b.date, SEND_AFTER_DAYS); }
       if (typeof b.time === 'string' && /^(\d{2}:\d{2})?$/.test(b.time)) meta.session_time = b.time;
-      await s.invoices.update(id, { metadata: meta });
-      if (b.price !== undefined) {
-        const cents = Math.round(Number(b.price) * 100);
-        if (!Number.isFinite(cents) || cents < 100) throw new HttpError(400, 'The price must be at least $1.');
-        const itemId = inv.lines.data[0]?.parent?.invoice_item_details?.invoice_item;
-        if (!itemId) throw new HttpError(409, 'Could not find the line to change. Edit it in Stripe instead.');
-        await s.invoiceItems.update(itemId, { amount: cents });
+      if (b.items !== undefined) {
+        // Replace the services: remove the old lines, add the new ones
+        const items = parseItems(b.items);
+        for (const line of inv.lines.data) {
+          const itemId = line.parent?.invoice_item_details?.invoice_item;
+          if (itemId) await s.invoiceItems.del(itemId);
+        }
+        const customerId = typeof inv.customer === 'string' ? inv.customer : inv.customer!.id;
+        await addItems(customerId, id, items);
+        meta.service = summary(items);
       }
+      const date = meta.session_date ?? inv.metadata!.session_date!;
+      const where = meta.location ?? inv.metadata?.location ?? '';
+      await s.invoices.update(id, { metadata: meta, description: `Session on ${longDate(date)}${where ? `, ${where}` : ''}` });
       break;
     }
     case 'send':

@@ -112,6 +112,52 @@ export function addDays(ymd: string, days: number): string {
 }
 export const isDate = (s: unknown): s is string => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
 
+// ── Services on a session (one invoice line each) ─────────────────────
+export type Item = { service: string; qty: number; unit: number /* cents each */ };
+export const MAX_ITEMS = 10;
+const usd = (cents: number) => (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+
+/** Reads and checks the services sent by the Office page. */
+export function parseItems(raw: unknown): Item[] {
+  if (!Array.isArray(raw)) throw new HttpError(400, 'Add at least one service.');
+  const items = raw
+    .map((r) => ({
+      service: typeof r?.service === 'string' ? r.service.trim().slice(0, 100) : '',
+      qty: Math.round(Number(r?.qty ?? 1)),
+      unit: Math.round(Number(r?.price) * 100),
+    }))
+    .filter((i) => i.service);
+  if (!items.length) throw new HttpError(400, 'Add at least one service.');
+  if (items.length > MAX_ITEMS) throw new HttpError(400, `At most ${MAX_ITEMS} services per session.`);
+  for (const i of items) {
+    if (!Number.isInteger(i.qty) || i.qty < 1 || i.qty > 999) throw new HttpError(400, `Check the quantity for ${i.service}.`);
+    if (!Number.isFinite(i.unit) || i.unit < 0) throw new HttpError(400, `Add a price for ${i.service}.`);
+  }
+  if (items.reduce((a, i) => a + i.qty * i.unit, 0) < 100) throw new HttpError(400, 'The total must be at least $1.');
+  return items;
+}
+
+/** "Sale horse photos × 3, Sale horse video": for lists, the calendar and metadata */
+export const summary = (items: Item[]) =>
+  items.map((i) => (i.qty > 1 ? `${i.service} × ${i.qty}` : i.service)).join(', ').slice(0, 480);
+
+/** Adds the services to a draft invoice. The line reads "Sale horse photos × 3 ($200.00 each)". */
+export async function addItems(customer: string, invoice: string, items: Item[]) {
+  for (const i of items) {
+    await stripe().invoiceItems.create({
+      customer,
+      invoice,
+      currency: 'usd',
+      amount: i.qty * i.unit,
+      description: i.qty > 1 ? `${i.service} × ${i.qty} (${usd(i.unit)} each)` : i.service,
+      metadata: { service: i.service, qty: String(i.qty), unit_cents: String(i.unit) },
+    });
+  }
+}
+
+export const longDate = (ymd: string) =>
+  new Date(`${ymd}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
 // ── Sessions (invoices tagged as Office sessions) ──────────────────────
 export const isSession = (inv: Stripe.Invoice) => inv.metadata?.ekwine_session === '1';
 
@@ -130,6 +176,10 @@ export function toRow(inv: Stripe.Invoice) {
   const c = inv.customer && typeof inv.customer === 'object' && !('deleted' in inv.customer && inv.customer.deleted)
     ? (inv.customer as Stripe.Customer) : undefined;
   const m = inv.metadata ?? {};
+  const items: Item[] = (inv.lines?.data ?? []).map((l) => {
+    const qty = Number(l.metadata?.qty) || 1;
+    return { service: l.metadata?.service || l.description || '', qty, unit: Number(l.metadata?.unit_cents ?? Math.round(l.amount / qty)) };
+  });
   return {
     id: inv.id,
     number: inv.number,
@@ -138,6 +188,7 @@ export function toRow(inv: Stripe.Invoice) {
     email: c?.email || inv.customer_email || '',
     phone: c?.phone || '',
     service: m.service ?? '',
+    items,
     location: m.location ?? '',
     notes: m.notes ?? '',
     date: m.session_date ?? '',

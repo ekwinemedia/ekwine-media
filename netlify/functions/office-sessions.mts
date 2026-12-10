@@ -6,7 +6,7 @@
 import type Stripe from 'stripe';
 import {
   DAYS_UNTIL_DUE, HttpError, PAPER_FOOTER, SEND_AFTER_DAYS, TIMEZONE,
-  addDays, handle, isDate, json, listSessions, requireSignIn, stripe, toRow, today,
+  addDays, addItems, handle, isDate, json, listSessions, longDate, parseItems, requireSignIn, stripe, summary, toRow, today,
 } from '../lib/office.mts';
 
 const text = (v: unknown, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
@@ -22,12 +22,10 @@ export default handle(async (req) => {
   if (req.method !== 'POST') throw new HttpError(405, 'Not allowed.');
 
   const b = (await req.json().catch(() => ({}))) as Record<string, unknown>;
-  const service = text(b.service, 120);
+  const items = parseItems(b.items);
+  const service = summary(items);
   const date = b.date;
-  const cents = Math.round(Number(b.price) * 100);
-  if (!service) throw new HttpError(400, 'Add the service.');
   if (!isDate(date)) throw new HttpError(400, 'Add the session date.');
-  if (!Number.isFinite(cents) || cents < 100) throw new HttpError(400, 'Add the price (at least $1).');
   const time = typeof b.time === 'string' && /^\d{2}:\d{2}$/.test(b.time) ? b.time : '';
 
   const customer = await findOrCreateClient(s, b);
@@ -54,18 +52,12 @@ export default handle(async (req) => {
     auto_advance: false,
     pending_invoice_items_behavior: 'exclude',
     metadata,
-    description: `${service}, ${longDate(date)}${metadata.location ? `, ${metadata.location}` : ''}`,
+    description: `Session on ${longDate(date)}${metadata.location ? `, ${metadata.location}` : ''}`,
     ...(paper
       ? { collection_method: 'charge_automatically' as const, footer: PAPER_FOOTER }
       : { collection_method: 'send_invoice' as const, days_until_due: DAYS_UNTIL_DUE }),
   });
-  await s.invoiceItems.create({
-    customer: customer.id,
-    invoice: invoice.id!,
-    amount: cents,
-    currency: 'usd',
-    description: `${service} (${longDate(date)})`,
-  });
+  await addItems(customer.id, invoice.id!, items);
   const full = await s.invoices.retrieve(invoice.id!, { expand: ['customer'] });
   return json({ session: toRow(full) }, 201);
 });
@@ -106,8 +98,5 @@ async function findOrCreateClient(s: Stripe, b: Record<string, unknown>): Promis
     metadata: { delivery: email ? 'email' : 'paper', source: 'office' },
   });
 }
-
-const longDate = (ymd: string) =>
-  new Date(`${ymd}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 
 export const config = { path: '/api/office/sessions' };

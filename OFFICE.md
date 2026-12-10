@@ -22,9 +22,10 @@ Client details are kept in your Stripe account, not in the website files.
 
 ## Day to day
 
-- **Add a session:** type the client's name. Returning clients are suggested as you type, and their details are filled in for you. Pick the service and the price fills in from your Services & Booking page. You can change it.
+- **Add a session:** type the client's name. Returning clients are suggested as you type, and their details are filled in for you. Pick a service and its starting price fills in from your Services & Booking page. You can change it.
+- **More than one service:** set **How many** for repeats (for example, 3 sale horses), and press **+ Add another service** for different ones. The total updates as you go. The invoice shows each one on its own line, e.g. "Sale horse photos × 3 ($200.00 each)  $600.00".
 - **Add to Google Calendar:** appears after you add a session, and on every session under **Coming up**.
-- **Coming up:** sessions whose invoices haven't gone out yet. You can **Change price**, **Send now**, mark it **Paid already** (for example, cash at the session, so no invoice is emailed), or **Remove** it.
+- **Coming up:** sessions whose invoices haven't gone out yet. You can **Edit** (services, quantities, prices, date, place, notes), **Send now**, mark it **Paid already** (for example, cash at the session, so no invoice is emailed), or **Remove** it.
 - **The morning run:** every morning at about 9–10 am Eastern, invoices whose day has come are sent.
 - **Waiting for payment:** card payments move to **Paid** on their own. For cash or check, press **Paid: cash or check**.
 
