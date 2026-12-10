@@ -1,0 +1,435 @@
+---
+/**
+ * The private Office page (ekwinemedia.com/office): add sessions, and their
+ * invoices go out through Stripe 2 days later. Paper invoices wait under
+ * "To print". The page is public HTML, but everything it shows comes from
+ * /api/office/*, which needs the Office password. See OFFICE.md.
+ */
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import booking from '../data/booking.json';
+
+// Services and starting prices from Services & Booking, to fill in the form quickly
+const services = booking.services.flatMap((g) =>
+  g.items.map((it) => ({ name: it.name, price: (it.price.match(/\d[\d,]*/)?.[0] ?? '').replace(/,/g, '') })),
+);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Office | EKWINE Media</title>
+    <meta name="theme-color" content="#185844" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+  </head>
+  <body class="office">
+    <header class="bar">
+      <div class="wrap bar__inner">
+        <Logo variant="name" tone="ivory" alt="EKWINE Media" />
+        <span class="bar__title">Office</span>
+        <button class="bar__out" type="button" id="signout" hidden>Sign out</button>
+      </div>
+    </header>
+
+    <!-- Sign in -->
+    <main id="signin" class="wrap signin" hidden>
+      <h1 class="head">Office</h1>
+      <form id="signin-form" class="sheet signin__form">
+        <label for="pw">Password</label>
+        <input id="pw" name="password" type="password" autocomplete="current-password" required />
+        <p class="msg" role="alert" id="signin-msg"></p>
+        <button class="btn btn--primary" type="submit">Sign in</button>
+      </form>
+    </main>
+
+    <main id="app" class="wrap app" hidden>
+      <p class="msg msg--top" role="status" id="status"></p>
+
+      <!-- Paper invoices to print and hand over -->
+      <section class="block block--print" id="print-block" hidden aria-labelledby="print-title">
+        <h2 class="head" id="print-title">To print</h2>
+        <p class="hint">These clients don't have email. Print the invoice, hand it over or mail it, then tick it off.</p>
+        <ul class="rows" id="print-list"></ul>
+      </section>
+
+      <section class="block" aria-labelledby="add-title">
+        <h2 class="head" id="add-title">Add a session</h2>
+        <form id="add-form" class="sheet add">
+          <fieldset>
+            <legend>Client</legend>
+            <div class="grid">
+              <div class="f f--wide">
+                <label for="name">Name</label>
+                <input id="name" name="name" list="clients" autocomplete="off" required />
+                <datalist id="clients"></datalist>
+                <p class="hint" id="returning" hidden>Returning client: their details are already in Stripe.</p>
+              </div>
+              <div class="f new-only">
+                <label for="email">Email <span class="opt">(leave empty for a paper invoice)</span></label>
+                <input id="email" name="email" type="email" autocomplete="off" />
+              </div>
+              <div class="f new-only">
+                <label for="phone">Phone <span class="opt">(optional)</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="off" />
+              </div>
+              <div class="f f--wide new-only paper-only">
+                <label for="address">Mailing address <span class="opt">(printed on the invoice)</span></label>
+                <input id="address" name="address" placeholder="Street or road" autocomplete="off" />
+              </div>
+              <div class="f new-only paper-only"><label for="city">Town</label><input id="city" name="city" autocomplete="off" /></div>
+              <div class="f f--pair new-only paper-only">
+                <div><label for="state">State</label><input id="state" name="state" maxlength="2" autocomplete="off" /></div>
+                <div><label for="zip">ZIP</label><input id="zip" name="zip" inputmode="numeric" autocomplete="off" /></div>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset class="send-choice" id="send-choice" hidden>
+            <legend>Invoice</legend>
+            <label class="radio"><input type="radio" name="delivery" value="email" checked /> Email it</label>
+            <label class="radio"><input type="radio" name="delivery" value="paper" /> Paper copy (I'll print it)</label>
+          </fieldset>
+          <fieldset>
+            <legend>Session</legend>
+            <div class="grid">
+              <div class="f f--wide">
+                <label for="service">Service</label>
+                <input id="service" name="service" list="services" required autocomplete="off" />
+                <datalist id="services">{services.map((s) => <option value={s.name} data-price={s.price} />)}</datalist>
+              </div>
+              <div class="f"><label for="price">Price ($)</label><input id="price" name="price" type="number" min="1" step="0.01" inputmode="decimal" required /></div>
+              <div class="f"><label for="date">Date</label><input id="date" name="date" type="date" required /></div>
+              <div class="f"><label for="time">Start time <span class="opt">(optional)</span></label><input id="time" name="time" type="time" /></div>
+              <div class="f f--wide"><label for="location">Where <span class="opt">(optional)</span></label><input id="location" name="location" autocomplete="off" /></div>
+              <div class="f f--wide"><label for="notes">Notes for you <span class="opt">(optional, not on the invoice)</span></label><textarea id="notes" name="notes" rows="2"></textarea></div>
+            </div>
+          </fieldset>
+          <p class="msg" role="alert" id="add-msg"></p>
+          <div class="add__go">
+            <button class="btn btn--primary" type="submit">Add session</button>
+            <p class="hint" id="send-note"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="block" aria-labelledby="up-title">
+        <h2 class="head" id="up-title">Coming up</h2>
+        <p class="hint">Invoices not sent yet. You can still change the price until the morning it goes out.</p>
+        <ul class="rows" id="up-list"></ul>
+      </section>
+
+      <section class="block" aria-labelledby="owed-title">
+        <h2 class="head" id="owed-title">Waiting for payment</h2>
+        <ul class="rows" id="owed-list"></ul>
+      </section>
+
+      <section class="block" aria-labelledby="paid-title">
+        <h2 class="head" id="paid-title">Paid</h2>
+        <ul class="rows" id="paid-list"></ul>
+      </section>
+    </main>
+
+    <script>
+      type Row = {
+        id: string; number: string | null; status: string; client: string; email: string; phone: string;
+        service: string; location: string; notes: string; date: string; time: string; sendOn: string;
+        delivery: 'email' | 'paper'; printed: boolean; total: number; due: number; currency: string;
+        pdf: string | null; link: string | null;
+      };
+      type Client = { id: string; name: string; email: string; phone: string; paper: boolean };
+
+      const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+      let state: { sessions: Row[]; clients: Client[]; today: string; sendAfter: number; timezone: string } | null = null;
+
+      async function api(path: string, body?: unknown) {
+        const res = await fetch(`/api/office/${path}`, body === undefined
+          ? { credentials: 'same-origin' }
+          : { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const data = await res.json().catch(() => ({ error: 'The server did not answer. Try again.' }));
+        if (res.status === 401 && path !== 'login') { show('signin'); throw new Error(data.error); }
+        if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+        return data;
+      }
+
+      function show(which: 'signin' | 'app') {
+        $('signin').hidden = which !== 'signin';
+        $('app').hidden = which !== 'app';
+        $('signout').hidden = which !== 'app';
+        if (which === 'signin') $('pw').focus();
+      }
+
+      const money = (cents: number) => (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+      const nice = (ymd: string) => ymd ? new Date(`${ymd}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '';
+      const clock = (hm: string) => { if (!hm) return ''; const [h, m] = hm.split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+
+      function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> & { class?: string } = {}, ...kids: (Node | string | null | false)[]) {
+        const n = document.createElement(tag);
+        const { class: cls, ...rest } = props;
+        if (cls) n.className = cls;
+        Object.assign(n, rest);
+        for (const k of kids) if (k) n.append(k);
+        return n;
+      }
+
+      /** One-click link that opens Google Calendar with the session filled in */
+      function calendarLink(r: Row) {
+        const d = r.date.replaceAll('-', '');
+        let dates: string;
+        if (r.time) {
+          const [h, m] = r.time.split(':').map(Number);
+          const end = new Date(Date.UTC(2000, 0, 1, h + 2, m));
+          dates = `${d}T${r.time.replace(':', '')}00/${d}T${String(end.getUTCHours()).padStart(2, '0')}${String(end.getUTCMinutes()).padStart(2, '0')}00`;
+        } else {
+          const next = new Date(`${r.date}T12:00:00Z`); next.setUTCDate(next.getUTCDate() + 1);
+          dates = `${d}/${next.toISOString().slice(0, 10).replaceAll('-', '')}`;
+        }
+        const details = [`${r.service}, ${money(r.total)}`, r.phone && `Phone: ${r.phone}`, r.email && `Email: ${r.email}`, r.notes].filter(Boolean).join('\n');
+        const q = new URLSearchParams({ action: 'TEMPLATE', text: `${r.service}: ${r.client}`, dates, details, location: r.location, ctz: state?.timezone ?? 'America/New_York' });
+        return `https://calendar.google.com/calendar/render?${q}`;
+      }
+
+      function action(label: string, act: string, r: Row, opts: { confirm?: string; extra?: Record<string, unknown>; ghost?: boolean } = {}) {
+        const b = el('button', { type: 'button', class: `mini${opts.ghost ? ' mini--ghost' : ''}`, textContent: label });
+        b.addEventListener('click', async () => {
+          if (opts.confirm && !confirm(opts.confirm)) return;
+          b.disabled = true;
+          try {
+            await api(`sessions/${r.id}`, { action: act, ...opts.extra });
+            await load();
+          } catch (e) { say((e as Error).message, true); b.disabled = false; }
+        });
+        return b;
+      }
+
+      function row(r: Row, kind: 'up' | 'owed' | 'paid' | 'print') {
+        const when = [nice(r.date), clock(r.time)].filter(Boolean).join(', ');
+        const meta: string[] = [r.service];
+        if (r.location) meta.push(r.location);
+        meta.push(r.delivery === 'paper' ? 'Paper invoice' : r.email);
+        const tools = el('div', { class: 'row__tools' });
+
+        if (kind === 'up') {
+          tools.append(
+            el('a', { class: 'mini mini--ghost', href: calendarLink(r), target: '_blank', rel: 'noopener', textContent: 'Add to Google Calendar' }),
+            changePrice(r),
+            action(r.delivery === 'paper' ? 'Ready to print now' : 'Send now', 'send', r, { ghost: true, confirm: r.delivery === 'paper' ? undefined : `Email the invoice to ${r.email} now?` }),
+            action('Paid already', 'paid', r, { ghost: true, confirm: `Record ${money(r.total)} from ${r.client} as paid in cash or check? No invoice will be emailed.` }),
+            action('Remove', 'remove', r, { ghost: true, confirm: `Remove ${r.client}'s ${nice(r.date)} session? Nothing has been sent yet.` }),
+          );
+        } else if (kind === 'print') {
+          if (r.pdf) tools.append(el('a', { class: 'mini', href: r.pdf, target: '_blank', rel: 'noopener', textContent: 'Print invoice' }));
+          tools.append(action('Printed & handed over', 'printed', r, { ghost: true }));
+        } else if (kind === 'owed') {
+          if (r.pdf) tools.append(el('a', { class: 'mini mini--ghost', href: r.pdf, target: '_blank', rel: 'noopener', textContent: 'PDF' }));
+          tools.append(
+            action('Paid: cash or check', 'paid', r, { confirm: `Record ${money(r.due)} from ${r.client} as paid in cash or check?` }),
+            action('Void', 'remove', r, { ghost: true, confirm: `Void invoice ${r.number}? ${r.client} won't be able to pay it.` }),
+          );
+        } else if (r.pdf) {
+          tools.append(el('a', { class: 'mini mini--ghost', href: r.pdf, target: '_blank', rel: 'noopener', textContent: 'Receipt PDF' }));
+        }
+
+        const side =
+          kind === 'up' ? (r.sendOn <= (state?.today ?? '') ? 'Goes out with the next morning run' : `Goes out ${nice(r.sendOn)}`)
+          : kind === 'paid' ? 'Paid'
+          : r.number ? `Invoice ${r.number}` : '';
+
+        return el('li', { class: 'row' },
+          el('div', { class: 'row__main' },
+            el('p', { class: 'row__when', textContent: when }),
+            el('p', { class: 'row__who', textContent: r.client || '(no name)' }),
+            el('p', { class: 'row__meta', textContent: meta.filter(Boolean).join(' · ') }),
+            r.notes ? el('p', { class: 'row__notes', textContent: r.notes }) : null,
+          ),
+          el('div', { class: 'row__side' },
+            el('p', { class: 'row__amt', textContent: money(kind === 'owed' || kind === 'print' ? r.due : r.total) }),
+            el('p', { class: 'row__state', textContent: side }),
+          ),
+          tools,
+        );
+      }
+
+      function changePrice(r: Row) {
+        const b = el('button', { type: 'button', class: 'mini mini--ghost', textContent: 'Change price' });
+        b.addEventListener('click', async () => {
+          const v = prompt(`New price for ${r.client}'s ${r.service}, in dollars:`, String(r.total / 100));
+          if (v === null) return;
+          b.disabled = true;
+          try { await api(`sessions/${r.id}`, { action: 'change', price: Number(v.replace(/[$,]/g, '')) }); await load(); }
+          catch (e) { say((e as Error).message, true); b.disabled = false; }
+        });
+        return b;
+      }
+
+      function fill(listId: string, rows: Row[], kind: Parameters<typeof row>[1], empty: string) {
+        const ul = $(listId);
+        ul.replaceChildren(...(rows.length ? rows.map((r) => row(r, kind)) : [el('li', { class: 'row row--empty', textContent: empty })]));
+      }
+
+      function render() {
+        if (!state) return;
+        const s = state.sessions;
+        const up = s.filter((r) => r.status === 'draft').sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+        const print = s.filter((r) => r.status === 'open' && r.delivery === 'paper' && !r.printed);
+        const owed = s.filter((r) => r.status === 'open' && !(r.delivery === 'paper' && !r.printed));
+        const paid = s.filter((r) => r.status === 'paid').slice(0, 20);
+        $('print-block').hidden = print.length === 0;
+        fill('print-list', print, 'print', '');
+        fill('up-list', up, 'up', 'No sessions waiting. Add one above.');
+        fill('owed-list', owed, 'owed', 'Nobody owes you anything right now.');
+        fill('paid-list', paid, 'paid', 'No paid invoices yet.');
+        $('clients').replaceChildren(...state.clients.map((c) => el('option', { value: c.name || c.email, textContent: c.email || c.phone || 'paper invoice' })));
+        $('send-note').textContent = `The invoice goes out ${state.sendAfter} days after the session date.`;
+      }
+
+      async function load() {
+        state = await api('sessions');
+        show('app');
+        render();
+      }
+
+      function say(text: string, bad = false) {
+        const m = $('status');
+        m.textContent = text;
+        m.classList.toggle('msg--bad', bad);
+        if (!bad) setTimeout(() => { if (m.textContent === text) m.textContent = ''; }, 6000);
+      }
+
+      // ── The add form ──
+      const form = $<HTMLFormElement>('add-form');
+      const nameIn = $<HTMLInputElement>('name');
+      const emailIn = $<HTMLInputElement>('email');
+      let picked: Client | undefined;
+
+      function syncClient() {
+        picked = state?.clients.find((c) => (c.name || c.email) === nameIn.value.trim());
+        form.classList.toggle('is-returning', !!picked);
+        $('returning').hidden = !picked;
+        const hasEmail = picked ? !!picked.email : !!emailIn.value.trim();
+        form.classList.toggle('is-paper', !hasEmail);
+        $('send-choice').hidden = !hasEmail;
+        if (picked && hasEmail) (form.elements.namedItem('delivery') as RadioNodeList).value = picked.paper ? 'paper' : 'email';
+      }
+      nameIn.addEventListener('input', syncClient);
+      emailIn.addEventListener('input', syncClient);
+
+      $<HTMLInputElement>('service').addEventListener('input', (e) => {
+        const v = (e.target as HTMLInputElement).value;
+        const opt = [...$('services').querySelectorAll('option')].find((o) => o.value === v);
+        const price = $<HTMLInputElement>('price');
+        if (opt?.dataset.price && !price.value) price.value = opt.dataset.price;
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = $('add-msg');
+        msg.textContent = '';
+        const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+        const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
+        btn.disabled = true;
+        try {
+          const { session } = await api('sessions', { ...data, clientId: picked?.id, delivery: form.classList.contains('is-paper') ? 'paper' : data.delivery });
+          form.reset();
+          syncClient();
+          await load();
+          say(`Added ${session.client}'s session. Add it to your calendar:`);
+          $('status').append(' ', el('a', { href: calendarLink(session), target: '_blank', rel: 'noopener', textContent: 'Add to Google Calendar' }));
+          $('status').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (err) { msg.textContent = (err as Error).message; }
+        btn.disabled = false;
+      });
+
+      // ── Sign in / out ──
+      $('signin-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const m = $('signin-msg');
+        m.textContent = '';
+        try {
+          await api('login', { password: $<HTMLInputElement>('pw').value });
+          $<HTMLInputElement>('pw').value = '';
+          await load();
+        } catch (err) { m.textContent = (err as Error).message; }
+      });
+      $('signout').addEventListener('click', async () => {
+        await fetch('/api/office/login', { method: 'DELETE', credentials: 'same-origin' });
+        state = null;
+        show('signin');
+      });
+
+      load().catch((e) => { if (!$('signin').hidden) return; say(e.message, true); show('signin'); });
+    </script>
+
+    <!-- Global: the lists are built by the script, so Astro's scoped styles wouldn't reach them. Everything sits under .office. -->
+    <style is:global>
+      .office { background: var(--ivory); color: var(--forest); font-family: var(--font-body); min-height: 100vh; }
+      .office .bar { background: var(--emerald); border-bottom: 1px solid rgb(176 138 79 / 0.55); }
+      .office .bar__inner { display: flex; align-items: center; gap: var(--space-m); min-height: 4.5rem; }
+      .office .bar .logo { height: 1.6rem; width: auto; }
+      .office .bar__title { font-family: var(--font-display); font-style: italic; font-size: 1.25rem; color: var(--ivory); }
+      .office .bar__out { margin-left: auto; flex-shrink: 0; white-space: nowrap; min-height: 2.75rem; background: none; border: 0; color: var(--ivory); font: 600 0.75rem var(--font-body); letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+
+      .office .head { font-family: var(--font-display); font-style: italic; font-weight: 500; text-transform: none; letter-spacing: 0; font-size: var(--step-3); line-height: 1.12; margin: 0 0 var(--space-s); }
+      .office .signin { padding-block: var(--space-2xl); max-width: 28rem; }
+      .office .signin__form { display: grid; gap: var(--space-xs); }
+
+      .office .app { padding-block: var(--space-xl) var(--space-2xl); }
+      .office .block { padding-block: var(--space-l); border-top: 1px solid var(--forest); }
+      .office .block:first-of-type { border-top: 0; }
+      .office .block--print { background: var(--ivory-deep); padding-inline: var(--space-m); border: 1px solid var(--gold); margin-bottom: var(--space-l); }
+      .office .hint { color: var(--forest-muted); font-size: 0.9375rem; margin: 0 0 var(--space-s); }
+      .office .opt { color: var(--forest-muted); font-weight: 400; }
+
+      .office fieldset { border: 0; padding: 0; margin: 0 0 var(--space-m); }
+      .office legend { font-family: var(--font-display); font-size: 1.15rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: var(--space-xs); }
+      .office .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-s) var(--space-m); }
+      .office .f { display: grid; gap: 0.3rem; align-content: start; }
+      .office .f--wide { grid-column: 1 / -1; }
+      .office .f--pair { display: grid; grid-template-columns: 1fr 1.4fr; gap: var(--space-s); }
+      .office .f--pair > div { display: grid; gap: 0.3rem; }
+      .office label { font-weight: 600; font-size: 0.9375rem; }
+      .office input, .office textarea { font: inherit; color: var(--forest); background: var(--paper); border: 1px solid var(--forest-muted); border-radius: 0; padding: 0.65rem 0.75rem; min-height: 2.9rem; width: 100%; }
+      .office input:focus-visible, .office textarea:focus-visible { outline: 2px solid var(--emerald); outline-offset: 1px; }
+      .office .radio { display: inline-flex; gap: 0.5rem; align-items: center; margin-right: var(--space-m); font-weight: 500; }
+      .office .radio input { width: auto; min-height: 0; accent-color: var(--emerald); }
+
+      /* Returning clients: their details are already in Stripe */
+      .office .add.is-returning .new-only { display: none; }
+      /* Address only matters on paper invoices */
+      .office .add:not(.is-paper) .paper-only { display: none; }
+      .office .add__go { display: flex; flex-wrap: wrap; gap: var(--space-m); align-items: center; }
+      .office .add__go .hint { margin: 0; }
+
+      .office .msg { margin: 0; min-height: 1.2em; color: var(--alert); font-weight: 500; }
+      .office .msg--top { color: var(--emerald); margin-bottom: var(--space-s); }
+      .office .msg--top.msg--bad { color: var(--alert); }
+      .office .msg a { color: inherit; }
+
+      .office .rows { list-style: none; padding: 0; margin: 0; }
+      .office .row { display: grid; grid-template-columns: 1fr auto; gap: var(--space-2xs) var(--space-m); padding-block: var(--space-s); border-bottom: 1px solid rgb(16 47 39 / 0.18); }
+      .office .row--empty { display: block; color: var(--forest-muted); }
+      .office .row p { margin: 0; }
+      .office .row__when { font-size: 0.875rem; color: var(--forest-muted); }
+      .office .row__who { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; }
+      .office .row__meta, .office .row__notes { font-size: 0.9375rem; color: var(--forest-muted); overflow-wrap: anywhere; }
+      .office .row__notes { font-style: italic; }
+      .office .row__side { text-align: right; }
+      .office .row__amt { font-family: var(--font-display); font-size: 1.3rem; }
+      .office .row__state { font-size: 0.875rem; color: var(--forest-muted); }
+      .office .row__tools { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+
+      .office .mini { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.4rem 0.9rem; border: 1px solid var(--emerald); background: var(--emerald); color: var(--ivory); font: 600 0.72rem var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; cursor: pointer; border-radius: 0; }
+      .office .mini:hover { background: var(--forest); border-color: var(--forest); }
+      .office .mini--ghost { background: transparent; color: var(--forest); border-color: rgb(16 47 39 / 0.45); }
+      .office .mini--ghost:hover { background: var(--forest); color: var(--ivory); }
+      .office .mini:disabled { opacity: 0.5; cursor: wait; }
+
+      @media (max-width: 36rem) {
+        .office .bar .logo { height: 1.25rem; }
+        .office .bar__inner { gap: var(--space-s); }
+        .office .row { grid-template-columns: 1fr; }
+        .office .row__side { text-align: left; }
+      }
+    </style>
+  </body>
+</html>

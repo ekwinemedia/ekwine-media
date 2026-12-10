@@ -71,3 +71,6 @@ The rebuild runs every morning (`.github/workflows/daily-rebuild.yml`). To test 
 - [ ] Submit `https://ekwinemedia.com/sitemap.xml` in Google Search Console (optional, helps Google find the site)
 - [ ] Run `npm run build` then `npm run check-links` (or ask Claude), and click the outside links it lists
 - [ ] Send a test inquiry from your phone and check it arrives
+
+## 8. Sessions and invoices (the Office page)
+See `OFFICE.md`: add your Stripe key and a password in Netlify, then use **ekwinemedia.com/office**.

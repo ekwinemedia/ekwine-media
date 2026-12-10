@@ -1,0 +1,31 @@
+# The Office page: sessions and invoices
+
+**ekwinemedia.com/office** is your private page for sessions and invoices. Add a session there, and 2 days after the session date the invoice goes out by itself through Stripe.
+
+- **Clients with email:** Stripe emails the invoice with a pay-by-card link.
+- **Clients without email (paper):** the invoice appears under **To print**. Print it, hand it over or mail it, and tick it off. When they pay cash or check, press **Paid: cash or check**.
+
+Client details are kept in your Stripe account, not in the website files.
+
+## Setting it up (once)
+
+1. **Get your Stripe key.** In Stripe, go to **Developers → API keys** and copy the **Secret key**.
+   - Try it in **test mode** first: switch on **Test mode** in Stripe, and the key starts with `sk_test_`. Test invoices are pretend, so no money moves.
+   - When you're happy with it, switch to the live key (`sk_live_`).
+2. **Add your settings in Netlify.** Go to **Site configuration → Environment variables → Add a variable** and add:
+   - `STRIPE_SECRET_KEY`: the key from step 1
+   - `OFFICE_PASSWORD`: a long password only you know. Changing it later signs you out everywhere.
+   - `OFFICE_TIMEZONE` (optional): only needed if you're not on US Eastern time, e.g. `America/Chicago`
+3. **Redeploy:** go to **Deploys → Trigger deploy → Deploy site**.
+4. Open **ekwinemedia.com/office** and sign in.
+5. **Stripe's email settings:** in Stripe, open **Settings → Billing → Invoices** and **Settings → Branding**. Add your logo and colors, and make sure **Email finalized invoices to customers** is on.
+
+## Day to day
+
+- **Add a session:** type the client's name. Returning clients are suggested as you type, and their details are filled in for you. Pick the service and the price fills in from your Services & Booking page. You can change it.
+- **Add to Google Calendar:** appears after you add a session, and on every session under **Coming up**.
+- **Coming up:** sessions whose invoices haven't gone out yet. You can **Change price**, **Send now**, mark it **Paid already** (for example, cash at the session, so no invoice is emailed), or **Remove** it.
+- **The morning run:** every morning at about 9–10 am Eastern, invoices whose day has come are sent.
+- **Waiting for payment:** card payments move to **Paid** on their own. For cash or check, press **Paid: cash or check**.
+
+Everything also shows in Stripe under **Invoices**, so you can always check or change things there.
