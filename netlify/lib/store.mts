@@ -10,6 +10,7 @@
  *   client/<cus_…>      { horses, barn, contact, notes }
  *   inquiry/<id>        a booking-form inquiry and its status
  *   reminders           [ Reminder ]  calendar reminders that aren't sessions
+ *   contacts            [ Contact ]   barns, shows, vets, vendors… (clients live in Stripe)
  */
 import { getStore } from '@netlify/blobs';
 import { randomUUID } from 'node:crypto';
@@ -86,3 +87,23 @@ export async function listInquiries(): Promise<Inquiry[]> {
 export type Reminder = { id: string; date: string; time: string; text: string; done: boolean };
 export const getReminders = async () => ((await store().get('reminders', { type: 'json' })) as Reminder[] | null) ?? [];
 export const saveReminders = (list: Reminder[]) => store().setJSON('reminders', list);
+
+// ── Contacts that aren't clients: barns, shows, vets, vendors… ─────────
+export const CONTACT_CATEGORIES = [
+  'Barns & farms', 'Shows & show secretaries', 'Trainers & riders', 'Vets & farriers',
+  'Print lab & vendors', 'Photographers', 'Other',
+] as const;
+export type Contact = {
+  id: string; category: string; name: string; person: string; phone: string; email: string;
+  address: string; website: string; notes: string; updated: string;
+};
+export const getContacts = async () => ((await store().get('contacts', { type: 'json' })) as Contact[] | null) ?? [];
+export const saveContacts = (list: Contact[]) => store().setJSON('contacts', list);
+
+/** Each client's "Barn or farm" from the client book, so a barn's page can list its clients */
+export async function clientBarns(): Promise<Record<string, string>> {
+  const s = store();
+  const { blobs } = await s.list({ prefix: 'client/' });
+  const all = await Promise.all(blobs.map(async (b) => [b.key.slice(7), ((await s.get(b.key, { type: 'json' })) as Partial<ClientNotes> | null)?.barn ?? ''] as const));
+  return Object.fromEntries(all.filter(([, barn]) => barn));
+}

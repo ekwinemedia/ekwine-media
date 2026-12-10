@@ -48,7 +48,7 @@ const services = booking.services.flatMap((g) =>
       <nav class="tabs" aria-label="Office">
         <a class="tab" href="#today" data-go="today">Today</a>
         <a class="tab" href="#calendar" data-go="calendar">Calendar</a>
-        <a class="tab" href="#clients" data-go="clients">Clients</a>
+        <a class="tab" href="#clients" data-go="clients">Contacts</a>
         <a class="tab" href="#inquiries" data-go="inquiries">Inquiries <span class="tab__count" id="inq-count" hidden></span></a>
         <a class="tab" href="#money" data-go="money">Money</a>
       </nav>
@@ -92,7 +92,7 @@ const services = booking.services.flatMap((g) =>
             <div class="f f--wide"><label for="sd-show">Farm or show</label><input id="sd-show" required placeholder="e.g. King Farm, or Spring Classic" autocomplete="off" /></div>
             <div class="f"><label for="sd-date">Date</label><input id="sd-date" type="date" required /></div>
             <div class="f"><label for="sd-time">Time <span class="opt">(optional)</span></label><input id="sd-time" type="time" /></div>
-            <div class="f"><label for="sd-place">Address or place <span class="opt">(optional)</span></label><input id="sd-place" autocomplete="off" /></div>
+            <div class="f"><label for="sd-place">Address or place <span class="opt">(optional)</span></label><input id="sd-place" list="places" autocomplete="off" /></div>
             <div class="f"><label for="sd-deliver">Deliver galleries by</label><input id="sd-deliver" type="date" required /></div>
             <div class="f"><label for="sd-service">Usual service <span class="opt">(optional)</span></label><input id="sd-service" list="services" autocomplete="off" /></div>
             <div class="f"><label for="sd-price">Usual price ($) <span class="opt">(optional)</span></label><input id="sd-price" type="number" min="0" step="0.01" inputmode="decimal" /></div>
@@ -181,7 +181,7 @@ const services = booking.services.flatMap((g) =>
               <div class="f"><label for="date">Date</label><input id="date" name="date" type="date" required /></div>
               <div class="f"><label for="time">Start time <span class="opt">(optional)</span></label><input id="time" name="time" type="time" /></div>
               <div class="f"><label for="deliverBy">Deliver gallery by</label><input id="deliverBy" name="deliverBy" type="date" required /></div>
-              <div class="f f--wide"><label for="location">Where <span class="opt">(optional)</span></label><input id="location" name="location" autocomplete="off" /></div>
+              <div class="f f--wide"><label for="location">Where <span class="opt">(optional)</span></label><input id="location" name="location" list="places" autocomplete="off" /><datalist id="places"></datalist></div>
               <div class="f"><label for="miles">Miles driven <span class="opt">(round trip, for your mileage log)</span></label><input id="miles" name="miles" type="number" min="0" step="0.1" inputmode="decimal" /></div>
               <div class="f travel" id="travel-wrap" hidden>
                 <label class="check"><input type="checkbox" id="charge-travel" /> <span id="travel-label">Add a travel fee</span></label>
@@ -242,17 +242,21 @@ const services = booking.services.flatMap((g) =>
         <div class="cal__day" id="cal-day"></div>
       </section>
 
-      <!-- Client book -->
+      <!-- Contacts: clients (from Stripe) plus barns, shows, vets, vendors… -->
       <section class="block" data-tab="clients" aria-labelledby="clients-title">
-        <h2 class="head" id="clients-title">Clients</h2>
+        <div class="block__head">
+          <h2 class="head" id="clients-title">Contacts</h2>
+          <button class="mini" type="button" id="contact-new">+ Add a contact</button>
+        </div>
+        <div class="cats" id="contact-cats" role="group" aria-label="Show"></div>
         <div class="book">
           <div class="book__list">
-            <label for="client-search" class="visually-hidden">Find a client</label>
-            <input id="client-search" type="search" placeholder="Find a client by name, email or phone" autocomplete="off" />
+            <label for="client-search" class="visually-hidden">Search contacts</label>
+            <input id="client-search" type="search" placeholder="Search by name, phone, email or notes" autocomplete="off" />
             <ul class="names" id="client-names"></ul>
           </div>
           <div class="book__page" id="client-page">
-            <p class="hint">Pick a client to see their horses, notes and history.</p>
+            <p class="hint">Pick someone to see their details, or press <strong>+ Add a contact</strong> for a barn, show, vet, vendor or anyone else.</p>
           </div>
         </div>
       </section>
@@ -396,6 +400,10 @@ const services = booking.services.flatMap((g) =>
       let inquiries: Inq[] = [];
       type Rem = { id: string; date: string; time: string; text: string; done: boolean };
       let reminders: Rem[] = [];
+      type Contact = { id: string; category: string; name: string; person: string; phone: string; email: string; address: string; website: string; notes: string };
+      let contacts: Contact[] = [];
+      let contactCats: string[] = [];
+      let barnsOf: Record<string, string> = {}; // client id → their barn or farm
 
       async function api(path: string, body?: unknown) {
         const res = await fetch(`/api/office/${path}`, body === undefined
@@ -598,12 +606,14 @@ const services = booking.services.flatMap((g) =>
       }
 
       async function load() {
-        const [sess, set, inq, rem] = await Promise.all([
+        const [sess, set, inq, rem, con] = await Promise.all([
           api('sessions'), api('settings'),
           api('inquiries').catch(() => ({ inquiries: [] })), // never block the page on inquiries
           api('reminders').catch(() => ({ reminders: [] })),
+          api('contacts').catch(() => null),
         ]);
         reminders = rem.reminders;
+        if (con) { contacts = con.contacts; contactCats = con.categories; barnsOf = con.clientBarns; }
         state = sess;
         settings = set.settings;
         categories = set.categories;
@@ -1195,23 +1205,150 @@ const services = booking.services.flatMap((g) =>
       });
 
       // ── Client book ──
+      // ── Contacts: clients from Stripe, plus everyone else, by category ──
+      let contactCat = 'All';
+      const CLIENTS = 'Clients';
+      type Entry = { key: string; cat: string; name: string; sub: string; hay: string; open: () => void };
+      function entries(): Entry[] {
+        const cl: Entry[] = (state?.clients ?? []).map((c) => ({
+          key: c.id, cat: CLIENTS, name: c.name || c.email,
+          sub: [barnsOf[c.id], c.phone || c.email || 'paper invoices'].filter(Boolean).join(' · '),
+          hay: `${c.name} ${c.email} ${c.phone} ${barnsOf[c.id] ?? ''}`, open: () => openClient(c.id),
+        }));
+        const other: Entry[] = contacts.map((c) => ({
+          key: `k:${c.id}`, cat: c.category, name: c.name,
+          sub: [c.person, c.phone || c.email].filter(Boolean).join(' · '),
+          hay: `${c.name} ${c.person} ${c.phone} ${c.email} ${c.address} ${c.notes}`, open: () => openContact(c.id),
+        }));
+        return [...cl, ...other];
+      }
       function renderClientNames() {
         const q = $<HTMLInputElement>('client-search').value.trim().toLowerCase();
-        const list = (state?.clients ?? []).filter((c) => !q || `${c.name} ${c.email} ${c.phone}`.toLowerCase().includes(q));
-        $('client-names').replaceChildren(...(list.length
-          ? list.slice(0, 300).map((c) => {
-              const b = el('button', { type: 'button', class: 'name' }, el('span', { class: 'name__n', textContent: c.name || c.email }), el('span', { class: 'name__s', textContent: c.email || c.phone || 'paper invoices' }));
-              b.dataset.id = c.id;
-              b.addEventListener('click', () => openClient(c.id));
-              return el('li', {}, b);
-            })
-          : [el('li', { class: 'hint', textContent: q ? 'Nobody by that name.' : 'No clients yet. They appear here once you add a session.' })]));
+        const all = entries();
+        const order = [CLIENTS, ...contactCats];
+        // Category buttons, with how many are in each
+        const count = (cat: string) => all.filter((e) => cat === 'All' || e.cat === cat).length;
+        $('contact-cats').replaceChildren(...['All', ...order].filter((c) => c === 'All' || c === CLIENTS || count(c) || c === contactCat).map((cat) => {
+          const btn = el('button', { type: 'button', class: 'cat' }, cat, el('span', { class: 'cat__n', textContent: String(count(cat)) }));
+          btn.setAttribute('aria-pressed', String(cat === contactCat));
+          btn.addEventListener('click', () => { contactCat = cat; renderClientNames(); });
+          return btn;
+        }));
+        const list = all.filter((e) => (contactCat === 'All' || e.cat === contactCat) && (!q || e.hay.toLowerCase().includes(q)));
+        const items: HTMLElement[] = [];
+        for (const cat of order) {
+          const group = list.filter((e) => e.cat === cat).sort((a, b) => a.name.localeCompare(b.name));
+          if (!group.length) continue;
+          if (contactCat === 'All') items.push(el('li', { class: 'names__head', textContent: cat }));
+          for (const e of group.slice(0, 400)) {
+            const b = el('button', { type: 'button', class: 'name' }, el('span', { class: 'name__n', textContent: e.name }), el('span', { class: 'name__s', textContent: e.sub }));
+            b.dataset.id = e.key;
+            b.addEventListener('click', e.open);
+            items.push(el('li', {}, b));
+          }
+        }
+        $('client-names').replaceChildren(...(items.length ? items
+          : [el('li', { class: 'hint names__empty', textContent: q ? 'Nobody matches that.' : contactCat === CLIENTS ? 'No clients yet. They appear here once you add a session.' : 'Nobody here yet. Press + Add a contact.' })]));
+        // Barns and shows double as suggestions for "Where" on the session forms
+        $('places').replaceChildren(...contacts.filter((c) => c.category === 'Barns & farms' || c.category === 'Shows & show secretaries')
+          .map((c) => el('option', { value: c.address ? `${c.name}, ${c.address}` : c.name })));
       }
       $('client-search').addEventListener('input', renderClientNames);
+      const markOpen = (key: string) => document.querySelectorAll<HTMLElement>('#client-names .name').forEach((b) => b.classList.toggle('is-on', b.dataset.id === key));
+
+      /** Call · Text · Email · Directions · Website, for whatever someone has */
+      function reachLinks(c: { phone?: string; email?: string; address?: string; website?: string }) {
+        const tel = (c.phone ?? '').replace(/[^\d+]/g, '');
+        const links = [
+          tel && el('a', { class: 'mini mini--ghost', href: `tel:${tel}`, textContent: 'Call' }),
+          tel && el('a', { class: 'mini mini--ghost', href: `sms:${tel}`, textContent: 'Text' }),
+          c.email && el('a', { class: 'mini mini--ghost', href: `mailto:${c.email}`, textContent: 'Email' }),
+          c.address && el('a', { class: 'mini mini--ghost', href: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.address)}`, target: '_blank', rel: 'noopener', textContent: 'Directions' }),
+          c.website && el('a', { class: 'mini mini--ghost', href: c.website, target: '_blank', rel: 'noopener', textContent: 'Website' }),
+        ].filter(Boolean) as HTMLElement[];
+        return links.length ? el('div', { class: 'row__tools reach' }, ...links) : null;
+      }
+
+      const sameBarn = (a: string, b: string) => !!a && !!b && a.trim().toLowerCase() === b.trim().toLowerCase();
+
+      function openContact(id: string | null, preset = '') {
+        const c: Contact = contacts.find((x) => x.id === id) ?? { id: '', category: preset || (contactCat !== 'All' && contactCat !== CLIENTS ? contactCat : 'Barns & farms'), name: '', person: '', phone: '', email: '', address: '', website: '', notes: '' };
+        markOpen(c.id ? `k:${c.id}` : '');
+        const page = $('client-page');
+        const f = el('form', { class: 'sheet client-form' });
+        const field = (key: keyof Contact, label: string, opts: { wide?: boolean; area?: boolean; type?: string; placeholder?: string } = {}) => {
+          const fid = `ct-${key}`;
+          const input = opts.area
+            ? el('textarea', { id: fid, name: key, rows: 4, value: c[key] ?? '' })
+            : el('input', { id: fid, name: key, type: opts.type ?? 'text', value: c[key] ?? '', autocomplete: 'off', placeholder: opts.placeholder ?? '' });
+          return el('div', { class: `f${opts.wide ? ' f--wide' : ''}` }, el('label', { htmlFor: fid, textContent: label }), input);
+        };
+        const cat = el('select', { id: 'ct-category', name: 'category' });
+        for (const o of contactCats) cat.append(el('option', { value: o, textContent: o, selected: o === c.category }));
+        const nameField = field('name', 'Name', { wide: true, placeholder: 'e.g. Beiler Farm, Dr. Hostetler, Bay Photo' });
+        (nameField.querySelector('input') as HTMLInputElement).required = true;
+        const del = el('button', { type: 'button', class: 'btn btn--ghost', textContent: 'Delete' });
+        del.hidden = !c.id;
+        del.addEventListener('click', async () => {
+          if (!confirm(`Delete ${c.name} from your contacts?`)) return;
+          try {
+            await api('contacts', { action: 'remove', id: c.id });
+            contacts = contacts.filter((x) => x.id !== c.id);
+            renderClientNames();
+            page.replaceChildren(el('p', { class: 'hint', textContent: `Deleted ${c.name}.` }));
+          } catch (err) { say((err as Error).message, true); }
+        });
+        f.append(
+          el('div', { class: 'client__top' },
+            el('h3', { class: 'client__name', textContent: c.id ? c.name : 'New contact' }),
+            c.id ? el('p', { class: 'client__money', textContent: c.category }) : null,
+          ),
+          ...(c.id ? [reachLinks(c)].filter(Boolean) as HTMLElement[] : []),
+          el('div', { class: 'grid' },
+            nameField,
+            el('div', { class: 'f' }, el('label', { htmlFor: 'ct-category', textContent: 'Category' }), cat),
+            field('person', 'Person to ask for', { placeholder: 'optional' }),
+            field('phone', 'Phone', { type: 'tel' }), field('email', 'Email', { type: 'email' }),
+            field('address', 'Address', { wide: true, placeholder: 'Street, town, state' }),
+            field('website', 'Website', { wide: true, placeholder: 'optional' }),
+            field('notes', 'Notes', { wide: true, area: true, placeholder: 'Gate code, where to park, best light, hours, prices…' }),
+          ),
+          el('p', { class: 'msg', role: 'status' }),
+          el('div', { class: 'add__go' }, el('button', { type: 'submit', class: 'btn btn--primary', textContent: c.id ? 'Save' : 'Add contact' }), del),
+        );
+        f.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const m = f.querySelector('.msg') as HTMLElement;
+          m.classList.remove('msg--bad');
+          try {
+            const res = await api('contacts', { action: 'save', id: c.id || undefined, ...Object.fromEntries(new FormData(f)) });
+            const i = contacts.findIndex((x) => x.id === res.contact.id);
+            if (i >= 0) contacts[i] = res.contact; else contacts.push(res.contact);
+            renderClientNames();
+            openContact(res.contact.id);
+            ($('client-page').querySelector('.msg') as HTMLElement).textContent = c.id ? 'Saved.' : 'Added.';
+          } catch (err) { m.textContent = (err as Error).message; m.classList.add('msg--bad'); }
+        });
+        const extra: HTMLElement[] = [];
+        // A barn's page lists the clients whose "Barn or farm" is this barn
+        if (c.id && c.category === 'Barns & farms') {
+          const here = (state?.clients ?? []).filter((x) => sameBarn(barnsOf[x.id], c.name));
+          extra.push(el('div', { class: 'client__history' },
+            el('h3', { class: 'sub', textContent: 'Clients at this barn' }),
+            here.length
+              ? el('ul', { class: 'links' }, ...here.map((x) => { const b = el('button', { type: 'button', class: 'linkish', textContent: x.name || x.email }); b.addEventListener('click', () => openClient(x.id)); return el('li', {}, b); }))
+              : el('p', { class: 'hint', textContent: `None yet. On a client's page, type "${c.name}" under Barn or farm and they'll show here.` }),
+          ));
+        }
+        page.replaceChildren(f, ...extra);
+        if (!c.id) (f.querySelector('#ct-name') as HTMLInputElement).focus();
+        if (window.matchMedia('(max-width: 52rem)').matches) page.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      $('contact-new').addEventListener('click', () => openContact(null));
 
       async function openClient(id: string) {
         const page = $('client-page');
-        document.querySelectorAll<HTMLElement>('.name').forEach((b) => b.classList.toggle('is-on', b.dataset.id === id));
+        markOpen(id);
         page.replaceChildren(el('p', { class: 'hint', textContent: 'Opening…' }));
         try {
           const d = await api(`clients/${id}`);
@@ -1236,9 +1373,17 @@ const services = booking.services.flatMap((g) =>
             el('h3', { class: 'client__name', textContent: c.name || c.email }),
             el('p', { class: 'client__money', textContent: `Paid ${money(d.paid)}${d.owed ? ` · owes ${money(d.owed)}` : ''}` }),
           ),
+          ...[reachLinks({ phone: c.phone, email: c.email, address: [c.address, c.city, c.state, c.zip].filter(Boolean).join(', ') })].filter(Boolean) as HTMLElement[],
           el('div', { class: 'grid' },
             field('horses', 'Horses', { wide: true, area: true, hint: 'Names, and anything worth remembering: "Daisy (grey mare, spooks at umbrellas), Duke (bay gelding)"' }),
-            field('barn', 'Barn or farm'),
+            (() => {
+              const w = field('barn', 'Barn or farm');
+              (w.querySelector('input') as HTMLInputElement).setAttribute('list', 'barn-names');
+              const barn = contacts.find((x) => x.category === 'Barns & farms' && sameBarn(x.name, c.barn ?? ''));
+              if (barn) { const b = el('button', { type: 'button', class: 'linkish small', textContent: `Open ${barn.name} in contacts` }); b.addEventListener('click', () => openContact(barn.id)); w.append(b); }
+              w.append(el('datalist', { id: 'barn-names' }, ...contacts.filter((x) => x.category === 'Barns & farms').map((x) => el('option', { value: x.name }))));
+              return w;
+            })(),
             el('div', { class: 'f' }, el('label', { htmlFor: 'cl-contact', textContent: 'Best way to reach them' }), contact),
             field('notes', 'Notes', { wide: true, area: true }),
           ),
@@ -1259,7 +1404,9 @@ const services = booking.services.flatMap((g) =>
           e.preventDefault();
           const m = f.querySelector('.msg') as HTMLElement;
           try {
-            const res = await api(`clients/${c.id}`, Object.fromEntries(new FormData(f)));
+            const sent = Object.fromEntries(new FormData(f)) as Record<string, string>;
+            const res = await api(`clients/${c.id}`, sent);
+            if (sent.barn?.trim()) barnsOf[c.id] = sent.barn.trim(); else delete barnsOf[c.id];
             renderClient(res);
             const again = $('client-page').querySelector('.msg') as HTMLElement;
             again.textContent = 'Saved.';
@@ -1733,6 +1880,17 @@ const services = booking.services.flatMap((g) =>
       .office .client__contact .grid { margin-top: var(--space-s); }
       .office .client__history { margin-top: var(--space-l); }
 
+      /* Contacts */
+      .office .cats { display: flex; flex-wrap: wrap; gap: var(--space-3xs); margin: 0 0 var(--space-s); }
+      .office .cat { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 2.5rem; padding: 0.35rem 0.8rem; background: transparent; border: 1px solid rgb(16 47 39 / 0.35); color: var(--forest); font: 600 0.8125rem var(--font-body); cursor: pointer; border-radius: 0; }
+      .office .cat:hover { border-color: var(--forest); }
+      .office .cat[aria-pressed='true'] { background: var(--forest); border-color: var(--forest); color: var(--ivory); }
+      .office .cat__n { font-weight: 500; opacity: 0.7; font-size: 0.75rem; }
+      .office .names__head { padding: 0.9rem 0.6rem 0.35rem; font: 600 0.72rem var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--forest-muted); border-bottom: 1px solid rgb(16 47 39 / 0.18); background: var(--ivory); position: sticky; top: 0; }
+      .office .names__empty { padding: 0.8rem 0.6rem; }
+      .office .reach { margin: 0 0 var(--space-s); }
+      .office .links { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-m); }
+
       /* Inquiries */
       .office .seg { display: inline-flex; border: 1px solid var(--forest); }
       .office .seg__b { background: none; border: 0; padding: 0.5rem 1rem; font: 600 0.75rem var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--forest); cursor: pointer; min-height: 2.5rem; }
@@ -1927,7 +2085,7 @@ const services = booking.services.flatMap((g) =>
         .office .row { grid-template-columns: 1fr; }
         .office .rider { grid-template-columns: 1fr 1fr; }
         .office .rider .f:nth-child(-n+3) { grid-column: 1 / -1; }
-        .office .tab { padding-inline: 0.5rem; letter-spacing: 0.06em; font-size: 0.72rem; }
+        .office .tab { padding-inline: 0.42rem; letter-spacing: 0.05em; font-size: 0.72rem; }
         .office .item { grid-template-columns: 1fr 1fr; }
         .office .item__service { grid-column: 1 / -1; }
         .office .item__line { grid-column: 1 / -1; }

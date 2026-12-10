@@ -26,7 +26,7 @@ Client details are kept in your Stripe account, not in the website files.
 
 ## The four tabs
 
-At the top of the Office page: **Today** (sessions, printing, editing), **Calendar**, **Clients**, **Inquiries** (with a count of ones waiting) and **Money** (income, expenses, settings).
+At the top of the Office page: **Today** (sessions, printing, editing), **Calendar**, **Contacts**, **Inquiries** (with a count of ones waiting) and **Money** (income, expenses, settings).
 
 ## Day to day
 
@@ -50,9 +50,15 @@ A month view (or **Week**, for more detail) of every session and every gallery d
 - On a phone, days show small colored bars; tap a day to see what's on it.
 - **Add a reminder** (next to "Add a session on this day"): a note on that day, with an optional time, for anything that isn't a session. Reminders show on the calendar with a dashed border, on the Today tab on their day, and in that morning's email. Press **Done** when it's handled. A reminder that isn't done stays in the morning email for up to 2 weeks.
 
-## Clients
+## Contacts
 
-Search by name, phone or email. Each client has a page for **Horses** (names, and anything worth remembering), **Barn or farm**, **Best way to reach them**, and **Notes**. It also shows every session they've had and what they've paid or still owe. **New session for them** opens the form with their details filled in. Contact details changed here also change on their invoices.
+Everyone in one list, sorted into categories: **Clients** (from Stripe), **Barns & farms**, **Shows & show secretaries**, **Trainers & riders**, **Vets & farriers**, **Print lab & vendors**, **Photographers** and **Other**. Press a category button to see just that group, or search by name, phone, email or notes.
+
+- **+ Add a contact** for anyone who isn't a client: pick the category, then fill in the name, person to ask for, phone, email, address, website and notes (gate code, where to park, hours…).
+- Each contact has **Call**, **Text**, **Email**, **Directions** and **Website** buttons for whatever you've filled in.
+- **Clients** have a page for **Horses**, **Barn or farm**, **Best way to reach them** and **Notes**, plus every session they've had and what they've paid or still owe. **New session for them** opens the form with their details filled in. Contact details changed here also change on their invoices.
+- **Barns and clients are linked:** type a barn's name under a client's **Barn or farm**, and the barn's page lists them under **Clients at this barn**.
+- Barns and shows are suggested in the **Where** box when you add a session, with their address.
 
 ## Inquiries
 
