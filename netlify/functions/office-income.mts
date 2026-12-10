@@ -10,6 +10,8 @@
  */
 import type Stripe from 'stripe';
 import { HttpError, TIMEZONE, handle, json, requireSignIn, stripe } from '../lib/office.mts';
+import { type Expense, type Trip, getSettings, getYearList } from '../lib/store.mts';
+import { sessionTrips } from '../lib/trips.mts';
 
 const inZone = (unix: number) => {
   const [y, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: TIMEZONE }).format(new Date(unix * 1000)).split('-');
@@ -95,11 +97,30 @@ export default handle(async (req) => {
   const card = months.reduce((a, m) => a + m.card, 0);
   const cash = months.reduce((a, m) => a + m.cash, 0);
   payments.sort((a, b) => a.date.localeCompare(b.date));
+
+  // Expenses and mileage, for an estimated profit
+  const [expenses, trips, fromSessions, settings] = await Promise.all([
+    getYearList<Expense>('expenses', year), getYearList<Trip>('trips', year), sessionTrips(year), getSettings(),
+  ]);
+  const byCategory = new Map<string, number>();
+  for (const e of expenses) byCategory.set(e.category, (byCategory.get(e.category) ?? 0) + e.amount);
+  const spent = expenses.reduce((a, e) => a + e.amount, 0);
+  const allTrips = [...fromSessions, ...trips].sort((a, b) => a.date.localeCompare(b.date));
+  const miles = Math.round(allTrips.reduce((a, t) => a + t.miles, 0) * 10) / 10;
+  const rate = settings.mileageRates[String(year)] ?? null;
+  const mileageDeduction = rate ? Math.round(miles * rate * 100) : 0;
   return json({
     year,
     thisYear,
     timezone: TIMEZONE,
-    totals: { total: card + cash, card, cash, fees, refunds, cardGross },
+    totals: {
+      total: card + cash, card, cash, fees, refunds, cardGross,
+      expenses: spent, mileageDeduction,
+      profit: card + cash - refunds - fees - spent - mileageDeduction,
+    },
+    expenses: expenses.sort((a, b) => a.date.localeCompare(b.date)),
+    expenseCategories: [...byCategory.entries()].map(([category, amount]) => ({ category, amount })).sort((a, b) => b.amount - a.amount),
+    mileage: { miles, rate, trips: allTrips },
     months,
     services: [...services.values()].filter((r) => r.amount !== 0).sort((a, b) => b.amount - a.amount),
     payments,

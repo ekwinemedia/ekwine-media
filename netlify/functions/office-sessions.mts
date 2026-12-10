@@ -5,9 +5,10 @@
  */
 import type Stripe from 'stripe';
 import {
-  DAYS_UNTIL_DUE, DELIVER_AFTER_DAYS, HttpError, PAPER_FOOTER, SEND_AFTER_DAYS, TIMEZONE,
+  DAYS_UNTIL_DUE, DELIVER_AFTER_DAYS, HttpError, MAX_ITEMS, TRAVEL, PAPER_FOOTER, SEND_AFTER_DAYS, TIMEZONE,
   addDays, addItems, handle, isDate, json, listSessions, longDate, parseItems, requireSignIn, stripe, summary, toRow, today,
 } from '../lib/office.mts';
+import { getSettings } from '../lib/store.mts';
 
 const text = (v: unknown, max = 200) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
@@ -22,7 +23,15 @@ export default handle(async (req) => {
   if (req.method !== 'POST') throw new HttpError(405, 'Not allowed.');
 
   const b = (await req.json().catch(() => ({}))) as Record<string, unknown>;
+  const miles = Math.max(0, Math.round(Number(b.miles) * 10) / 10) || 0;
   const items = parseItems(b.items);
+  // Travel fee: one line, miles × your rate, when you tick "Add a travel fee"
+  if (b.chargeTravel === true && miles > 0) {
+    const { travelRate } = await getSettings();
+    if (!travelRate) throw new HttpError(400, 'Set your travel fee per mile first (Money → Settings).');
+    if (items.length >= MAX_ITEMS) throw new HttpError(400, `At most ${MAX_ITEMS} lines per session, including travel.`);
+    items.push({ service: TRAVEL, qty: Math.round(miles), unit: Math.round(travelRate * 100) });
+  }
   const service = summary(items);
   const date = b.date;
   if (!isDate(date)) throw new HttpError(400, 'Add the session date.');
@@ -43,6 +52,7 @@ export default handle(async (req) => {
     delivery: paper ? 'paper' : 'email',
     send_on: sendOn,
     printed: 'no',
+    miles: miles ? String(miles) : '',
     stage: 'todo',
     deliver_by: isDate(b.deliverBy) ? b.deliverBy : addDays(date, DELIVER_AFTER_DAYS),
   };

@@ -11,6 +11,7 @@
  *   send_on        = "2027-03-16"   (the day the daily run finalizes it)
  *   stage          = "todo" | "editing" | "delivered"
  *   deliver_by     = "2027-03-21"   (when the gallery or film is due to the client)
+ *   miles          = "42"           (round trip, for the mileage log; optional)
  *
  * Settings, in Netlify → Site configuration → Environment variables:
  *   STRIPE_SECRET_KEY   Stripe → Developers → API keys → Secret key (sk_live_… or sk_test_…)
@@ -123,6 +124,8 @@ export const isDate = (s: unknown): s is string => typeof s === 'string' && /^\d
 // ── Services on a session (one invoice line each) ─────────────────────
 export type Item = { service: string; qty: number; unit: number /* cents each */ };
 export const MAX_ITEMS = 10;
+/** The service name used for the travel fee line */
+export const TRAVEL = 'Travel';
 const usd = (cents: number) => (cents / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 
 /** Reads and checks the services sent by the Office page. */
@@ -157,7 +160,9 @@ export async function addItems(customer: string, invoice: string, items: Item[])
       invoice,
       currency: 'usd',
       amount: i.qty * i.unit,
-      description: i.qty > 1 ? `${i.service} × ${i.qty} (${usd(i.unit)} each)` : i.service,
+      description: i.service === TRAVEL
+        ? `Travel: ${i.qty} miles at ${usd(i.unit)} a mile`
+        : i.qty > 1 ? `${i.service} × ${i.qty} (${usd(i.unit)} each)` : i.service,
       metadata: { service: i.service, qty: String(i.qty), unit_cents: String(i.unit) },
     });
   }
@@ -192,6 +197,7 @@ export function toRow(inv: Stripe.Invoice) {
     id: inv.id,
     number: inv.number,
     status: inv.status, // draft | open | paid | void | uncollectible
+    customerId: c?.id ?? (typeof inv.customer === 'string' ? inv.customer : ''),
     client: c?.name || inv.customer_name || '',
     email: c?.email || inv.customer_email || '',
     phone: c?.phone || '',
@@ -203,6 +209,7 @@ export function toRow(inv: Stripe.Invoice) {
     time: m.session_time ?? '',
     sendOn: m.send_on ?? '',
     stage: (m.stage === 'editing' || m.stage === 'delivered' ? m.stage : 'todo') as 'todo' | 'editing' | 'delivered',
+    miles: Number(m.miles) || 0,
     deliverBy: m.deliver_by || (m.session_date ? addDays(m.session_date, DELIVER_AFTER_DAYS) : ''),
     delivery: m.delivery === 'paper' ? 'paper' : 'email',
     printed: m.printed === 'yes',

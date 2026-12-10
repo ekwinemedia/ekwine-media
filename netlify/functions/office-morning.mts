@@ -6,6 +6,7 @@
  * 2. Emails you "Today's list" (see lib/morning.mts).
  */
 import { listSessions, sendSession, toRow, today } from '../lib/office.mts';
+import { listInquiries } from '../lib/store.mts';
 import { buildMorning, mailReady, sendMorning } from '../lib/morning.mts';
 
 export default async () => {
@@ -29,7 +30,8 @@ export default async () => {
   // Read again so today's list shows the invoices just sent as sent
   const rows = (sent.length ? await listSessions() : sessions).map(toRow);
   const sentIds = new Set(sent.map((i) => i.id));
-  await sendMorning(buildMorning(rows, day, rows.filter((r) => sentIds.has(r.id))));
+  const inquiries = await listInquiries().catch((err) => { console.error('Inquiries unavailable:', err); return []; });
+  await sendMorning(buildMorning(rows, day, rows.filter((r) => sentIds.has(r.id)), inquiries));
   console.log("Today's list emailed");
 };
 

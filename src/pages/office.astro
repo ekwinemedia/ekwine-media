@@ -29,7 +29,6 @@ const services = booking.services.flatMap((g) =>
       <div class="wrap bar__inner">
         <Logo variant="name" tone="ivory" alt="EKWINE Media" />
         <span class="bar__title">Office</span>
-        <a class="bar__link" href="#income" id="income-link" hidden>Income</a>
         <button class="bar__out" type="button" id="signout" hidden>Sign out</button>
       </div>
     </header>
@@ -46,28 +45,74 @@ const services = booking.services.flatMap((g) =>
     </main>
 
     <main id="app" class="wrap app" hidden>
+      <nav class="tabs" aria-label="Office">
+        <a class="tab" href="#today" data-go="today">Today</a>
+        <a class="tab" href="#clients" data-go="clients">Clients</a>
+        <a class="tab" href="#inquiries" data-go="inquiries">Inquiries <span class="tab__count" id="inq-count" hidden></span></a>
+        <a class="tab" href="#money" data-go="money">Money</a>
+      </nav>
       <p class="msg msg--top" role="status" id="status"></p>
-      <p class="morning">
+      <p class="morning" data-tab="today">
         <span>Each morning <strong>Today's list</strong> arrives by email: sessions, galleries due, invoices to print, and who hasn't paid.</span>
         <button class="linkish" type="button" id="morning-now">Email it to me now</button>
       </p>
 
       <!-- Paper invoices to print and hand over -->
-      <section class="block block--print" id="print-block" hidden aria-labelledby="print-title">
+      <section class="block block--print" data-tab="today" id="print-block" hidden aria-labelledby="print-title">
         <h2 class="head" id="print-title">To print</h2>
         <p class="hint">These clients don't have email. Print the invoice, hand it over or mail it, then tick it off.</p>
         <ul class="rows" id="print-list"></ul>
       </section>
 
       <!-- Shot → editing → delivered -->
-      <section class="block" aria-labelledby="edit-title" id="edit-block">
+      <section class="block" data-tab="today" aria-labelledby="edit-title" id="edit-block">
         <h2 class="head" id="edit-title">Editing &amp; delivery</h2>
         <p class="hint">Sessions that have happened, soonest due first. Anything due within 3 days, or late, is in your morning email.</p>
         <ul class="rows" id="edit-list"></ul>
       </section>
 
-      <section class="block" aria-labelledby="add-title" id="add-block">
-        <h2 class="head" id="add-title">Add a session</h2>
+      <section class="block" data-tab="today" aria-labelledby="add-title" id="add-block">
+        <div class="block__head">
+          <h2 class="head" id="add-title">Add a session</h2>
+          <button class="mini mini--ghost" type="button" id="showday-open">Show day: add many riders</button>
+        </div>
+
+        <!-- Show day: set the show once, then rider after rider -->
+        <form id="showday" class="sheet showday" hidden>
+          <h3 class="sub">Show day</h3>
+          <p class="hint">Fill in the show once, then add each rider. Each rider gets their own invoice, 2 days after the show. Riders without an email get a paper invoice.</p>
+          <div class="grid">
+            <div class="f f--wide"><label for="sd-show">Show</label><input id="sd-show" required placeholder="e.g. Spring Classic" autocomplete="off" /></div>
+            <div class="f"><label for="sd-date">Date</label><input id="sd-date" type="date" required /></div>
+            <div class="f"><label for="sd-place">Show grounds <span class="opt">(optional)</span></label><input id="sd-place" autocomplete="off" /></div>
+            <div class="f"><label for="sd-deliver">Deliver galleries by</label><input id="sd-deliver" type="date" required /></div>
+            <div class="f"><label for="sd-service">Usual service</label><input id="sd-service" list="services" autocomplete="off" /></div>
+            <div class="f"><label for="sd-price">Usual price ($)</label><input id="sd-price" type="number" min="0" step="0.01" inputmode="decimal" /></div>
+          </div>
+          <h3 class="sub sub--gap">Riders</h3>
+          <ol class="riders" id="riders"></ol>
+          <template id="rider-tpl">
+            <li class="rider">
+              <div class="f"><label>Rider or owner</label><input class="r-name" list="clients" autocomplete="off" /></div>
+              <div class="f"><label>Email <span class="opt">(optional)</span></label><input class="r-email" type="email" autocomplete="off" /></div>
+              <div class="f"><label>Service</label><input class="r-service" list="services" autocomplete="off" /></div>
+              <div class="f r-small"><label>How many</label><input class="r-qty" type="number" min="1" step="1" value="1" inputmode="numeric" /></div>
+              <div class="f r-small"><label>Price each ($)</label><input class="r-price" type="number" min="0" step="0.01" inputmode="decimal" /></div>
+              <button class="item__remove" type="button">Remove</button>
+              <p class="rider__msg"></p>
+            </li>
+          </template>
+          <div class="items__foot">
+            <button class="mini mini--ghost" type="button" id="rider-add">+ Add rider</button>
+            <p class="items__total">Show total <strong id="sd-total">$0.00</strong></p>
+          </div>
+          <p class="msg" role="alert" id="sd-msg"></p>
+          <div class="add__go">
+            <button class="btn btn--primary" type="submit" id="sd-go">Add all riders</button>
+            <button class="btn btn--ghost" type="button" id="showday-close">Close</button>
+          </div>
+        </form>
+
         <form id="add-form" class="sheet add">
           <p class="editing" id="editing" hidden></p>
           <fieldset class="client-fields">
@@ -128,6 +173,10 @@ const services = booking.services.flatMap((g) =>
               <div class="f"><label for="time">Start time <span class="opt">(optional)</span></label><input id="time" name="time" type="time" /></div>
               <div class="f"><label for="deliverBy">Deliver gallery by</label><input id="deliverBy" name="deliverBy" type="date" required /></div>
               <div class="f f--wide"><label for="location">Where <span class="opt">(optional)</span></label><input id="location" name="location" autocomplete="off" /></div>
+              <div class="f"><label for="miles">Miles driven <span class="opt">(round trip, for your mileage log)</span></label><input id="miles" name="miles" type="number" min="0" step="0.1" inputmode="decimal" /></div>
+              <div class="f travel" id="travel-wrap" hidden>
+                <label class="check"><input type="checkbox" id="charge-travel" /> <span id="travel-label">Add a travel fee</span></label>
+              </div>
               <div class="f f--wide"><label for="notes">Notes for you <span class="opt">(optional, not on the invoice)</span></label><textarea id="notes" name="notes" rows="2"></textarea></div>
             </div>
           </fieldset>
@@ -140,24 +189,52 @@ const services = booking.services.flatMap((g) =>
         </form>
       </section>
 
-      <section class="block" aria-labelledby="up-title">
+      <section class="block" data-tab="today" aria-labelledby="up-title">
         <h2 class="head" id="up-title">Coming up</h2>
         <p class="hint">Invoices not sent yet. You can still edit them until the morning the invoice goes out.</p>
         <ul class="rows" id="up-list"></ul>
       </section>
 
-      <section class="block" aria-labelledby="owed-title">
+      <section class="block" data-tab="today" aria-labelledby="owed-title">
         <h2 class="head" id="owed-title">Waiting for payment</h2>
         <ul class="rows" id="owed-list"></ul>
       </section>
 
-      <section class="block" aria-labelledby="paid-title">
+      <section class="block" data-tab="today" aria-labelledby="paid-title">
         <h2 class="head" id="paid-title">Paid</h2>
         <ul class="rows" id="paid-list"></ul>
       </section>
 
+      <!-- Client book -->
+      <section class="block" data-tab="clients" aria-labelledby="clients-title">
+        <h2 class="head" id="clients-title">Clients</h2>
+        <div class="book">
+          <div class="book__list">
+            <label for="client-search" class="visually-hidden">Find a client</label>
+            <input id="client-search" type="search" placeholder="Find a client by name, email or phone" autocomplete="off" />
+            <ul class="names" id="client-names"></ul>
+          </div>
+          <div class="book__page" id="client-page">
+            <p class="hint">Pick a client to see their horses, notes and history.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inquiries from the booking form -->
+      <section class="block" data-tab="inquiries" aria-labelledby="inq-title">
+        <div class="block__head">
+          <h2 class="head" id="inq-title">Inquiries</h2>
+          <div class="seg" role="group" aria-label="Show">
+            <button type="button" class="seg__b" data-inq="open" aria-pressed="true">Waiting</button>
+            <button type="button" class="seg__b" data-inq="all" aria-pressed="false">All</button>
+          </div>
+        </div>
+        <p class="hint">Messages from the booking form on your website. Anything still waiting after you've seen it is in your morning email until you mark it.</p>
+        <ul class="rows" id="inq-list"></ul>
+      </section>
+
       <!-- The year's income, for taxes -->
-      <section class="block income" id="income" aria-labelledby="income-title">
+      <section class="block income" data-tab="money" id="income" aria-labelledby="income-title">
         <div class="income__head">
           <h2 class="head" id="income-title">Income</h2>
           <div class="income__pick">
@@ -175,6 +252,9 @@ const services = booking.services.flatMap((g) =>
             <div class="tile"><dt>Cash or check</dt><dd id="t-cash"></dd></div>
             <div class="tile"><dt>Stripe fees</dt><dd id="t-fees"></dd></div>
             <div class="tile"><dt>Refunds</dt><dd id="t-refunds"></dd></div>
+            <div class="tile"><dt>Expenses</dt><dd id="t-expenses"></dd></div>
+            <div class="tile"><dt>Mileage deduction</dt><dd id="t-mileage"></dd></div>
+            <div class="tile tile--lead"><dt>Estimated profit</dt><dd id="t-profit"></dd></div>
           </dl>
           <p class="hint" id="income-note"></p>
           <div class="income__tables">
@@ -197,7 +277,62 @@ const services = booking.services.flatMap((g) =>
             <button class="btn btn--primary" type="button" id="income-csv">Download spreadsheet</button>
             <button class="btn btn--ghost" type="button" id="income-print">Print</button>
           </div>
+          <p class="hint small">The estimated profit is earnings minus refunds, Stripe fees, expenses and the mileage deduction. It's a guide for planning, not tax advice: your accountant has the final word.</p>
         </div>
+      </section>
+
+      <!-- Expenses and mileage -->
+      <section class="block" data-tab="money" aria-labelledby="exp-title">
+        <h2 class="head" id="exp-title">Expenses &amp; mileage</h2>
+        <p class="hint">Add a cost as soon as you pay it, with a photo of the receipt. Session miles are logged for you; add other business drives here.</p>
+        <div class="two">
+          <form class="sheet mini-form" id="exp-form">
+            <h3 class="sub">Add an expense</h3>
+            <div class="f"><label for="exp-date">Date</label><input id="exp-date" type="date" required /></div>
+            <div class="f"><label for="exp-amount">Amount ($)</label><input id="exp-amount" type="number" min="0.01" step="0.01" inputmode="decimal" required /></div>
+            <div class="f"><label for="exp-cat">What for</label><select id="exp-cat"></select></div>
+            <div class="f"><label for="exp-note">Note <span class="opt">(where, what)</span></label><input id="exp-note" autocomplete="off" placeholder="e.g. B&amp;H: 2 SD cards" /></div>
+            <div class="f"><label for="exp-receipt">Receipt <span class="opt">(photo or PDF, optional)</span></label><input id="exp-receipt" type="file" accept="image/*,application/pdf" /></div>
+            <p class="msg" role="alert" id="exp-msg"></p>
+            <button class="btn btn--primary" type="submit" id="exp-go">Add expense</button>
+          </form>
+          <form class="sheet mini-form" id="trip-form">
+            <h3 class="sub">Add a drive</h3>
+            <div class="f"><label for="trip-date">Date</label><input id="trip-date" type="date" required /></div>
+            <div class="f"><label for="trip-miles">Miles (round trip)</label><input id="trip-miles" type="number" min="0.1" step="0.1" inputmode="decimal" required /></div>
+            <div class="f"><label for="trip-purpose">Where and why</label><input id="trip-purpose" required autocomplete="off" placeholder="e.g. Scouting the Spring Classic grounds" /></div>
+            <p class="msg" role="alert" id="trip-msg"></p>
+            <button class="btn btn--primary" type="submit" id="trip-go">Add drive</button>
+          </form>
+        </div>
+        <div class="income__tables">
+          <div>
+            <h3 class="sub">Expenses <span class="sub__total" id="exp-total"></span></h3>
+            <ul class="rows rows--tight" id="exp-list"></ul>
+          </div>
+          <div>
+            <h3 class="sub">Drives <span class="sub__total" id="trip-total"></span></h3>
+            <ul class="rows rows--tight" id="trip-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section class="block" data-tab="money" aria-labelledby="set-title">
+        <h2 class="head" id="set-title">Settings</h2>
+        <form class="sheet mini-form settings" id="set-form">
+          <div class="f">
+            <label for="set-travel">Travel fee you charge, per mile ($) <span class="opt">(empty = no travel fees)</span></label>
+            <input id="set-travel" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 0.75" />
+          </div>
+          <div class="f">
+            <label for="set-irs">IRS mileage rate for <span id="set-irs-year"></span> ($ per mile)</label>
+            <input id="set-irs" type="number" min="0" step="0.005" inputmode="decimal" />
+            <p class="hint small">The IRS sets this each December. 2026 is $0.725. Search "IRS standard mileage rate" for a new year.</p>
+          </div>
+          <p class="msg" role="status" id="set-msg"></p>
+          <button class="btn btn--primary" type="submit">Save settings</button>
+        </form>
       </section>
     </main>
 
@@ -206,13 +341,22 @@ const services = booking.services.flatMap((g) =>
         id: string; number: string | null; status: string; client: string; email: string; phone: string;
         service: string; items: Item[]; location: string; notes: string; date: string; time: string; sendOn: string;
         delivery: 'email' | 'paper'; printed: boolean; stage: 'todo' | 'editing' | 'delivered'; deliverBy: string; total: number; due: number; currency: string;
-        pdf: string | null; link: string | null;
+        pdf: string | null; link: string | null; customerId: string; miles: number;
+      };
+      type Settings = { travelRate: number | null; mileageRates: Record<string, number> };
+      type Inq = {
+        id: string; created: string; status: 'new' | 'replied' | 'booked' | 'declined'; updated: string;
+        name: string; email: string; phone: string; service: string; when: string; location: string;
+        horses: string; budget: string; found: string; message: string;
       };
       type Item = { service: string; qty: number; unit: number };
       type Client = { id: string; name: string; email: string; phone: string; paper: boolean };
 
       const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
       let state: { sessions: Row[]; clients: Client[]; today: string; sendAfter: number; deliverAfter: number; timezone: string } | null = null;
+      let settings: Settings = { travelRate: null, mileageRates: {} };
+      let categories: string[] = [];
+      let inquiries: Inq[] = [];
 
       async function api(path: string, body?: unknown) {
         const res = await fetch(`/api/office/${path}`, body === undefined
@@ -228,7 +372,6 @@ const services = booking.services.flatMap((g) =>
         $('signin').hidden = which !== 'signin';
         $('app').hidden = which !== 'app';
         $('signout').hidden = which !== 'app';
-        $('income-link').hidden = which !== 'app';
         if (which === 'signin') $('pw').focus();
       }
 
@@ -416,10 +559,37 @@ const services = booking.services.flatMap((g) =>
       }
 
       async function load() {
-        state = await api('sessions');
+        const [sess, set, inq] = await Promise.all([
+          api('sessions'), api('settings'),
+          api('inquiries').catch(() => ({ inquiries: [] })), // never block the page on inquiries
+        ]);
+        state = sess;
+        settings = set.settings;
+        categories = set.categories;
+        inquiries = inq.inquiries;
         show('app');
         render();
+        renderInquiries();
+        renderClientNames();
+        fillSettings();
+        syncTravel();
+        route();
       }
+
+      // ── Tabs: Today, Clients, Inquiries, Money (the address keeps the tab, so Back works) ──
+      const TABS = ['today', 'clients', 'inquiries', 'money'];
+      let moneyLoaded = false;
+      function route() {
+        const want = location.hash.slice(1);
+        const tab = TABS.includes(want) ? want : 'today';
+        $('app').dataset.at = tab;
+        document.querySelectorAll<HTMLAnchorElement>('.tab').forEach((a) => {
+          if (a.dataset.go === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+        });
+        if (tab === 'money' && !moneyLoaded && state) { moneyLoaded = true; showIncome(); }
+      }
+      window.addEventListener('hashchange', route);
+      function goTab(tab: string) { if (location.hash !== `#${tab}`) location.hash = tab; route(); window.scrollTo({ top: 0 }); }
 
       function say(text: string, bad = false) {
         const m = $('status');
@@ -496,6 +666,21 @@ const services = booking.services.flatMap((g) =>
       }
       $('add-item').addEventListener('click', () => addItemRow().focus());
 
+      // ── Miles and the travel fee ──
+      const milesIn = $<HTMLInputElement>('miles');
+      const travelChk = $<HTMLInputElement>('charge-travel');
+      function syncTravel() {
+        const rate = settings.travelRate;
+        const mi = Math.round(Number(milesIn.value) || 0);
+        $('travel-wrap').hidden = !rate || !!editing;
+        if (!rate) return;
+        const cents = Math.round(rate * 100);
+        $('travel-label').textContent = mi
+          ? `Add a travel fee: ${mi} miles × ${money(cents)} = ${money(mi * cents)}`
+          : `Add a travel fee (${money(cents)} a mile)`;
+      }
+      milesIn.addEventListener('input', syncTravel);
+
       // ── Editing a session that hasn't gone out yet ──
       let editing: Row | null = null;
       function startEdit(r: Row) {
@@ -513,6 +698,8 @@ const services = booking.services.flatMap((g) =>
         deliverTouched = true;
         $<HTMLInputElement>('location').value = r.location;
         $<HTMLTextAreaElement>('notes').value = r.notes;
+        milesIn.value = r.miles ? String(r.miles) : '';
+        syncTravel();
         $('add-go').textContent = 'Save changes';
         $('edit-cancel').hidden = false;
         $('add-block').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -531,6 +718,8 @@ const services = booking.services.flatMap((g) =>
         itemsList.replaceChildren();
         addItemRow();
         syncClient();
+        syncTravel();
+        bookingInquiry = null;
       }
       $('edit-cancel').addEventListener('click', resetForm);
 
@@ -557,14 +746,16 @@ const services = booking.services.flatMap((g) =>
         btn.disabled = true;
         try {
           if (editing) {
-            const { session } = await api(`sessions/${editing.id}`, { action: 'change', items, date: data.date, time: data.time, deliverBy: data.deliverBy, location: data.location, notes: data.notes });
+            const { session } = await api(`sessions/${editing.id}`, { action: 'change', items, date: data.date, time: data.time, deliverBy: data.deliverBy, location: data.location, notes: data.notes, miles: data.miles });
             resetForm();
             await load();
             say(`Saved ${session.client}'s session. If you changed the date or time, update it in Google Calendar too.`);
             btn.disabled = false;
             return;
           }
-          const { session } = await api('sessions', { ...data, items, clientId: picked?.id, delivery: form.classList.contains('is-paper') ? 'paper' : data.delivery });
+          const { session } = await api('sessions', { ...data, items, clientId: picked?.id, chargeTravel: travelChk.checked && !$('travel-wrap').hidden, delivery: form.classList.contains('is-paper') ? 'paper' : data.delivery });
+          // Booked from an inquiry: tick the inquiry off too
+          if (bookingInquiry) await api('inquiries', { id: bookingInquiry, status: 'booked' }).catch(() => {});
           resetForm();
           await load();
           say(`Added ${session.client}'s session. Add it to your calendar:`);
@@ -574,10 +765,422 @@ const services = booking.services.flatMap((g) =>
         btn.disabled = false;
       });
 
+      // ── Show day: one show, many riders ──
+      const sd = $<HTMLFormElement>('showday');
+      const riders = $('riders');
+      let riderNo = 0;
+      let sdDeliverTouched = false;
+      function addRider() {
+        const li = ($<HTMLTemplateElement>('rider-tpl').content.firstElementChild as HTMLElement).cloneNode(true) as HTMLElement;
+        const n = ++riderNo;
+        li.querySelectorAll('input').forEach((input) => {
+          input.id = `${input.className}-${n}`;
+          (input.previousElementSibling as HTMLLabelElement).htmlFor = input.id;
+        });
+        const svc = li.querySelector('.r-service') as HTMLInputElement;
+        const price = li.querySelector('.r-price') as HTMLInputElement;
+        svc.placeholder = $<HTMLInputElement>('sd-service').value;
+        price.placeholder = $<HTMLInputElement>('sd-price').value;
+        svc.addEventListener('input', () => {
+          const opt = [...$('services').querySelectorAll('option')].find((o) => o.value === svc.value);
+          if (opt?.dataset.price && !price.value) price.value = opt.dataset.price;
+          sdTotal();
+        });
+        li.querySelectorAll('input').forEach((i) => i.addEventListener('input', sdTotal));
+        (li.querySelector('.item__remove') as HTMLButtonElement).addEventListener('click', () => { li.remove(); if (!riders.children.length) addRider(); sdTotal(); });
+        riders.append(li);
+        sdTotal();
+        return li.querySelector('.r-name') as HTMLInputElement;
+      }
+      function readRiders() {
+        const usualSvc = $<HTMLInputElement>('sd-service').value.trim();
+        const usualPrice = $<HTMLInputElement>('sd-price').value;
+        return [...riders.querySelectorAll<HTMLElement>('.rider')].map((li) => {
+          const v = (c: string) => (li.querySelector(c) as HTMLInputElement).value.trim();
+          return { li, name: v('.r-name'), email: v('.r-email'), service: v('.r-service') || usualSvc, qty: Number(v('.r-qty')) || 1, price: Number(v('.r-price') || usualPrice) || 0 };
+        });
+      }
+      function sdTotal() {
+        const rs = readRiders().filter((r) => r.name);
+        $('sd-total').textContent = money(rs.reduce((a, r) => a + Math.round(r.price * 100) * r.qty, 0));
+        riders.querySelectorAll<HTMLElement>('.item__remove').forEach((b) => { b.hidden = riders.children.length < 2; });
+      }
+      // Usual service/price show as hints in every rider row
+      for (const id of ['sd-service', 'sd-price']) $(id).addEventListener('input', () => {
+        if (id === 'sd-service') {
+          const opt = [...$('services').querySelectorAll('option')].find((o) => o.value === $<HTMLInputElement>('sd-service').value);
+          if (opt?.dataset.price && !$<HTMLInputElement>('sd-price').value) $<HTMLInputElement>('sd-price').value = opt.dataset.price;
+        }
+        riders.querySelectorAll<HTMLInputElement>('.r-service').forEach((i) => { i.placeholder = $<HTMLInputElement>('sd-service').value; });
+        riders.querySelectorAll<HTMLInputElement>('.r-price').forEach((i) => { i.placeholder = $<HTMLInputElement>('sd-price').value; });
+        sdTotal();
+      });
+      $('sd-deliver').addEventListener('input', () => { sdDeliverTouched = true; });
+      $('sd-date').addEventListener('input', () => {
+        const v = $<HTMLInputElement>('sd-date').value;
+        if (sdDeliverTouched || !v) return;
+        const d = new Date(`${v}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + (state?.deliverAfter ?? 7));
+        $<HTMLInputElement>('sd-deliver').value = d.toISOString().slice(0, 10);
+      });
+      $('showday-open').addEventListener('click', () => {
+        resetForm();
+        sd.hidden = false; form.hidden = true; $('showday-open').hidden = true;
+        $('add-title').textContent = 'Add show-day sessions';
+        if (!riders.children.length) { addRider(); addRider(); addRider(); }
+        $('sd-show').focus();
+      });
+      function closeShowday() {
+        sd.hidden = true; form.hidden = false; $('showday-open').hidden = false;
+        $('add-title').textContent = 'Add a session';
+      }
+      $('showday-close').addEventListener('click', closeShowday);
+      $('rider-add').addEventListener('click', () => addRider().focus());
+      sd.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const msg = $('sd-msg');
+        msg.textContent = '';
+        const show = $<HTMLInputElement>('sd-show').value.trim();
+        const date = $<HTMLInputElement>('sd-date').value;
+        const deliverBy = $<HTMLInputElement>('sd-deliver').value;
+        const place = $<HTMLInputElement>('sd-place').value.trim();
+        const list = readRiders().filter((r) => r.name);
+        if (!list.length) { msg.textContent = 'Add at least one rider.'; return; }
+        const missing = list.find((r) => !r.service || !r.price);
+        if (missing) { msg.textContent = `Add a service and price for ${missing.name} (or fill in the usual service and price).`; return; }
+        const go = $<HTMLButtonElement>('sd-go');
+        go.disabled = true;
+        let added = 0;
+        for (const r of list) {
+          const note = r.li.querySelector('.rider__msg') as HTMLElement;
+          note.textContent = 'Adding…'; note.classList.remove('is-bad');
+          const known = state?.clients.find((c) => (c.name || c.email).toLowerCase() === r.name.toLowerCase());
+          try {
+            await api('sessions', {
+              name: r.name, email: r.email, clientId: known?.id,
+              delivery: (known ? known.email : r.email) ? 'email' : 'paper',
+              items: [{ service: r.service, qty: r.qty, price: r.price }],
+              date, deliverBy, location: [show, place].filter(Boolean).join(', '), notes: `Show: ${show}`,
+            });
+            added++;
+            r.li.remove();
+          } catch (err) { note.textContent = (err as Error).message; note.classList.add('is-bad'); }
+        }
+        go.disabled = false;
+        await load();
+        if (!riders.children.length) {
+          addRider(); addRider(); addRider();
+          closeShowday();
+          say(`Added ${added} rider${added === 1 ? '' : 's'} from ${show}. Their invoices go out 2 days after the show.`);
+        } else {
+          msg.textContent = `Added ${added}. The riders still listed need fixing: see the message under each.`;
+        }
+        sdTotal();
+      });
+
+      // ── Client book ──
+      function renderClientNames() {
+        const q = $<HTMLInputElement>('client-search').value.trim().toLowerCase();
+        const list = (state?.clients ?? []).filter((c) => !q || `${c.name} ${c.email} ${c.phone}`.toLowerCase().includes(q));
+        $('client-names').replaceChildren(...(list.length
+          ? list.slice(0, 300).map((c) => {
+              const b = el('button', { type: 'button', class: 'name' }, el('span', { class: 'name__n', textContent: c.name || c.email }), el('span', { class: 'name__s', textContent: c.email || c.phone || 'paper invoices' }));
+              b.dataset.id = c.id;
+              b.addEventListener('click', () => openClient(c.id));
+              return el('li', {}, b);
+            })
+          : [el('li', { class: 'hint', textContent: q ? 'Nobody by that name.' : 'No clients yet. They appear here once you add a session.' })]));
+      }
+      $('client-search').addEventListener('input', renderClientNames);
+
+      async function openClient(id: string) {
+        const page = $('client-page');
+        document.querySelectorAll<HTMLElement>('.name').forEach((b) => b.classList.toggle('is-on', b.dataset.id === id));
+        page.replaceChildren(el('p', { class: 'hint', textContent: 'Opening…' }));
+        try {
+          const d = await api(`clients/${id}`);
+          renderClient(d);
+          if (window.matchMedia('(max-width: 52rem)').matches) page.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (e) { page.replaceChildren(el('p', { class: 'msg msg--bad', textContent: (e as Error).message })); }
+      }
+
+      function renderClient(d: { client: Record<string, string>; sessions: Row[]; paid: number; owed: number }) {
+        const c = d.client;
+        const page = $('client-page');
+        const f = el('form', { class: 'sheet client-form' });
+        const field = (key: string, label: string, opts: { wide?: boolean; area?: boolean; type?: string; hint?: string } = {}) => {
+          const id = `cl-${key}`;
+          const input = opts.area ? el('textarea', { id, name: key, rows: 3, value: c[key] ?? '' }) : el('input', { id, name: key, type: opts.type ?? 'text', value: c[key] ?? '', autocomplete: 'off' });
+          return el('div', { class: `f${opts.wide ? ' f--wide' : ''}` }, el('label', { htmlFor: id, textContent: label }), input, opts.hint ? el('p', { class: 'hint small', textContent: opts.hint }) : null);
+        };
+        const contact = el('select', { id: 'cl-contact', name: 'contact' });
+        for (const o of ['', 'Phone call', 'Text', 'Email', 'In person', 'Through the barn or a neighbor']) contact.append(el('option', { value: o, textContent: o || 'Best way to reach them…', selected: o === c.contact }));
+        f.append(
+          el('div', { class: 'client__top' },
+            el('h3', { class: 'client__name', textContent: c.name || c.email }),
+            el('p', { class: 'client__money', textContent: `Paid ${money(d.paid)}${d.owed ? ` · owes ${money(d.owed)}` : ''}` }),
+          ),
+          el('div', { class: 'grid' },
+            field('horses', 'Horses', { wide: true, area: true, hint: 'Names, and anything worth remembering: "Daisy (grey mare, spooks at umbrellas), Duke (bay gelding)"' }),
+            field('barn', 'Barn or farm'),
+            el('div', { class: 'f' }, el('label', { htmlFor: 'cl-contact', textContent: 'Best way to reach them' }), contact),
+            field('notes', 'Notes', { wide: true, area: true }),
+          ),
+          el('details', { class: 'client__contact' },
+            el('summary', { textContent: 'Contact details (also used on invoices)' }),
+            el('div', { class: 'grid' },
+              field('name', 'Name'), field('email', 'Email', { type: 'email' }), field('phone', 'Phone', { type: 'tel' }),
+              field('address', 'Mailing address', { wide: true }), field('city', 'Town'), field('state', 'State'), field('zip', 'ZIP'),
+            ),
+          ),
+          el('p', { class: 'msg', role: 'status' }),
+          el('div', { class: 'add__go' },
+            el('button', { type: 'submit', class: 'btn btn--primary', textContent: 'Save' }),
+            (() => { const b = el('button', { type: 'button', class: 'btn btn--ghost', textContent: 'New session for them' }); b.addEventListener('click', () => newSessionFor(c.name || c.email)); return b; })(),
+          ),
+        );
+        f.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const m = f.querySelector('.msg') as HTMLElement;
+          try {
+            const res = await api(`clients/${c.id}`, Object.fromEntries(new FormData(f)));
+            renderClient(res);
+            const again = $('client-page').querySelector('.msg') as HTMLElement;
+            again.textContent = 'Saved.';
+            state = await api('sessions'); renderClientNames();
+          } catch (err) { m.textContent = (err as Error).message; m.classList.add('msg--bad'); }
+        });
+        const history = el('div', { class: 'client__history' },
+          el('h3', { class: 'sub', textContent: 'Sessions' }),
+          d.sessions.length
+            ? el('ul', { class: 'rows rows--tight' }, ...d.sessions.map((r) => el('li', { class: 'row' },
+                el('div', { class: 'row__main' },
+                  el('p', { class: 'row__when', textContent: nice(r.date) }),
+                  el('p', { class: 'row__meta', textContent: r.service }),
+                ),
+                el('div', { class: 'row__side' },
+                  el('p', { class: 'row__amt row__amt--sm', textContent: money(r.total) }),
+                  el('p', { class: 'row__state', textContent: ({ draft: 'Not invoiced yet', open: 'Waiting for payment', paid: 'Paid', void: 'Void' } as Record<string, string>)[r.status] ?? r.status }),
+                ),
+              )))
+            : el('p', { class: 'hint', textContent: 'No sessions in the Office yet.' }),
+        );
+        page.replaceChildren(f, history);
+      }
+
+      function newSessionFor(name: string) {
+        goTab('today');
+        resetForm();
+        nameIn.value = name;
+        syncClient();
+        $('add-block').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        ($('items').querySelector('.i-service') as HTMLInputElement)?.focus();
+      }
+
+      // ── Inquiries ──
+      let inqView: 'open' | 'all' = 'open';
+      let bookingInquiry: string | null = null;
+      const daysAgo = (iso: string) => Math.round((Date.parse(`${state?.today ?? iso.slice(0, 10)}T12:00:00Z`) - Date.parse(`${iso.slice(0, 10)}T12:00:00Z`)) / 86400000);
+      const STATUS: Record<Inq['status'], string> = { new: 'Waiting for your reply', replied: 'Replied', booked: 'Booked', declined: 'Not a fit' };
+
+      function renderInquiries() {
+        const fresh = inquiries.filter((i) => i.status === 'new').length;
+        $('inq-count').hidden = !fresh;
+        $('inq-count').textContent = String(fresh);
+        document.querySelectorAll<HTMLButtonElement>('[data-inq]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.inq === inqView)));
+        const list = inquiries.filter((i) => inqView === 'all' || i.status === 'new' || i.status === 'replied');
+        $('inq-list').replaceChildren(...(list.length ? list.map(inqRow) : [el('li', { class: 'row row--empty', textContent: inqView === 'all' ? 'No inquiries yet. They arrive here from the booking form on your website.' : 'Nothing waiting. Every inquiry has an answer.' })]));
+      }
+      document.querySelectorAll<HTMLButtonElement>('[data-inq]').forEach((b) => b.addEventListener('click', () => { inqView = b.dataset.inq as 'open' | 'all'; renderInquiries(); }));
+
+      function inqRow(i: Inq) {
+        const d = daysAgo(i.created);
+        const ago = d <= 0 ? 'Today' : d === 1 ? 'Yesterday' : `${d} days ago`;
+        const facts = [
+          i.when && `When: ${i.when}`, i.location && `Where: ${i.location}`, i.horses && `Horses: ${i.horses}`,
+          i.budget && `Budget: ${i.budget}`, i.found && `Found you: ${i.found}`,
+        ].filter(Boolean) as string[];
+        const reach = el('p', { class: 'inq__reach' });
+        if (i.phone) reach.append(el('a', { href: `tel:${i.phone}`, textContent: i.phone }), ' ');
+        if (i.email) reach.append(el('a', { href: `mailto:${i.email}?subject=${encodeURIComponent(`Your ${i.service || 'session'} inquiry`)}`, textContent: i.email }));
+        const set = (status: Inq['status'], label: string, ghost = true) => {
+          const b = el('button', { type: 'button', class: `mini${ghost ? ' mini--ghost' : ''}`, textContent: label });
+          b.addEventListener('click', async () => {
+            b.disabled = true;
+            try { await api('inquiries', { id: i.id, status }); const r = await api('inquiries'); inquiries = r.inquiries; renderInquiries(); }
+            catch (e) { say((e as Error).message, true); b.disabled = false; }
+          });
+          return b;
+        };
+        const book = el('button', { type: 'button', class: 'mini', textContent: 'Book it' });
+        book.addEventListener('click', () => bookFromInquiry(i));
+        const tools = el('div', { class: 'row__tools' });
+        if (i.status === 'new') tools.append(book, set('replied', 'Replied'), set('declined', 'Not a fit'));
+        else if (i.status === 'replied') tools.append(book, set('declined', 'Not a fit'), set('new', 'Back to waiting'));
+        else tools.append(set('new', 'Back to waiting'));
+        return el('li', { class: `row inq${i.status === 'new' && d >= 2 ? ' row--late' : ''}` },
+          el('div', { class: 'row__main' },
+            el('p', { class: 'row__when', textContent: `${ago} · ${new Date(i.created).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}` }),
+            el('p', { class: 'row__who', textContent: i.name || '(no name)' }),
+            el('p', { class: 'row__meta', textContent: [i.service, ...facts].filter(Boolean).join(' · ') }),
+            i.message ? el('p', { class: 'inq__msg', textContent: i.message }) : null,
+            reach,
+          ),
+          el('div', { class: 'row__side' }, el('p', { class: `badge ${i.status === 'new' ? (d >= 2 ? 'badge--late' : 'badge--soon') : 'badge--ok'}`, textContent: STATUS[i.status] })),
+          tools,
+        );
+      }
+
+      function bookFromInquiry(i: Inq) {
+        goTab('today');
+        resetForm();
+        bookingInquiry = i.id;
+        nameIn.value = i.name;
+        emailIn.value = i.email;
+        $<HTMLInputElement>('phone').value = i.phone;
+        $<HTMLInputElement>('location').value = i.location;
+        $<HTMLTextAreaElement>('notes').value = [i.horses && `Horses: ${i.horses}`, i.when && `Asked for: ${i.when}`, i.message].filter(Boolean).join('\n').slice(0, 440);
+        syncClient();
+        const svc = $('items').querySelector('.i-service') as HTMLInputElement;
+        if ([...$('services').querySelectorAll('option')].some((o) => o.value === i.service)) { svc.value = i.service; svc.dispatchEvent(new Event('input')); }
+        say(`Booking ${i.name} from their inquiry. Pick the date and check the price, then press Add session.`);
+        $('add-block').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // ── Expenses, drives and settings ──
+      type MoneyData = {
+        year: number; expenses: { id: string; date: string; amount: number; category: string; note: string; receipt?: string }[];
+        trips: { id: string; date: string; miles: number; purpose: string }[];
+        sessionTrips: { id: string; date: string; miles: number; purpose: string }[]; rate: number | null;
+      };
+      const todayStr = () => state?.today ?? new Date().toISOString().slice(0, 10);
+
+      function fillSettings() {
+        const cat = $<HTMLSelectElement>('exp-cat');
+        if (!cat.options.length) for (const c of categories) cat.append(el('option', { value: c, textContent: c }));
+        $<HTMLInputElement>('set-travel').value = settings.travelRate ? String(settings.travelRate) : '';
+        const y = $<HTMLSelectElement>('income-year').value || todayStr().slice(0, 4);
+        $('set-irs-year').textContent = y;
+        $<HTMLInputElement>('set-irs').value = settings.mileageRates[y] ? String(settings.mileageRates[y]) : '';
+        for (const id of ['exp-date', 'trip-date']) if (!$<HTMLInputElement>(id).value) $<HTMLInputElement>(id).value = todayStr();
+      }
+
+      async function loadMoney() {
+        const year = $<HTMLSelectElement>('income-year').value;
+        try {
+          const d = await api(`expenses?year=${year}`) as MoneyData;
+          renderMoney(d);
+        } catch (e) { $('exp-list').replaceChildren(el('li', { class: 'row row--empty msg--bad', textContent: (e as Error).message })); }
+      }
+
+      function delButton(kind: 'expense' | 'trip', id: string, year: number, what: string) {
+        const b = el('button', { type: 'button', class: 'item__remove', textContent: 'Delete' });
+        b.addEventListener('click', async () => {
+          if (!confirm(`Delete ${what}?`)) return;
+          try { await api('expenses', { action: 'delete', kind, id, year }); await loadMoney(); if (income) showIncome(); }
+          catch (e) { say((e as Error).message, true); }
+        });
+        return b;
+      }
+
+      function renderMoney(d: MoneyData) {
+        const spent = d.expenses.reduce((a, x) => a + x.amount, 0);
+        $('exp-total').textContent = d.expenses.length ? `${money(spent)}` : '';
+        $('exp-list').replaceChildren(...(d.expenses.length ? d.expenses.map((x) => el('li', { class: 'row' },
+          el('div', { class: 'row__main' },
+            el('p', { class: 'row__when', textContent: nice(x.date) }),
+            el('p', { class: 'row__meta row__meta--strong', textContent: x.category }),
+            x.note ? el('p', { class: 'row__meta', textContent: x.note }) : null,
+          ),
+          el('div', { class: 'row__side' },
+            el('p', { class: 'row__amt row__amt--sm', textContent: money(x.amount) }),
+            x.receipt ? el('a', { class: 'row__state', href: `/api/office/receipts/${x.receipt}`, target: '_blank', rel: 'noopener', textContent: 'Receipt' }) : el('p', { class: 'row__state', textContent: 'No receipt' }),
+          ),
+          el('div', { class: 'row__tools' }, delButton('expense', x.id, d.year, `the ${money(x.amount)} ${x.category.toLowerCase()} expense`)),
+        )) : [el('li', { class: 'row row--empty', textContent: `No expenses for ${d.year} yet.` })]));
+
+        const all = [...d.sessionTrips.map((t) => ({ ...t, auto: true })), ...d.trips.map((t) => ({ ...t, auto: false }))].sort((a, b) => b.date.localeCompare(a.date));
+        const miles = Math.round(all.reduce((a, t) => a + t.miles, 0) * 10) / 10;
+        $('trip-total').textContent = all.length ? `${miles.toLocaleString()} miles${d.rate ? ` · ${money(Math.round(miles * d.rate * 100))} deduction` : ''}` : '';
+        $('trip-list').replaceChildren(...(all.length ? all.map((t) => el('li', { class: 'row' },
+          el('div', { class: 'row__main' },
+            el('p', { class: 'row__when', textContent: nice(t.date) }),
+            el('p', { class: 'row__meta', textContent: t.purpose }),
+          ),
+          el('div', { class: 'row__side' },
+            el('p', { class: 'row__amt row__amt--sm', textContent: `${t.miles} mi` }),
+            el('p', { class: 'row__state', textContent: t.auto ? 'From a session' : '' }),
+          ),
+          t.auto ? null : el('div', { class: 'row__tools' }, delButton('trip', t.id, d.year, `the ${t.miles}-mile drive`)),
+        )) : [el('li', { class: 'row row--empty', textContent: `No drives for ${d.year} yet. Add miles to a session and they show up here.` })]));
+      }
+
+      // Receipt photos are shrunk before upload (phone photos are huge); PDFs go as they are
+      async function receiptData(file: File): Promise<{ data: string; type: string } | null> {
+        const toB64 = (buf: ArrayBuffer) => { let s = ''; const b = new Uint8Array(buf); for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000)); return btoa(s); };
+        if (file.type.startsWith('image/')) {
+          try {
+            const img = await createImageBitmap(file);
+            const scale = Math.min(1, 1600 / Math.max(img.width, img.height));
+            const c = el('canvas', { width: Math.round(img.width * scale), height: Math.round(img.height * scale) });
+            c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height);
+            const blob: Blob = await new Promise((r) => c.toBlob((b) => r(b!), 'image/jpeg', 0.8));
+            return { data: toB64(await blob.arrayBuffer()), type: 'image/jpeg' };
+          } catch { /* the browser can't read it (e.g. HEIC on Chrome): send the original */ }
+        }
+        if (file.size > 4_400_000) throw new Error('That file is over 4.5 MB. Take a photo of the receipt instead.');
+        return { data: toB64(await file.arrayBuffer()), type: file.type || 'application/pdf' };
+      }
+
+      $('exp-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const m = $('exp-msg'); m.textContent = '';
+        const go = $<HTMLButtonElement>('exp-go'); go.disabled = true;
+        try {
+          const file = $<HTMLInputElement>('exp-receipt').files?.[0];
+          const receipt = file ? await receiptData(file) : null;
+          await api('expenses', {
+            action: 'add', kind: 'expense', date: $<HTMLInputElement>('exp-date').value, amount: $<HTMLInputElement>('exp-amount').value,
+            category: $<HTMLSelectElement>('exp-cat').value, note: $<HTMLInputElement>('exp-note').value, receipt,
+          });
+          $<HTMLInputElement>('exp-amount').value = ''; $<HTMLInputElement>('exp-note').value = ''; $<HTMLInputElement>('exp-receipt').value = '';
+          say('Expense added.');
+          await loadMoney(); if (income) showIncome();
+        } catch (err) { m.textContent = (err as Error).message; }
+        go.disabled = false;
+      });
+
+      $('trip-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const m = $('trip-msg'); m.textContent = '';
+        try {
+          await api('expenses', { action: 'add', kind: 'trip', date: $<HTMLInputElement>('trip-date').value, miles: $<HTMLInputElement>('trip-miles').value, purpose: $<HTMLInputElement>('trip-purpose').value });
+          $<HTMLInputElement>('trip-miles').value = ''; $<HTMLInputElement>('trip-purpose').value = '';
+          say('Drive added.');
+          await loadMoney(); if (income) showIncome();
+        } catch (err) { m.textContent = (err as Error).message; }
+      });
+
+      $('set-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const m = $('set-msg'); m.textContent = ''; m.classList.remove('msg--bad');
+        const y = $<HTMLSelectElement>('income-year').value || todayStr().slice(0, 4);
+        const irs = $<HTMLInputElement>('set-irs').value;
+        try {
+          const r = await api('settings', { travelRate: $<HTMLInputElement>('set-travel').value, mileageRates: irs ? { [y]: irs } : {} });
+          settings = r.settings;
+          syncTravel();
+          m.textContent = 'Saved.';
+          await loadMoney(); if (income) showIncome();
+        } catch (err) { m.textContent = (err as Error).message; m.classList.add('msg--bad'); }
+      });
+
       // ── Income for taxes ──
       type Income = {
         year: number; timezone: string;
-        totals: { total: number; card: number; cash: number; fees: number; refunds: number; cardGross: number };
+        totals: { total: number; card: number; cash: number; fees: number; refunds: number; cardGross: number; expenses: number; mileageDeduction: number; profit: number };
+        expenses: { date: string; amount: number; category: string; note: string }[];
+        expenseCategories: { category: string; amount: number }[];
+        mileage: { miles: number; rate: number | null; trips: { date: string; miles: number; purpose: string }[] };
         months: { month: number; card: number; cash: number }[];
         services: { service: string; qty: number; amount: number }[];
         payments: { date: string; number: string; client: string; services: string; method: 'card' | 'cash'; amount: number }[];
@@ -593,6 +1196,8 @@ const services = booking.services.flatMap((g) =>
         try {
           income = await api(`income?year=${year}`) as Income;
           renderIncome(income);
+          loadMoney();
+          fillSettings();
           msg.textContent = '';
         } catch (e) { msg.textContent = (e as Error).message; }
         $<HTMLButtonElement>('income-show').disabled = false;
@@ -606,6 +1211,9 @@ const services = booking.services.flatMap((g) =>
         $('t-cash').textContent = money(t.cash);
         $('t-fees').textContent = money(t.fees);
         $('t-refunds').textContent = money(t.refunds);
+        $('t-expenses').textContent = money(t.expenses);
+        $('t-mileage').textContent = d.mileage.rate ? money(t.mileageDeduction) : 'Set the IRS rate';
+        $('t-profit').textContent = money(t.profit);
         const notes = [`${d.payments.length} paid invoice${d.payments.length === 1 ? '' : 's'} in ${d.year}.`];
         if (t.cardGross > t.card + 100) notes.push(`Stripe also received ${money(t.cardGross - t.card)} in card payments that weren't invoices (for example, payment links). Those are in Stripe's own reports, not in the tables below.`);
         if (t.refunds) notes.push('Refunds are shown separately and not taken off the totals.');
@@ -660,6 +1268,19 @@ const services = booking.services.flatMap((g) =>
           [],
           ['By service', 'How many', 'Amount'],
           ...income.services.map((r) => [r.service, r.qty || '', dollars(r.amount)]),
+          [],
+          ['Expenses', '', '', '', '', dollars(income.totals.expenses)],
+          ['Date', 'Category', 'Note', '', '', 'Amount (USD)'],
+          ...income.expenses.map((x) => [x.date, x.category, x.note, '', '', dollars(x.amount)]),
+          [],
+          ['Expenses by category'],
+          ...income.expenseCategories.map((c) => [c.category, '', '', '', '', dollars(c.amount)]),
+          [],
+          ['Mileage log', `${income.mileage.miles} miles`, income.mileage.rate ? `at $${income.mileage.rate} a mile` : 'IRS rate not set', '', '', dollars(income.totals.mileageDeduction)],
+          ['Date', 'Miles', 'Business purpose'],
+          ...income.mileage.trips.map((t) => [t.date, t.miles, t.purpose]),
+          [],
+          ['Estimated profit (earned − refunds − Stripe fees − expenses − mileage)', '', '', '', '', dollars(income.totals.profit)],
         ];
         const blob = new Blob(['\ufeff' + rows.map((r) => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
         const a = el('a', { href: URL.createObjectURL(blob), download: `ekwine-media-income-${income.year}.csv` });
@@ -668,7 +1289,7 @@ const services = booking.services.flatMap((g) =>
       }
 
       $('income-show').addEventListener('click', showIncome);
-      $('income-year').addEventListener('change', () => { if (!$('income-body').hidden) showIncome(); });
+      $('income-year').addEventListener('change', () => { showIncome(); });
       $('income-csv').addEventListener('click', csv);
       $('income-print').addEventListener('click', () => {
         document.body.classList.add('print-income');
@@ -741,6 +1362,77 @@ const services = booking.services.flatMap((g) =>
       .office .radio { display: inline-flex; gap: 0.5rem; align-items: center; margin-right: var(--space-m); font-weight: 500; }
       .office .radio input { width: auto; min-height: 0; accent-color: var(--emerald); }
 
+      /* Tabs: only the current tab's sections show */
+      .office .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--forest); margin-bottom: var(--space-m); overflow-x: auto; }
+      .office .tab { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 1.1rem; color: var(--forest-muted); text-decoration: none; font: 600 0.78rem var(--font-body); letter-spacing: 0.18em; text-transform: uppercase; white-space: nowrap; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+      .office .tab:hover { color: var(--forest); }
+      .office .tab[aria-current='page'] { color: var(--forest); border-bottom-color: var(--emerald); }
+      .office .tab__count { min-width: 1.4rem; padding: 0.1rem 0.4rem; background: var(--emerald); color: var(--ivory); font-size: 0.72rem; letter-spacing: 0; text-align: center; }
+      .office .app:not([data-at='today']) [data-tab='today'],
+      .office .app:not([data-at='clients']) [data-tab='clients'],
+      .office .app:not([data-at='inquiries']) [data-tab='inquiries'],
+      .office .app:not([data-at='money']) [data-tab='money'] { display: none; }
+      /* The first section on each tab sits right under the tabs, without a rule */
+      .office #print-block, .office #edit-block, .office #income, .office [data-tab='clients'], .office [data-tab='inquiries'] { border-top: 0; }
+      .office #print-block:not([hidden]) + #edit-block { padding-top: 0; }
+      .office .msg--top:empty { display: none; }
+      /* hidden always wins, even over display set by a component class */
+      .office [hidden] { display: none !important; }
+
+      .office .block__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-s); }
+      .office .sub.sub--gap { margin-top: var(--space-l); }
+      .office .sub__total { font-family: var(--font-body); font-size: 0.875rem; letter-spacing: 0; text-transform: none; color: var(--forest-muted); margin-left: 0.5em; }
+      .office .small { font-size: 0.8125rem; }
+      .office select { font: inherit; color: var(--forest); background: var(--paper); border: 1px solid var(--forest-muted); border-radius: 0; min-height: 2.9rem; padding: 0 0.6rem; width: 100%; }
+      .office .check { display: inline-flex; gap: 0.55rem; align-items: center; font-weight: 500; min-height: 2.9rem; }
+      .office .check input { width: 1.15rem; min-height: 0; height: 1.15rem; accent-color: var(--emerald); }
+      .office .travel { align-content: end; }
+
+      /* Show day */
+      .office .showday { margin-bottom: var(--space-m); }
+      .office .riders { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-xs); }
+      .office .rider { display: grid; grid-template-columns: 1.3fr 1.3fr 1.3fr 5.5rem 7.5rem auto; gap: var(--space-2xs) var(--space-s); align-items: end; padding-bottom: var(--space-xs); border-bottom: 1px solid rgb(16 47 39 / 0.12); }
+      .office .rider__msg { grid-column: 1 / -1; margin: 0; font-size: 0.875rem; color: var(--forest-muted); }
+      .office .rider__msg:empty { display: none; }
+      .office .rider__msg.is-bad { color: var(--alert); font-weight: 600; }
+      .office .rider .item__remove { grid-column: auto; grid-row: auto; }
+
+      /* Client book */
+      .office .book { display: grid; grid-template-columns: minmax(14rem, 22rem) 1fr; gap: var(--space-l); align-items: start; }
+      .office .book__list input { margin-bottom: var(--space-xs); }
+      .office .names { list-style: none; padding: 0; margin: 0; max-height: 70vh; overflow-y: auto; border-top: 1px solid rgb(16 47 39 / 0.18); }
+      .office .name { display: grid; width: 100%; text-align: left; gap: 0.1rem; padding: 0.7rem 0.6rem; background: none; border: 0; border-bottom: 1px solid rgb(16 47 39 / 0.12); cursor: pointer; font: inherit; color: var(--forest); }
+      .office .name:hover { background: var(--ivory-deep); }
+      .office .name.is-on { background: var(--forest); color: var(--ivory); }
+      .office .name.is-on .name__s { color: var(--ivory-muted); }
+      .office .name__n { font-weight: 600; }
+      .office .name__s { font-size: 0.8125rem; color: var(--forest-muted); overflow-wrap: anywhere; }
+      .office .client__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-s); margin-bottom: var(--space-s); }
+      .office .client__name { font-family: var(--font-display); font-weight: 500; font-size: var(--step-2); margin: 0; text-transform: none; letter-spacing: 0; }
+      .office .client__money { margin: 0; color: var(--forest-muted); }
+      .office .client__contact { margin-top: var(--space-m); }
+      .office .client__contact summary { cursor: pointer; font-weight: 600; padding: 0.5rem 0; }
+      .office .client__contact .grid { margin-top: var(--space-s); }
+      .office .client__history { margin-top: var(--space-l); }
+
+      /* Inquiries */
+      .office .seg { display: inline-flex; border: 1px solid var(--forest); }
+      .office .seg__b { background: none; border: 0; padding: 0.5rem 1rem; font: 600 0.75rem var(--font-body); letter-spacing: 0.16em; text-transform: uppercase; color: var(--forest); cursor: pointer; min-height: 2.5rem; }
+      .office .seg__b[aria-pressed='true'] { background: var(--forest); color: var(--ivory); }
+      .office .inq__msg { margin: 0.5rem 0 0; white-space: pre-line; max-width: 66ch; }
+      .office .inq__reach { margin: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; }
+      .office .inq__reach a { color: var(--emerald); font-weight: 600; }
+
+      /* Money: expenses, drives, settings */
+      .office .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: var(--space-m); margin-bottom: var(--space-l); }
+      .office .mini-form { display: grid; gap: var(--space-s); align-content: start; }
+      .office .mini-form .sub { margin: 0; }
+      .office .settings { max-width: 34rem; }
+      .office .rows--tight .row { padding-block: var(--space-xs); }
+      .office .row__amt--sm { font-size: 1.1rem; }
+      .office .row__meta--strong { color: var(--forest); font-weight: 600; }
+      .office a.row__state { color: var(--emerald); font-weight: 600; }
+
       /* Morning email line */
       .office .morning { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: baseline; margin: 0 0 var(--space-m); padding: var(--space-xs) var(--space-s); border: 1px solid rgb(16 47 39 / 0.18); font-size: 0.9375rem; color: var(--forest-muted); }
       .office .morning strong { color: var(--forest); }
@@ -760,8 +1452,8 @@ const services = booking.services.flatMap((g) =>
       .office .income__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-s); }
       .office .income__pick { display: flex; align-items: center; gap: var(--space-2xs); }
       .office .income__pick select { font: inherit; color: var(--forest); background: var(--paper); border: 1px solid var(--forest-muted); border-radius: 0; min-height: 2.5rem; padding: 0 0.6rem; }
-      .office .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1px; background: rgb(16 47 39 / 0.18); border: 1px solid rgb(16 47 39 / 0.18); margin: var(--space-m) 0 var(--space-s); }
-      .office .tile { background: var(--ivory); padding: var(--space-s) var(--space-m); }
+      .office .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-2xs); margin: var(--space-m) 0 var(--space-s); }
+      .office .tile { background: var(--ivory); padding: var(--space-s) var(--space-m); border: 1px solid rgb(16 47 39 / 0.18); }
       .office .tile--lead { background: var(--forest); color: var(--ivory); }
       .office .tile dt { font-size: 0.875rem; color: var(--forest-muted); }
       .office .tile--lead dt { color: var(--ivory-muted); }
@@ -830,10 +1522,17 @@ const services = booking.services.flatMap((g) =>
       .office .mini--ghost:hover { background: var(--forest); color: var(--ivory); }
       .office .mini:disabled { opacity: 0.5; cursor: wait; }
 
+      @media (max-width: 52rem) {
+        .office .book { grid-template-columns: 1fr; }
+        .office .names { max-height: 40vh; }
+      }
       @media (max-width: 36rem) {
         .office .bar .logo { height: 1.25rem; }
         .office .bar__inner { gap: var(--space-s); }
         .office .row { grid-template-columns: 1fr; }
+        .office .rider { grid-template-columns: 1fr 1fr; }
+        .office .rider .f:nth-child(-n+3) { grid-column: 1 / -1; }
+        .office .tab { padding-inline: 0.8rem; letter-spacing: 0.12em; }
         .office .item { grid-template-columns: 1fr 1fr; }
         .office .item__service { grid-column: 1 / -1; }
         .office .item__line { grid-column: 1 / -1; }

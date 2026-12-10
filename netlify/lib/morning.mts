@@ -18,7 +18,9 @@ const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 /** What needs doing, most urgent first. sentNow: invoices the morning run just sent. */
-export function buildMorning(rows: Row[], today: string, sentNow: Row[] = []) {
+type Inq = { name: string; service: string; created: string; status: string; phone: string; email: string };
+
+export function buildMorning(rows: Row[], today: string, sentNow: Row[] = [], inquiries: Inq[] = []) {
   const live = rows.filter((r) => r.status !== 'void' && r.status !== 'uncollectible');
   const tomorrow = addDays(today, 1);
   const parts: Part[] = [];
@@ -33,6 +35,16 @@ export function buildMorning(rows: Row[], today: string, sentNow: Row[] = []) {
       const d = daysBetween(today, r.deliverBy);
       const when = d < 0 ? `${-d} day${d === -1 ? '' : 's'} overdue` : d === 0 ? 'due today' : d === 1 ? 'due tomorrow' : `due ${short(r.deliverBy)}`;
       return { text: `${r.client}: ${r.service}`, sub: `${when}${r.stage === 'editing' ? ' · editing started' : ' · not started'}` };
+    }),
+  });
+
+  // Website inquiries still waiting for a reply, oldest first
+  const waiting = inquiries.filter((i) => i.status === 'new').sort((a, b) => a.created.localeCompare(b.created));
+  if (waiting.length) parts.push({
+    icon: '📨', title: 'Inquiries to answer',
+    lines: waiting.map((i) => {
+      const d = daysBetween(i.created.slice(0, 10), today);
+      return { text: `${i.name}${i.service ? `: ${i.service}` : ''}`, sub: `${d <= 0 ? 'came in today' : d === 1 ? 'came in yesterday' : `waiting ${d} days`}${i.phone ? ` · ${i.phone}` : i.email ? ` · ${i.email}` : ''}` };
     }),
   });
 
@@ -68,9 +80,10 @@ export function buildMorning(rows: Row[], today: string, sentNow: Row[] = []) {
     lines: sentNow.map((r) => ({ text: `${r.client}: ${money(r.total)}`, sub: r.delivery === 'paper' ? 'paper: on your print list' : `emailed to ${r.email}` })),
   });
 
-  const todo = editing.length + toPrint.length + overdue.length;
+  const todo = editing.length + toPrint.length + overdue.length + waiting.length;
   const subject = parts.length
     ? `Today's list: ${[
+        waiting.length && `${waiting.length} inquir${waiting.length === 1 ? 'y' : 'ies'}`,
         editing.length && `${editing.length} to deliver`,
         live.some((r) => r.date === today) && `${live.filter((r) => r.date === today).length} session${live.filter((r) => r.date === today).length === 1 ? '' : 's'} today`,
         toPrint.length && `${toPrint.length} to print`,

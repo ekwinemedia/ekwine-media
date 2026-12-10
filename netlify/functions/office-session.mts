@@ -33,6 +33,7 @@ export default handle(async (req, { params }) => {
       if (isDate(b.date)) { meta.session_date = b.date; meta.send_on = addDays(b.date, SEND_AFTER_DAYS); }
       if (typeof b.time === 'string' && /^(\d{2}:\d{2})?$/.test(b.time)) meta.session_time = b.time;
       if (isDate(b.deliverBy)) meta.deliver_by = b.deliverBy;
+      if (b.miles !== undefined) { const mi = Math.max(0, Math.round(Number(b.miles) * 10) / 10) || 0; meta.miles = mi ? String(mi) : ''; }
       if (b.items !== undefined) {
         // Replace the services: remove the old lines, add the new ones
         const items = parseItems(b.items);
