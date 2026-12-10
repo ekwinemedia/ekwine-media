@@ -2,13 +2,15 @@
  * POST /api/office/sessions/:id  { action, ...changes }
  *   change   update the services, date, place or notes (before it is sent)
  *   send     send it now instead of waiting
+ *   stage    editing progress: { stage: "todo" | "editing" | "delivered" }
+ *   deliverBy  change the delivery due date: { deliverBy: "2027-03-21" }
  *   printed  tick off a paper invoice as printed and handed over
  *   paid     record a cash or check payment
  *   remove   delete a session not yet sent, or void a sent invoice
  */
 import {
   HttpError, SEND_AFTER_DAYS, addDays, addItems, handle, isDate, isSession, json, longDate, parseItems, requireSignIn,
-  sendSession, stripe, summary, toRow,
+  sendSession, stripe, summary, toRow, today,
 } from '../lib/office.mts';
 
 export default handle(async (req, { params }) => {
@@ -30,6 +32,7 @@ export default handle(async (req, { params }) => {
       if (typeof b.location === 'string') meta.location = b.location.trim().slice(0, 200);
       if (isDate(b.date)) { meta.session_date = b.date; meta.send_on = addDays(b.date, SEND_AFTER_DAYS); }
       if (typeof b.time === 'string' && /^(\d{2}:\d{2})?$/.test(b.time)) meta.session_time = b.time;
+      if (isDate(b.deliverBy)) meta.deliver_by = b.deliverBy;
       if (b.items !== undefined) {
         // Replace the services: remove the old lines, add the new ones
         const items = parseItems(b.items);
@@ -49,6 +52,14 @@ export default handle(async (req, { params }) => {
     case 'send':
       if (inv.status !== 'draft') throw new HttpError(409, 'This invoice has already gone out.');
       await sendSession(inv);
+      break;
+    case 'stage':
+      if (!['todo', 'editing', 'delivered'].includes(b.stage as string)) throw new HttpError(400, 'Unknown stage.');
+      await s.invoices.update(id, { metadata: { stage: b.stage as string, delivered_on: b.stage === 'delivered' ? today() : '' } });
+      break;
+    case 'deliverBy':
+      if (!isDate(b.deliverBy)) throw new HttpError(400, 'Pick a date.');
+      await s.invoices.update(id, { metadata: { deliver_by: b.deliverBy } });
       break;
     case 'printed':
       await s.invoices.update(id, { metadata: { printed: b.printed === false ? 'no' : 'yes' } });

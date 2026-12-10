@@ -47,12 +47,23 @@ const services = booking.services.flatMap((g) =>
 
     <main id="app" class="wrap app" hidden>
       <p class="msg msg--top" role="status" id="status"></p>
+      <p class="morning">
+        <span>Each morning <strong>Today's list</strong> arrives by email: sessions, galleries due, invoices to print, and who hasn't paid.</span>
+        <button class="linkish" type="button" id="morning-now">Email it to me now</button>
+      </p>
 
       <!-- Paper invoices to print and hand over -->
       <section class="block block--print" id="print-block" hidden aria-labelledby="print-title">
         <h2 class="head" id="print-title">To print</h2>
         <p class="hint">These clients don't have email. Print the invoice, hand it over or mail it, then tick it off.</p>
         <ul class="rows" id="print-list"></ul>
+      </section>
+
+      <!-- Shot → editing → delivered -->
+      <section class="block" aria-labelledby="edit-title" id="edit-block">
+        <h2 class="head" id="edit-title">Editing &amp; delivery</h2>
+        <p class="hint">Sessions that have happened, soonest due first. Anything due within 3 days, or late, is in your morning email.</p>
+        <ul class="rows" id="edit-list"></ul>
       </section>
 
       <section class="block" aria-labelledby="add-title" id="add-block">
@@ -115,6 +126,7 @@ const services = booking.services.flatMap((g) =>
             <div class="grid">
               <div class="f"><label for="date">Date</label><input id="date" name="date" type="date" required /></div>
               <div class="f"><label for="time">Start time <span class="opt">(optional)</span></label><input id="time" name="time" type="time" /></div>
+              <div class="f"><label for="deliverBy">Deliver gallery by</label><input id="deliverBy" name="deliverBy" type="date" required /></div>
               <div class="f f--wide"><label for="location">Where <span class="opt">(optional)</span></label><input id="location" name="location" autocomplete="off" /></div>
               <div class="f f--wide"><label for="notes">Notes for you <span class="opt">(optional, not on the invoice)</span></label><textarea id="notes" name="notes" rows="2"></textarea></div>
             </div>
@@ -193,14 +205,14 @@ const services = booking.services.flatMap((g) =>
       type Row = {
         id: string; number: string | null; status: string; client: string; email: string; phone: string;
         service: string; items: Item[]; location: string; notes: string; date: string; time: string; sendOn: string;
-        delivery: 'email' | 'paper'; printed: boolean; total: number; due: number; currency: string;
+        delivery: 'email' | 'paper'; printed: boolean; stage: 'todo' | 'editing' | 'delivered'; deliverBy: string; total: number; due: number; currency: string;
         pdf: string | null; link: string | null;
       };
       type Item = { service: string; qty: number; unit: number };
       type Client = { id: string; name: string; email: string; phone: string; paper: boolean };
 
       const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-      let state: { sessions: Row[]; clients: Client[]; today: string; sendAfter: number; timezone: string } | null = null;
+      let state: { sessions: Row[]; clients: Client[]; today: string; sendAfter: number; deliverAfter: number; timezone: string } | null = null;
 
       async function api(path: string, body?: unknown) {
         const res = await fetch(`/api/office/${path}`, body === undefined
@@ -319,6 +331,58 @@ const services = booking.services.flatMap((g) =>
         return b;
       }
 
+      const daysTo = (ymd: string) => Math.round((Date.parse(`${ymd}T12:00:00Z`) - Date.parse(`${state!.today}T12:00:00Z`)) / 86400000);
+
+      function editRow(r: Row) {
+        const d = daysTo(r.deliverBy);
+        const due = d < 0 ? `${-d} day${d === -1 ? '' : 's'} late` : d === 0 ? 'Due today' : d === 1 ? 'Due tomorrow' : `Due in ${d} days`;
+        const tone = d < 0 ? 'late' : d <= 2 ? 'soon' : 'ok';
+        const dateIn = el('input', { type: 'date', value: r.deliverBy, class: 'due__input' });
+        dateIn.setAttribute('aria-label', `Deliver ${r.client}'s gallery by`);
+        dateIn.addEventListener('change', async () => {
+          if (!dateIn.value) return;
+          try { await api(`sessions/${r.id}`, { action: 'deliverBy', deliverBy: dateIn.value }); await load(); }
+          catch (e) { say((e as Error).message, true); }
+        });
+        const tools = el('div', { class: 'row__tools' });
+        if (r.stage === 'todo') tools.append(stageButton(r, 'editing', 'Started editing', true));
+        tools.append(stageButton(r, 'delivered', 'Delivered', false));
+        tools.append(el('label', { class: 'due' }, 'Due ', dateIn));
+        return el('li', { class: `row row--${tone}` },
+          el('div', { class: 'row__main' },
+            el('p', { class: 'row__when', textContent: `Session ${nice(r.date)}` }),
+            el('p', { class: 'row__who', textContent: r.client || '(no name)' }),
+            el('p', { class: 'row__meta', textContent: r.service }),
+          ),
+          el('div', { class: 'row__side' },
+            el('p', { class: `badge badge--${tone}`, textContent: due }),
+            el('p', { class: 'row__state', textContent: r.stage === 'editing' ? 'Editing' : 'Not started' }),
+          ),
+          tools,
+        );
+      }
+
+      function stageButton(r: Row, stage: 'editing' | 'delivered', label: string, ghost: boolean) {
+        const b = el('button', { type: 'button', class: `mini${ghost ? ' mini--ghost' : ''}`, textContent: label });
+        b.addEventListener('click', async () => {
+          b.disabled = true;
+          try {
+            await api(`sessions/${r.id}`, { action: 'stage', stage });
+            await load();
+            if (stage === 'delivered') {
+              say(`Delivered ${r.client}'s gallery. Nice work.`);
+              const undo = el('button', { type: 'button', class: 'linkish', textContent: 'Undo' });
+              undo.addEventListener('click', async () => {
+                try { await api(`sessions/${r.id}`, { action: 'stage', stage: r.stage }); await load(); say('Undone.'); }
+                catch (e) { say((e as Error).message, true); }
+              });
+              $('status').append(' ', undo);
+            }
+          } catch (e) { say((e as Error).message, true); b.disabled = false; }
+        });
+        return b;
+      }
+
       function fill(listId: string, rows: Row[], kind: Parameters<typeof row>[1], empty: string) {
         const ul = $(listId);
         ul.replaceChildren(...(rows.length ? rows.map((r) => row(r, kind)) : [el('li', { class: 'row row--empty', textContent: empty })]));
@@ -331,6 +395,12 @@ const services = booking.services.flatMap((g) =>
         const print = s.filter((r) => r.status === 'open' && r.delivery === 'paper' && !r.printed);
         const owed = s.filter((r) => r.status === 'open' && !(r.delivery === 'paper' && !r.printed));
         const paid = s.filter((r) => r.status === 'paid').slice(0, 20);
+        const toDeliver = s
+          .filter((r) => r.status !== 'void' && r.status !== 'uncollectible' && r.date && r.date <= state!.today && r.stage !== 'delivered')
+          .sort((a, b) => a.deliverBy.localeCompare(b.deliverBy));
+        $('edit-list').replaceChildren(...(toDeliver.length
+          ? toDeliver.map(editRow)
+          : [el('li', { class: 'row row--empty', textContent: 'All caught up: every gallery is delivered.' })]));
         $('print-block').hidden = print.length === 0;
         fill('print-list', print, 'print', '');
         fill('up-list', up, 'up', 'No sessions waiting. Add one above.');
@@ -439,6 +509,8 @@ const services = booking.services.flatMap((g) =>
         (r.items?.length ? r.items : [{ service: r.service, qty: 1, unit: r.total }]).forEach((i) => addItemRow(i));
         $<HTMLInputElement>('date').value = r.date;
         $<HTMLInputElement>('time').value = r.time;
+        $<HTMLInputElement>('deliverBy').value = r.deliverBy;
+        deliverTouched = true;
         $<HTMLInputElement>('location').value = r.location;
         $<HTMLTextAreaElement>('notes').value = r.notes;
         $('add-go').textContent = 'Save changes';
@@ -448,6 +520,7 @@ const services = booking.services.flatMap((g) =>
       function resetForm() {
         editing = null;
         form.reset();
+        deliverTouched = false;
         form.classList.remove('is-editing');
         nameIn.required = true;
         $('editing').hidden = true;
@@ -460,6 +533,18 @@ const services = booking.services.flatMap((g) =>
         syncClient();
       }
       $('edit-cancel').addEventListener('click', resetForm);
+
+      // Deliver-by follows the session date (7 days later) until you change it yourself
+      const dateIn = $<HTMLInputElement>('date');
+      const deliverIn = $<HTMLInputElement>('deliverBy');
+      let deliverTouched = false;
+      deliverIn.addEventListener('input', () => { deliverTouched = true; });
+      dateIn.addEventListener('input', () => {
+        if (deliverTouched || !dateIn.value) return;
+        const d = new Date(`${dateIn.value}T12:00:00Z`);
+        d.setUTCDate(d.getUTCDate() + (state?.deliverAfter ?? 7));
+        deliverIn.value = d.toISOString().slice(0, 10);
+      });
       addItemRow();
 
       form.addEventListener('submit', async (e) => {
@@ -472,7 +557,7 @@ const services = booking.services.flatMap((g) =>
         btn.disabled = true;
         try {
           if (editing) {
-            const { session } = await api(`sessions/${editing.id}`, { action: 'change', items, date: data.date, time: data.time, location: data.location, notes: data.notes });
+            const { session } = await api(`sessions/${editing.id}`, { action: 'change', items, date: data.date, time: data.time, deliverBy: data.deliverBy, location: data.location, notes: data.notes });
             resetForm();
             await load();
             say(`Saved ${session.client}'s session. If you changed the date or time, update it in Google Calendar too.`);
@@ -591,6 +676,14 @@ const services = booking.services.flatMap((g) =>
         document.body.classList.remove('print-income');
       });
 
+      $('morning-now').addEventListener('click', async () => {
+        const b = $<HTMLButtonElement>('morning-now');
+        b.disabled = true;
+        try { const r = await api('morning', {}); say(`Sent to your inbox: "${r.subject}"`); }
+        catch (e) { say((e as Error).message, true); }
+        b.disabled = false;
+      });
+
       // ── Sign in / out ──
       $('signin-form').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -647,6 +740,21 @@ const services = booking.services.flatMap((g) =>
       .office input:focus-visible, .office textarea:focus-visible { outline: 2px solid var(--emerald); outline-offset: 1px; }
       .office .radio { display: inline-flex; gap: 0.5rem; align-items: center; margin-right: var(--space-m); font-weight: 500; }
       .office .radio input { width: auto; min-height: 0; accent-color: var(--emerald); }
+
+      /* Morning email line */
+      .office .morning { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: baseline; margin: 0 0 var(--space-m); padding: var(--space-xs) var(--space-s); border: 1px solid rgb(16 47 39 / 0.18); font-size: 0.9375rem; color: var(--forest-muted); }
+      .office .morning strong { color: var(--forest); }
+      .office .linkish { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--emerald); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+      .office .linkish:disabled { opacity: 0.5; cursor: wait; }
+
+      /* Editing & delivery */
+      .office .badge { display: inline-block; padding: 0.2rem 0.6rem; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; }
+      .office .badge--late { background: var(--alert); color: var(--paper); }
+      .office .badge--soon { background: var(--sage-tag); color: var(--forest); }
+      .office .badge--ok { border: 1px solid rgb(16 47 39 / 0.3); color: var(--forest-muted); }
+      .office .row--late { box-shadow: inset 3px 0 0 var(--alert); padding-left: var(--space-s); }
+      .office .due { display: inline-flex; align-items: center; gap: 0.4rem; margin-left: auto; font-weight: 500; font-size: 0.875rem; color: var(--forest-muted); }
+      .office .due__input { width: auto; min-height: 2.5rem; padding: 0.3rem 0.5rem; }
 
       /* Income */
       .office .income__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-s); }

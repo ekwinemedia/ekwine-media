@@ -9,11 +9,17 @@
  *   service, location, notes
  *   delivery       = "email" | "paper"
  *   send_on        = "2027-03-16"   (the day the daily run finalizes it)
+ *   stage          = "todo" | "editing" | "delivered"
+ *   deliver_by     = "2027-03-21"   (when the gallery or film is due to the client)
  *
  * Settings, in Netlify → Site configuration → Environment variables:
  *   STRIPE_SECRET_KEY   Stripe → Developers → API keys → Secret key (sk_live_… or sk_test_…)
  *   OFFICE_PASSWORD     the password for the Office page
  *   OFFICE_TIMEZONE     optional, defaults to America/New_York
+ *   SMTP_USER           the Zoho address the morning email comes from and goes to
+ *   SMTP_PASSWORD       a Zoho app password (not your normal password)
+ *   SMTP_HOST           optional, defaults to smtp.zoho.com (smtp.zoho.eu for EU accounts)
+ *   MORNING_EMAIL_TO    optional, if the morning email should go somewhere else
  */
 import Stripe from 'stripe';
 import { createHmac, timingSafeEqual } from 'node:crypto';
@@ -21,6 +27,8 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 export const TIMEZONE = process.env.OFFICE_TIMEZONE || 'America/New_York';
 /** Days after the session that the invoice goes out */
 export const SEND_AFTER_DAYS = 2;
+/** Days after the session that the gallery or film is due, unless changed */
+export const DELIVER_AFTER_DAYS = 7;
 /** Days the client has to pay an emailed invoice */
 export const DAYS_UNTIL_DUE = 14;
 /** Printed at the bottom of paper invoices */
@@ -194,6 +202,8 @@ export function toRow(inv: Stripe.Invoice) {
     date: m.session_date ?? '',
     time: m.session_time ?? '',
     sendOn: m.send_on ?? '',
+    stage: (m.stage === 'editing' || m.stage === 'delivered' ? m.stage : 'todo') as 'todo' | 'editing' | 'delivered',
+    deliverBy: m.deliver_by || (m.session_date ? addDays(m.session_date, DELIVER_AFTER_DAYS) : ''),
     delivery: m.delivery === 'paper' ? 'paper' : 'email',
     printed: m.printed === 'yes',
     total: inv.total,

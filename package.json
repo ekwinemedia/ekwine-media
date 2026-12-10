@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "astro": "^7.4.14",
+    "nodemailer": "^10.6.6",
     "stripe": "^23.3.0"
   }
 }

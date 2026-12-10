@@ -18,7 +18,11 @@ Client details are kept in your Stripe account, not in the website files.
    - `OFFICE_TIMEZONE` (optional): only needed if you're not on US Eastern time, e.g. `America/Chicago`
 3. **Redeploy:** go to **Deploys → Trigger deploy → Deploy site**.
 4. Open **ekwinemedia.com/office** and sign in.
-5. **Stripe's email settings:** in Stripe, open **Settings → Billing → Invoices** and **Settings → Branding**. Add your logo and colors, and make sure **Email finalized invoices to customers** is on.
+5. **The morning email ("Today's list")** comes from your own Zoho mailbox:
+   - In Zoho, go to **accounts.zoho.com → Security → App Passwords → Generate New Password**. Name it "EKWINE Office" and copy the password it shows.
+   - In Netlify, add `SMTP_USER` = `ella@ekwinemedia.com` and `SMTP_PASSWORD` = that app password. If your Zoho account is on zoho.eu, also add `SMTP_HOST` = `smtp.zoho.eu`.
+   - Redeploy, then press **Email it to me now** at the top of the Office page to check it arrives.
+6. **Stripe's email settings:** in Stripe, open **Settings → Billing → Invoices** and **Settings → Branding**. Add your logo and colors, and make sure **Email finalized invoices to customers** is on.
 
 ## Day to day
 
@@ -26,7 +30,8 @@ Client details are kept in your Stripe account, not in the website files.
 - **More than one service:** set **How many** for repeats (for example, 3 sale horses), and press **+ Add another service** for different ones. The total updates as you go. The invoice shows each one on its own line, e.g. "Sale horse photos × 3 ($200.00 each)  $600.00".
 - **Add to Google Calendar:** appears after you add a session, and on every session under **Coming up**.
 - **Coming up:** sessions whose invoices haven't gone out yet. You can **Edit** (services, quantities, prices, date, place, notes), **Send now**, mark it **Paid already** (for example, cash at the session, so no invoice is emailed), or **Remove** it.
-- **The morning run:** every morning at about 9–10 am Eastern, invoices whose day has come are sent.
+- **The morning run:** every morning at about 7 am Eastern (8 am in summer), invoices whose day has come are sent, then **Today's list** is emailed to you: galleries due within 3 days or late, today's and tomorrow's sessions, paper invoices to print, anyone unpaid for more than 2 weeks, and the invoices that just went out. If there's nothing, it says so.
+- **Editing & delivery:** once a session's date has passed, it shows here, soonest due first, with **Due in 3 days**, **Due today** or **2 days late**. Press **Started editing** when you begin and **Delivered** when the gallery is sent (there's an **Undo**). The due date is 7 days after the session; change it on the form or right on the row.
 - **Waiting for payment:** card payments move to **Paid** on their own. For cash or check, press **Paid: cash or check**.
 
 Everything also shows in Stripe under **Invoices**, so you can always check or change things there.

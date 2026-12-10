@@ -5,7 +5,7 @@
  */
 import type Stripe from 'stripe';
 import {
-  DAYS_UNTIL_DUE, HttpError, PAPER_FOOTER, SEND_AFTER_DAYS, TIMEZONE,
+  DAYS_UNTIL_DUE, DELIVER_AFTER_DAYS, HttpError, PAPER_FOOTER, SEND_AFTER_DAYS, TIMEZONE,
   addDays, addItems, handle, isDate, json, listSessions, longDate, parseItems, requireSignIn, stripe, summary, toRow, today,
 } from '../lib/office.mts';
 
@@ -17,7 +17,7 @@ export default handle(async (req) => {
 
   if (req.method === 'GET') {
     const [sessions, clients] = await Promise.all([listSessions(), listClients(s)]);
-    return json({ sessions: sessions.map(toRow), clients, today: today(), sendAfter: SEND_AFTER_DAYS, timezone: TIMEZONE });
+    return json({ sessions: sessions.map(toRow), clients, today: today(), sendAfter: SEND_AFTER_DAYS, deliverAfter: DELIVER_AFTER_DAYS, timezone: TIMEZONE });
   }
   if (req.method !== 'POST') throw new HttpError(405, 'Not allowed.');
 
@@ -43,6 +43,8 @@ export default handle(async (req) => {
     delivery: paper ? 'paper' : 'email',
     send_on: sendOn,
     printed: 'no',
+    stage: 'todo',
+    deliver_by: isDate(b.deliverBy) ? b.deliverBy : addDays(date, DELIVER_AFTER_DAYS),
   };
 
   // Paper clients: Stripe can't email them, so the invoice is only finalized
