@@ -55,6 +55,9 @@ export default handle(async (req) => {
     miles: miles ? String(miles) : '',
     stage: 'todo',
     deliver_by: isDate(b.deliverBy) ? b.deliverBy : addDays(date, DELIVER_AFTER_DAYS),
+    // Several clients at one session share a group, so the calendar shows them together
+    group: typeof b.group === 'string' && /^[\w-]{1,24}$/.test(b.group) ? b.group : '',
+    group_name: text(b.groupName, 100),
   };
 
   // Paper clients: Stripe can't email them, so the invoice is only finalized

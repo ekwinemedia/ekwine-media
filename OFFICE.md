@@ -38,7 +38,7 @@ At the top of the Office page: **Today** (sessions, printing, editing), **Calend
 - **Editing & delivery:** once a session's date has passed, it shows here, soonest due first, with **Due in 3 days**, **Due today** or **2 days late**. Press **Started editing** when you begin and **Delivered** when the gallery is sent (there's an **Undo**). The due date is 7 days after the session; change it on the form or right on the row.
 - **Waiting for payment:** card payments move to **Paid** on their own. For cash or check, press **Paid: cash or check**.
 - **Miles and travel fee:** on the session form, type the round-trip **Miles**. They go into your mileage log automatically. Tick **Add a travel fee** to put "Travel: 40 miles at $0.75 a mile" on the invoice. Set your per-mile fee once under **Money → Settings**.
-- **Show day: add many riders:** under the session form. Fill in the show, date and grounds once, plus the usual service and price, then one row per rider (name, email or leave blank for paper, how many, price). **Add all riders** makes one session for each.
+- **Several clients at one session** (a farm visit or a show): the button next to "Add a session". Fill in the farm or show, date, time and place once. Then add one row per client: pick a returning client from the list (their email fills in), or type a new one. Each client gets their own invoice. To put two services on one client's invoice, add them twice with the same name. On the calendar the whole visit shows as one entry, e.g. "10am Beiler Farm (3)".
 
 ## Calendar
 
@@ -48,6 +48,7 @@ A month view (or **Week**, for more detail) of every session and every gallery d
 - Click a day (or anything on it) to see that day underneath, with the usual buttons: Edit, Send now, Paid, Print and so on.
 - **Add a session on this day** opens the form with the date already filled in.
 - On a phone, days show small colored bars; tap a day to see what's on it.
+- **Add a reminder** (next to "Add a session on this day"): a note on that day, with an optional time, for anything that isn't a session. Reminders show on the calendar with a dashed border, on the Today tab on their day, and in that morning's email. Press **Done** when it's handled. A reminder that isn't done stays in the morning email for up to 2 weeks.
 
 ## Clients
 

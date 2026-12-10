@@ -204,6 +204,8 @@ export function toRow(inv: Stripe.Invoice) {
     service: m.service ?? '',
     items,
     location: m.location ?? '',
+    group: m.group ?? '',          // sessions booked together (a farm visit or a show)
+    groupName: m.group_name ?? '',
     notes: m.notes ?? '',
     date: m.session_date ?? '',
     time: m.session_time ?? '',

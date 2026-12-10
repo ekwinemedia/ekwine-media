@@ -19,11 +19,21 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 /** What needs doing, most urgent first. sentNow: invoices the morning run just sent. */
 type Inq = { name: string; service: string; created: string; status: string; phone: string; email: string };
+type Rem = { date: string; time: string; text: string; done: boolean };
 
-export function buildMorning(rows: Row[], today: string, sentNow: Row[] = [], inquiries: Inq[] = []) {
+export function buildMorning(rows: Row[], today: string, sentNow: Row[] = [], inquiries: Inq[] = [], reminders: Rem[] = []) {
   const live = rows.filter((r) => r.status !== 'void' && r.status !== 'uncollectible');
   const tomorrow = addDays(today, 1);
   const parts: Part[] = [];
+
+  // Your own reminders: today's, plus any from the last 2 weeks not ticked off
+  const rems = reminders
+    .filter((r) => !r.done && r.date <= today && r.date >= addDays(today, -14))
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.time || '99').localeCompare(b.time || '99'));
+  if (rems.length) parts.push({
+    icon: '📌', title: 'Reminders',
+    lines: rems.map((r) => ({ text: `${r.time ? `${clock(r.time)}  ` : ''}${r.text}`, sub: r.date < today ? `from ${short(r.date)}, not done yet` : undefined })),
+  });
 
   // Galleries and films: overdue, or due in the next 3 days
   const editing = live
@@ -80,9 +90,10 @@ export function buildMorning(rows: Row[], today: string, sentNow: Row[] = [], in
     lines: sentNow.map((r) => ({ text: `${r.client}: ${money(r.total)}`, sub: r.delivery === 'paper' ? 'paper: on your print list' : `emailed to ${r.email}` })),
   });
 
-  const todo = editing.length + toPrint.length + overdue.length + waiting.length;
+  const todo = editing.length + toPrint.length + overdue.length + waiting.length + rems.length;
   const subject = parts.length
     ? `Today's list: ${[
+        rems.length && `${rems.length} reminder${rems.length === 1 ? '' : 's'}`,
         waiting.length && `${waiting.length} inquir${waiting.length === 1 ? 'y' : 'ies'}`,
         editing.length && `${editing.length} to deliver`,
         live.some((r) => r.date === today) && `${live.filter((r) => r.date === today).length} session${live.filter((r) => r.date === today).length === 1 ? '' : 's'} today`,

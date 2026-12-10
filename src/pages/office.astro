@@ -58,6 +58,12 @@ const services = booking.services.flatMap((g) =>
         <button class="linkish" type="button" id="morning-now">Email it to me now</button>
       </p>
 
+      <!-- Reminders for today (and any from the last 2 weeks not ticked off) -->
+      <section class="block block--rem" data-tab="today" id="rem-block" hidden aria-labelledby="rem-title">
+        <h2 class="sub" id="rem-title">Reminders</h2>
+        <ul class="rems" id="rem-list"></ul>
+      </section>
+
       <!-- Paper invoices to print and hand over -->
       <section class="block block--print" data-tab="today" id="print-block" hidden aria-labelledby="print-title">
         <h2 class="head" id="print-title">To print</h2>
@@ -75,26 +81,28 @@ const services = booking.services.flatMap((g) =>
       <section class="block" data-tab="today" aria-labelledby="add-title" id="add-block">
         <div class="block__head">
           <h2 class="head" id="add-title">Add a session</h2>
-          <button class="mini mini--ghost" type="button" id="showday-open">Show day: add many riders</button>
+          <button class="mini mini--ghost" type="button" id="showday-open">Several clients at one session</button>
         </div>
 
         <!-- Show day: set the show once, then rider after rider -->
         <form id="showday" class="sheet showday" hidden>
-          <h3 class="sub">Show day</h3>
-          <p class="hint">Fill in the show once, then add each rider. Each rider gets their own invoice, 2 days after the show. Riders without an email get a paper invoice.</p>
+          <h3 class="sub">Several clients, one session</h3>
+          <p class="hint">For a farm visit or a show. Fill in where and when once, then add each client. Each client gets their own invoice, 2 days after the session; clients without an email get a paper invoice. To put two services on one client's invoice, add them twice with the same name.</p>
           <div class="grid">
-            <div class="f f--wide"><label for="sd-show">Show</label><input id="sd-show" required placeholder="e.g. Spring Classic" autocomplete="off" /></div>
+            <div class="f f--wide"><label for="sd-show">Farm or show</label><input id="sd-show" required placeholder="e.g. King Farm, or Spring Classic" autocomplete="off" /></div>
             <div class="f"><label for="sd-date">Date</label><input id="sd-date" type="date" required /></div>
-            <div class="f"><label for="sd-place">Show grounds <span class="opt">(optional)</span></label><input id="sd-place" autocomplete="off" /></div>
+            <div class="f"><label for="sd-time">Time <span class="opt">(optional)</span></label><input id="sd-time" type="time" /></div>
+            <div class="f"><label for="sd-place">Address or place <span class="opt">(optional)</span></label><input id="sd-place" autocomplete="off" /></div>
             <div class="f"><label for="sd-deliver">Deliver galleries by</label><input id="sd-deliver" type="date" required /></div>
-            <div class="f"><label for="sd-service">Usual service</label><input id="sd-service" list="services" autocomplete="off" /></div>
-            <div class="f"><label for="sd-price">Usual price ($)</label><input id="sd-price" type="number" min="0" step="0.01" inputmode="decimal" /></div>
+            <div class="f"><label for="sd-service">Usual service <span class="opt">(optional)</span></label><input id="sd-service" list="services" autocomplete="off" /></div>
+            <div class="f"><label for="sd-price">Usual price ($) <span class="opt">(optional)</span></label><input id="sd-price" type="number" min="0" step="0.01" inputmode="decimal" /></div>
+            <div class="f f--wide"><label for="sd-notes">Notes <span class="opt">(optional, on every client's session)</span></label><input id="sd-notes" autocomplete="off" /></div>
           </div>
-          <h3 class="sub sub--gap">Riders</h3>
+          <h3 class="sub sub--gap">Clients</h3>
           <ol class="riders" id="riders"></ol>
           <template id="rider-tpl">
             <li class="rider">
-              <div class="f"><label>Rider or owner</label><input class="r-name" list="clients" autocomplete="off" /></div>
+              <div class="f"><label>Client</label><input class="r-name" list="clients" autocomplete="off" placeholder="Type or pick a client" /></div>
               <div class="f"><label>Email <span class="opt">(optional)</span></label><input class="r-email" type="email" autocomplete="off" /></div>
               <div class="f"><label>Service</label><input class="r-service" list="services" autocomplete="off" /></div>
               <div class="f r-small"><label>How many</label><input class="r-qty" type="number" min="1" step="1" value="1" inputmode="numeric" /></div>
@@ -104,12 +112,12 @@ const services = booking.services.flatMap((g) =>
             </li>
           </template>
           <div class="items__foot">
-            <button class="mini mini--ghost" type="button" id="rider-add">+ Add rider</button>
-            <p class="items__total">Show total <strong id="sd-total">$0.00</strong></p>
+            <button class="mini mini--ghost" type="button" id="rider-add">+ Add client</button>
+            <p class="items__total">Total <strong id="sd-total">$0.00</strong></p>
           </div>
           <p class="msg" role="alert" id="sd-msg"></p>
           <div class="add__go">
-            <button class="btn btn--primary" type="submit" id="sd-go">Add all riders</button>
+            <button class="btn btn--primary" type="submit" id="sd-go">Add all clients</button>
             <button class="btn btn--ghost" type="button" id="showday-close">Close</button>
           </div>
         </form>
@@ -227,6 +235,7 @@ const services = booking.services.flatMap((g) =>
           <span class="chip chip--session chip--paid">Paid</span>
           <span class="chip chip--due">Gallery due</span>
           <span class="chip chip--due chip--late">Gallery late</span>
+          <span class="chip chip--note">Reminder</span>
         </p>
         <div class="cal__head" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
         <ol class="cal__grid" id="cal-grid"></ol>
@@ -369,7 +378,7 @@ const services = booking.services.flatMap((g) =>
         id: string; number: string | null; status: string; client: string; email: string; phone: string;
         service: string; items: Item[]; location: string; notes: string; date: string; time: string; sendOn: string;
         delivery: 'email' | 'paper'; printed: boolean; stage: 'todo' | 'editing' | 'delivered'; deliverBy: string; total: number; due: number; currency: string;
-        pdf: string | null; link: string | null; customerId: string; miles: number;
+        pdf: string | null; link: string | null; customerId: string; miles: number; group: string; groupName: string;
       };
       type Settings = { travelRate: number | null; mileageRates: Record<string, number> };
       type Inq = {
@@ -385,6 +394,8 @@ const services = booking.services.flatMap((g) =>
       let settings: Settings = { travelRate: null, mileageRates: {} };
       let categories: string[] = [];
       let inquiries: Inq[] = [];
+      type Rem = { id: string; date: string; time: string; text: string; done: boolean };
+      let reminders: Rem[] = [];
 
       async function api(path: string, body?: unknown) {
         const res = await fetch(`/api/office/${path}`, body === undefined
@@ -587,10 +598,12 @@ const services = booking.services.flatMap((g) =>
       }
 
       async function load() {
-        const [sess, set, inq] = await Promise.all([
+        const [sess, set, inq, rem] = await Promise.all([
           api('sessions'), api('settings'),
           api('inquiries').catch(() => ({ inquiries: [] })), // never block the page on inquiries
+          api('reminders').catch(() => ({ reminders: [] })),
         ]);
+        reminders = rem.reminders;
         state = sess;
         settings = set.settings;
         categories = set.categories;
@@ -599,6 +612,7 @@ const services = booking.services.flatMap((g) =>
         render();
         renderInquiries();
         renderCal();
+        renderTodayReminders();
         renderClientNames();
         fillSettings();
         syncTravel();
@@ -745,6 +759,7 @@ const services = booking.services.flatMap((g) =>
         $('add-go').textContent = 'Add session';
         $('edit-cancel').hidden = true;
         $('add-msg').textContent = '';
+        pendingDate = '';
         itemsList.replaceChildren();
         addItemRow();
         syncClient();
@@ -785,24 +800,51 @@ const services = booking.services.flatMap((g) =>
         return {
           sessions: s.filter((r) => r.date === day).sort((a, b) => (a.time || '99').localeCompare(b.time || '99')),
           due: s.filter((r) => r.deliverBy === day && r.date && r.stage !== 'delivered'),
+          notes: reminders.filter((m) => m.date === day),
         };
       }
 
-      function chip(r: Row, type: 'session' | 'due', day: string) {
+      /** Sessions booked together (a farm visit or a show) as one bundle; the rest one by one */
+      function bundles(rows: Row[]) {
+        const out: Row[][] = [];
+        const seen = new Map<string, Row[]>();
+        for (const r of rows) {
+          if (!r.group) { out.push([r]); continue; }
+          const g = seen.get(r.group);
+          if (g) g.push(r); else { const n = [r]; seen.set(r.group, n); out.push(n); }
+        }
+        return out;
+      }
+
+      function chip(rows: Row[], type: 'session' | 'due', day: string) {
+        const r = rows[0];
+        const many = rows.length > 1 || !!r.group;
         const late = type === 'due' && day < state!.today;
-        const cls = ['chip', `chip--${type}`, late && 'chip--late', type === 'session' && r.status === 'open' && 'chip--owed', type === 'session' && r.status === 'paid' && 'chip--paid'].filter(Boolean).join(' ');
-        const who = r.client || '(no name)';
+        const owed = rows.some((x) => x.status === 'open');
+        const paid = rows.every((x) => x.status === 'paid');
+        const cls = ['chip', `chip--${type}`, late && 'chip--late', type === 'session' && owed && 'chip--owed', type === 'session' && paid && 'chip--paid'].filter(Boolean).join(' ');
+        const who = !many ? r.client || '(no name)'
+          : calView === 'week' ? `${r.groupName || 'Group'} · ${rows.length} client${rows.length === 1 ? '' : 's'}` : `${r.groupName || 'Group'} (${rows.length})`;
         const label = type === 'session'
           ? `${r.time ? `${shortTime(r.time)} ` : ''}${who}`
           : `${late ? 'Late' : 'Due'}: ${who}`;
+        const sub = many ? rows.map((x) => x.client).join(', ') : [r.service, r.location].filter(Boolean).join(' · ');
         const b = el('button', { type: 'button', class: cls },
           el('span', { class: 'chip__t', textContent: label }),
-          calView === 'week' && type === 'session' ? el('span', { class: 'chip__s', textContent: [r.service, r.location].filter(Boolean).join(' · ') }) : null,
+          calView === 'week' && (type === 'session' || many) ? el('span', { class: 'chip__s', textContent: sub }) : null,
         );
-        b.dataset.id = r.id;
+        b.dataset.id = many ? `g:${r.group}` : r.id;
         b.title = type === 'session'
-          ? [`${who}: ${r.service}`, r.time && clock(r.time), r.location, r.status === 'open' ? 'Not paid yet' : r.status === 'paid' ? 'Paid' : ''].filter(Boolean).join(' · ')
-          : `${who}'s gallery ${late ? 'was due' : 'is due'} ${nice(day)}`;
+          ? [many ? `${who}: ${sub}` : `${who}: ${r.service}`, r.time && clock(r.time), r.location, owed ? 'Not paid yet' : paid ? 'Paid' : ''].filter(Boolean).join(' · ')
+          : `${who}: gallery ${late ? 'was due' : 'is due'} ${nice(day)}`;
+        return el('li', {}, b);
+      }
+
+      function noteChip(m: Rem) {
+        const b = el('button', { type: 'button', class: `chip chip--note${m.done ? ' is-done' : ''}` },
+          el('span', { class: 'chip__t', textContent: `${m.time ? `${shortTime(m.time)} ` : ''}${m.text}` }));
+        b.dataset.id = `r:${m.id}`;
+        b.title = `Reminder: ${m.text}${m.done ? ' (done)' : ''}`;
         return el('li', {}, b);
       }
 
@@ -833,15 +875,15 @@ const services = booking.services.flatMap((g) =>
 
         const cells: HTMLElement[] = [];
         for (let d = start; d <= end; d = shift(d, 1)) {
-          const { sessions, due } = dayEvents(d);
-          const chips = [...sessions.map((r) => chip(r, 'session', d)), ...due.map((r) => chip(r, 'due', d))];
+          const { sessions, due, notes } = dayEvents(d);
+          const chips = [...notes.map(noteChip), ...bundles(sessions).map((g) => chip(g, 'session', d)), ...bundles(due).map((g) => chip(g, 'due', d))];
           const max = 3;
           const shown = calView === 'month' && chips.length > max + 1 ? [...chips.slice(0, max), el('li', { class: 'cal__more', textContent: `+${chips.length - max} more` })] : chips;
           const num = el('button', { type: 'button', class: 'cal__num' },
             el('span', { class: 'cal__dow', textContent: fmt(d, { weekday: 'short' }) }),
             el('span', { textContent: String(Number(d.slice(8))) }),
           );
-          const parts = [sessions.length && `${sessions.length} session${sessions.length === 1 ? '' : 's'}`, due.length && `${due.length} gallery due`].filter(Boolean);
+          const parts = [notes.length && `${notes.length} reminder${notes.length === 1 ? '' : 's'}`, sessions.length && `${sessions.length} session${sessions.length === 1 ? '' : 's'}`, due.length && `${due.length} gallery due`].filter(Boolean);
           num.setAttribute('aria-label', `${fmt(d, { weekday: 'long', month: 'long', day: 'numeric' })}${parts.length ? `: ${parts.join(', ')}` : ''}`);
           if (d === calPick) num.setAttribute('aria-pressed', 'true');
           const cls = ['cal__cell', calView === 'month' && d.slice(0, 7) !== month && 'is-out', d === today && 'is-today', d === calPick && 'is-pick', d < today && 'is-past', !chips.length && 'is-empty'].filter(Boolean).join(' ');
@@ -867,36 +909,103 @@ const services = booking.services.flatMap((g) =>
 
       function renderDay() {
         const d = calPick;
-        const { sessions, due } = dayEvents(d);
+        const { sessions, due, notes } = dayEvents(d);
         const add = el('button', { type: 'button', class: 'btn btn--primary', textContent: 'Add a session on this day' });
         add.addEventListener('click', () => addOn(d));
-        const list = (rows: HTMLElement[]) => el('ul', { class: 'rows' }, ...rows);
-        const sessionRows = sessions.map((r) => {
-          const li = row(r, kindOf(r));
-          li.dataset.id = r.id;
-          if (r.id === calFocus) li.classList.add('is-focus');
-          return li;
-        });
-        const dueRows = due.map((r) => {
-          const li = editRow(r);
-          li.dataset.id = r.id;
-          if (r.id === calFocus) li.classList.add('is-focus');
-          return li;
+        const remind = el('button', { type: 'button', class: 'btn btn--ghost', textContent: 'Add a reminder' });
+        const mark = (li: HTMLElement, id: string) => { li.dataset.id = id; if (id === calFocus) li.classList.add('is-focus'); return li; };
+        const sessionList = (rows: Row[]) => el('ul', { class: 'rows' }, ...rows.map((r) => mark(row(r, kindOf(r)), r.id)));
+        // Ungrouped sessions, then each farm or show with its clients under a small heading
+        const blocks = bundles(sessions).map((g) => {
+          if (!g[0].group) return sessionList(g);
+          const box = el('div', { class: 'cal__group' },
+            el('p', { class: 'cal__grouphead' },
+              el('strong', { textContent: g[0].groupName || 'Group session' }),
+              ` · ${g.length} client${g.length === 1 ? '' : 's'} · ${money(g.reduce((a, r) => a + r.total, 0))} in all`),
+            sessionList(g));
+          return mark(box, `g:${g[0].group}`);
         });
         $('cal-day').replaceChildren(...[
           el('div', { class: 'block__head' },
             el('h3', { class: 'cal__dayhead', textContent: fmt(d, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }) }),
-            add,
+            el('div', { class: 'cal__dayact' }, remind, add),
           ),
-          sessions.length ? list(sessionRows) : el('p', { class: 'hint', textContent: d < state!.today ? 'No sessions on this day.' : 'Nothing booked on this day yet.' }),
+          reminderForm(d, remind),
+          notes.length ? el('ul', { class: 'rems' }, ...notes.map((m) => mark(reminderRow(m), `r:${m.id}`))) : null,
+          ...(sessions.length ? blocks : [el('p', { class: 'hint', textContent: d < state!.today ? 'No sessions on this day.' : 'No sessions booked on this day yet.' })]),
           due.length ? el('h4', { class: 'sub sub--gap', textContent: 'Galleries due' }) : null,
-          due.length ? list(dueRows) : null,
+          due.length ? el('ul', { class: 'rows' }, ...due.map((r) => mark(editRow(r), r.id))) : null,
         ].filter((n): n is HTMLElement => !!n));
       }
 
+      // ── Reminders: a note on a day, no client and no invoice ──
+      function reminderForm(d: string, opener: HTMLButtonElement) {
+        const f = el('form', { class: 'sheet remform' });
+        f.hidden = true;
+        const t = el('input', { id: 'rem-text', required: true, maxLength: 300, autocomplete: 'off', placeholder: 'e.g. Call the farrier about the Yoder shoot' });
+        const tm = el('input', { id: 'rem-time', type: 'time' });
+        const m = el('p', { class: 'msg', role: 'alert' });
+        const cancel = el('button', { type: 'button', class: 'btn btn--ghost', textContent: 'Cancel' });
+        f.append(
+          el('div', { class: 'remform__row' },
+            el('div', { class: 'f remform__text' }, el('label', { htmlFor: 'rem-text', textContent: 'Remind me to' }), t),
+            el('div', { class: 'f' }, el('label', { htmlFor: 'rem-time' }, 'Time ', el('span', { class: 'opt', textContent: '(optional)' })), tm),
+          ),
+          m,
+          el('div', { class: 'add__go' }, el('button', { type: 'submit', class: 'btn btn--primary', textContent: 'Save reminder' }), cancel),
+        );
+        opener.addEventListener('click', () => { f.hidden = false; opener.hidden = true; t.focus(); });
+        cancel.addEventListener('click', () => { f.hidden = true; opener.hidden = false; });
+        f.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          m.textContent = '';
+          try {
+            const r = await api('reminders', { action: 'add', date: d, time: tm.value, text: t.value });
+            reminders.push(r.reminder);
+            calFocus = `r:${r.reminder.id}`;
+            renderCal(); renderTodayReminders();
+            say('Reminder saved. It will be in your morning email that day.');
+          } catch (err) { m.textContent = (err as Error).message; }
+        });
+        return f;
+      }
+
+      function reminderRow(m: Rem) {
+        const done = el('button', { type: 'button', class: 'mini mini--ghost', textContent: m.done ? 'Not done' : 'Done' });
+        done.addEventListener('click', () => updateReminder(m, { action: 'done', done: !m.done }));
+        const del = el('button', { type: 'button', class: 'mini mini--ghost', textContent: 'Delete' });
+        del.addEventListener('click', () => { if (confirm(`Delete the reminder "${m.text}"?`)) updateReminder(m, { action: 'remove' }); });
+        return el('li', { class: `rem${m.done ? ' is-done' : ''}` },
+          el('p', { class: 'rem__text' }, m.time ? el('span', { class: 'rem__time', textContent: clock(m.time) }) : null, m.text),
+          el('div', { class: 'row__tools' }, done, del),
+        );
+      }
+
+      async function updateReminder(m: Rem, body: Record<string, unknown>) {
+        try {
+          await api('reminders', { ...body, id: m.id });
+          if (body.action === 'remove') reminders = reminders.filter((x) => x.id !== m.id);
+          else m.done = body.done === true;
+          renderCal(); renderTodayReminders();
+        } catch (err) { say((err as Error).message, true); }
+      }
+
+      function renderTodayReminders() {
+        if (!state) return;
+        const list = reminders.filter((m) => !m.done && m.date <= state!.today && m.date >= shift(state!.today, -14));
+        $('rem-block').hidden = !list.length;
+        $('rem-list').replaceChildren(...list.map((m) => {
+          const li = reminderRow(m);
+          if (m.date < state!.today) li.querySelector('.rem__text')!.append(el('span', { class: 'rem__from', textContent: ` (from ${nice(m.date)})` }));
+          return li;
+        }));
+      }
+
+      let pendingDate = '';
       function addOn(d: string) {
         goTab('today');
         resetForm();
+        pendingDate = d;
         dateIn.value = d;
         dateIn.dispatchEvent(new Event('input'));
         $('add-block').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -968,6 +1077,16 @@ const services = booking.services.flatMap((g) =>
           sdTotal();
         });
         li.querySelectorAll('input').forEach((i) => i.addEventListener('input', sdTotal));
+        // Picking a returning client fills in their email (or notes a paper invoice)
+        const nm = li.querySelector('.r-name') as HTMLInputElement;
+        const em = li.querySelector('.r-email') as HTMLInputElement;
+        nm.addEventListener('input', () => {
+          const known = state?.clients.find((c) => (c.name || c.email).toLowerCase() === nm.value.trim().toLowerCase());
+          em.readOnly = !!known;
+          if (known) { em.value = known.email; em.placeholder = known.email ? '' : 'Paper invoice'; }
+          else if (em.dataset.filled) { em.value = ''; em.placeholder = ''; }
+          em.dataset.filled = known ? '1' : '';
+        });
         (li.querySelector('.item__remove') as HTMLButtonElement).addEventListener('click', () => { li.remove(); if (!riders.children.length) addRider(); sdTotal(); });
         riders.append(li);
         sdTotal();
@@ -1004,10 +1123,14 @@ const services = booking.services.flatMap((g) =>
         $<HTMLInputElement>('sd-deliver').value = d.toISOString().slice(0, 10);
       });
       $('showday-open').addEventListener('click', () => {
+        const carry = pendingDate || dateIn.value; // a day picked on the calendar or already typed
         resetForm();
+        pendingDate = carry;
         sd.hidden = false; form.hidden = true; $('showday-open').hidden = true;
-        $('add-title').textContent = 'Add show-day sessions';
+        $('add-title').textContent = 'Add a session with several clients';
         if (!riders.children.length) { addRider(); addRider(); addRider(); }
+        if (pendingDate && !$<HTMLInputElement>('sd-date').value) { $<HTMLInputElement>('sd-date').value = pendingDate; $('sd-date').dispatchEvent(new Event('input')); }
+        pendingDate = '';
         $('sd-show').focus();
       });
       function closeShowday() {
@@ -1021,39 +1144,52 @@ const services = booking.services.flatMap((g) =>
         const msg = $('sd-msg');
         msg.textContent = '';
         const show = $<HTMLInputElement>('sd-show').value.trim();
+        const time = $<HTMLInputElement>('sd-time').value;
+        const sdNotes = $<HTMLInputElement>('sd-notes').value.trim();
         const date = $<HTMLInputElement>('sd-date').value;
         const deliverBy = $<HTMLInputElement>('sd-deliver').value;
         const place = $<HTMLInputElement>('sd-place').value.trim();
         const list = readRiders().filter((r) => r.name);
-        if (!list.length) { msg.textContent = 'Add at least one rider.'; return; }
+        if (!list.length) { msg.textContent = 'Add at least one client.'; return; }
         const missing = list.find((r) => !r.service || !r.price);
         if (missing) { msg.textContent = `Add a service and price for ${missing.name} (or fill in the usual service and price).`; return; }
         const go = $<HTMLButtonElement>('sd-go');
         go.disabled = true;
-        let added = 0;
+        // Rows with the same name are one client: their services share one invoice
+        const byClient = new Map<string, typeof list>();
         for (const r of list) {
-          const note = r.li.querySelector('.rider__msg') as HTMLElement;
-          note.textContent = 'Adding…'; note.classList.remove('is-bad');
-          const known = state?.clients.find((c) => (c.name || c.email).toLowerCase() === r.name.toLowerCase());
+          const k = r.name.toLowerCase();
+          byClient.set(k, [...(byClient.get(k) ?? []), r]);
+        }
+        const group = Math.random().toString(36).slice(2, 10);
+        let added = 0;
+        for (const rows of byClient.values()) {
+          const notes = rows.map((r) => r.li.querySelector('.rider__msg') as HTMLElement);
+          notes.forEach((n) => { n.textContent = 'Adding…'; n.classList.remove('is-bad'); });
+          const first = rows[0];
+          const known = state?.clients.find((c) => (c.name || c.email).toLowerCase() === first.name.toLowerCase());
+          const email = rows.map((r) => r.email).find(Boolean) ?? '';
           try {
             await api('sessions', {
-              name: r.name, email: r.email, clientId: known?.id,
-              delivery: (known ? known.email : r.email) ? 'email' : 'paper',
-              items: [{ service: r.service, qty: r.qty, price: r.price }],
-              date, deliverBy, location: [show, place].filter(Boolean).join(', '), notes: `Show: ${show}`,
+              name: first.name, email, clientId: known?.id,
+              delivery: (known ? known.email : email) ? 'email' : 'paper',
+              items: rows.map((r) => ({ service: r.service, qty: r.qty, price: r.price })),
+              date, time, deliverBy, location: [show, place].filter(Boolean).join(', '), notes: sdNotes,
+              group, groupName: show,
             });
             added++;
-            r.li.remove();
-          } catch (err) { note.textContent = (err as Error).message; note.classList.add('is-bad'); }
+            rows.forEach((r) => r.li.remove());
+          } catch (err) { notes.forEach((n) => { n.textContent = (err as Error).message; n.classList.add('is-bad'); }); }
         }
         go.disabled = false;
         await load();
         if (!riders.children.length) {
           addRider(); addRider(); addRider();
           closeShowday();
-          say(`Added ${added} rider${added === 1 ? '' : 's'} from ${show}. Their invoices go out 2 days after the show.`);
+          sd.reset(); sdDeliverTouched = false;
+          say(`Added ${added} client${added === 1 ? '' : 's'} at ${show}. Each invoice goes out 2 days after the session.`);
         } else {
-          msg.textContent = `Added ${added}. The riders still listed need fixing: see the message under each.`;
+          msg.textContent = `Added ${added}. The clients still listed need fixing: see the message under each.`;
         }
         sdTotal();
       });
@@ -1744,6 +1880,26 @@ const services = booking.services.flatMap((g) =>
       .office .cal__day { margin-top: var(--space-m); scroll-margin-top: var(--space-m); }
       .office .cal__day > .block__head { align-items: center; margin-bottom: var(--space-xs); }
       .office .cal__dayhead { font-family: var(--font-display); font-weight: 500; font-size: var(--step-2); text-transform: none; letter-spacing: 0; margin: 0 0 var(--space-xs); }
+      .office .chip--note { background: var(--ivory-deep); color: var(--forest); border-color: rgb(16 47 39 / 0.35); border-style: dashed; }
+      .office .chip--note:hover { background: #E0D5BF; }
+      .office .chip--note.is-done .chip__t { text-decoration: line-through; opacity: 0.6; }
+      .office .cal__dayact { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+      .office .cal__group { margin-top: var(--space-s); padding: var(--space-xs) var(--space-s) 0; border: 1px solid rgb(16 47 39 / 0.18); background: rgb(255 255 255 / 0.35); }
+      .office .cal__group.is-focus { background: var(--ivory-deep); }
+      .office .cal__grouphead { margin: 0; font-size: 0.9375rem; color: var(--forest-muted); }
+      .office .cal__grouphead strong { color: var(--forest); font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; margin-right: 0.15rem; }
+      .office .cal__group .rows > .row:last-child { border-bottom: 0; }
+      .office .remform { margin: 0 0 var(--space-s); }
+      .office .remform__row { display: grid; grid-template-columns: 1fr 10rem; gap: var(--space-s); }
+      .office .rems { list-style: none; padding: 0; margin: 0 0 var(--space-s); }
+      .office .rem { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2xs) var(--space-s); padding: 0.6rem 0; border-bottom: 1px dashed rgb(16 47 39 / 0.3); }
+      .office .rem.is-focus { background: var(--ivory-deep); padding-inline: var(--space-s); }
+      .office .rem__text { margin: 0; font-size: 1.0625rem; }
+      .office .rem__time { font-weight: 600; margin-right: 0.6rem; }
+      .office .rem__from { color: var(--forest-muted); font-size: 0.875rem; }
+      .office .rem.is-done .rem__text { text-decoration: line-through; color: var(--forest-muted); }
+      .office .block--rem { border-top: 0; padding-bottom: var(--space-s); }
+      .office .block--rem:not([hidden]) ~ #edit-block { border-top: 1px solid var(--forest); }
       .office .row.is-focus { background: var(--ivory-deep); padding-inline: var(--space-s); }
 
       @media (max-width: 52rem) {
@@ -1765,6 +1921,7 @@ const services = booking.services.flatMap((g) =>
         .office .cal__grid:not(.cal__grid--week) .cal__more { font-size: 0.65rem; padding: 0; text-align: center; }
         .office .cal__head span { padding-inline: 0; text-align: center; letter-spacing: 0.06em; }
         .office .cal__label { font-size: var(--step-2); }
+        .office .remform__row { grid-template-columns: 1fr; }
         .office .bar .logo { height: 1.25rem; }
         .office .bar__inner { gap: var(--space-s); }
         .office .row { grid-template-columns: 1fr; }

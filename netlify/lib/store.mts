@@ -9,6 +9,7 @@
  *   receipt/<id>        the receipt photo or PDF
  *   client/<cus_…>      { horses, barn, contact, notes }
  *   inquiry/<id>        a booking-form inquiry and its status
+ *   reminders           [ Reminder ]  calendar reminders that aren't sessions
  */
 import { getStore } from '@netlify/blobs';
 import { randomUUID } from 'node:crypto';
@@ -80,3 +81,8 @@ export async function listInquiries(): Promise<Inquiry[]> {
   const all = await Promise.all(blobs.map((b) => s.get(b.key, { type: 'json' }) as Promise<Inquiry | null>));
   return all.filter((x): x is Inquiry => !!x).sort((a, b) => b.created.localeCompare(a.created));
 }
+
+// ── Calendar reminders (not sessions, no invoice) ─────────────────────
+export type Reminder = { id: string; date: string; time: string; text: string; done: boolean };
+export const getReminders = async () => ((await store().get('reminders', { type: 'json' })) as Reminder[] | null) ?? [];
+export const saveReminders = (list: Reminder[]) => store().setJSON('reminders', list);
