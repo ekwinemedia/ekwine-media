@@ -6,14 +6,14 @@ order: 3
 draft: true
 ---
 
-Every photograph, film and design on this site and in EKWINE Media galleries is the work of EK White Photo Design LLC, which keeps the copyright. When you buy images, you buy a license to use them, explained below.
+Every photograph, film and design on this site and in EKWINE Media galleries is the work of EKWhite Photo Design LLC, which keeps the copyright. When you buy images, you buy a license to use them, explained below.
 
 ## What you can do
 
 With images you have bought (digital files from a gallery or the shop):
 
 - print them for yourself, your family and your barn
-- share them on your personal social media, with credit to **[@your Instagram handle]**
+- share them on your personal social media
 - send them to your trainer, family and friends
 - use them as phone or computer wallpaper
 
@@ -24,7 +24,9 @@ With images you have bought (digital files from a gallery or the shop):
 - **Editing.** Filters, heavy cropping, or changing the photo. Simple cropping for social media is fine.
 - **Entering contests** or submitting to publications.
 
-Email ella@ekwinemedia.com about any of these. Most requests are simple to arrange.
+Email ella@ekwinemedia.com about any of these. Most requests are simple to arrange. 
+
+> \*Please note: Unlimited-use high-resolution images are not subject to a transfer of copyright. EKWINE Media retains all rights to its images. Purchase grants unlimited personal and business use, with no limit on the number of publications. This includes sale ads, stallion and breeding promotions, farm and business websites, social media, magazines, print advertising, and marketing materials.
 
 ## What isn't allowed
 
@@ -38,7 +40,7 @@ Show previews and portfolio images on this site are low-resolution and some are 
 
 ## Photo removal
 
-If you'd like a photo of you, your child or your horse taken out of a public gallery, email ella@ekwinemedia.com with the show and photo number. Requests for junior riders are handled first.
+If you'd like a photo of you, your child or your horse taken out of a public gallery, email ella@ekwinemedia.com with the event and photo number. 
 
 ## Reporting misuse
 
