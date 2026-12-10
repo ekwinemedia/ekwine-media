@@ -6,32 +6,32 @@
     "slides": [
       {
         "name": "hero-1",
-        "label": "golden-hour conformation",
-        "alt": "A dark bay filly stands square on a gravel lane at sunset, framed by wooden fencing.",
+        "label": "KJ Filly",
+        "alt": "KJ Filly",
         "focus": "38% 50%"
       },
       {
         "name": "hero-2",
-        "label": "show ring",
-        "alt": "A black horse trots out in a sawdust show ring as a handler runs alongside and the crowd watches from the stands.",
+        "label": "RWF Dralion",
+        "alt": "RWF Dralion",
         "focus": "46% 50%"
       },
       {
         "name": "hero-3",
-        "label": "foal on the farm",
-        "alt": "A dark bay foal stands on a farm lane under a clear blue sky, black board fencing behind.",
+        "label": "Jasperella",
+        "alt": "Jasperella",
         "focus": "40% 50%"
       }
     ],
     "lines": [
       {
-        "title": "In the show ring",
+        "title": "Events",
         "deck": "This season's galleries",
         "href": "/events"
       },
       {
-        "title": "The sale horse",
-        "deck": "Photos and film that sell",
+        "title": "Sale Horses",
+        "deck": "Photos and videos that sell",
         "href": "/portfolio/videography"
       },
       {
@@ -42,43 +42,47 @@
     ]
   },
   "contents": {
-    "heading": "In this issue",
-    "deck": "Photography, film and design from someone who knows horses, so your barn, your brand and your horse look like themselves everywhere they appear.",
+    "heading": "EKWINE Updates",
+    "deck": "Be the first to see featured sale horses, standing stallions, upcoming events and special sales from across the equine community.",
     "items": [
       {
         "title": "Photography",
         "deck": "Show coverage, portraits and sale horses with an editorial eye",
         "href": "/portfolio/photography",
         "photo": "craft-photography",
-        "label": "photography"
+        "label": "MT's Monty",
+        "shop": false
       },
       {
         "title": "Videography",
         "deck": "Short films, sale videos and show reels, shot and edited in-house",
         "href": "/portfolio/videography",
         "photo": "craft-videography",
-        "label": "a film still"
+        "label": "Travelin Man",
+        "shop": false
       },
       {
         "title": "Design",
         "deck": "Logos, barn branding and show ads that match your photos",
         "href": "/portfolio/design",
         "photo": "craft-design",
-        "label": "a design piece"
+        "label": "Jasper The Man",
+        "shop": false
       },
       {
-        "title": "Show galleries",
+        "title": "Event Galleries",
         "deck": "Find your show and order your photos",
         "href": "/events",
         "photo": "craft-events",
-        "label": "a show moment"
+        "label": "Jasper Pumpkin",
+        "shop": false
       },
       {
-        "title": "The shop",
-        "deck": "Prints, downloads and barn design kits",
+        "title": "EKWINE Apparel",
+        "deck": "Prints, downloads, apparel, decor, and more!",
         "href": "/shop",
         "photo": "craft-shop",
-        "label": "a print or product",
+        "label": "Party Max",
         "shop": true
       }
     ]
@@ -90,44 +94,44 @@
     "photos": [
       {
         "name": "ribbon-1",
-        "alt": "A dapple grey horse stands square on sand in front of a wooden fence, summer clouds overhead."
+        "alt": "Jackson Powdr"
       },
       {
         "name": "ribbon-2",
-        "alt": "A bay foal stands on a sand paddock under tall trees, board fencing behind."
+        "alt": "Rockin Stripes"
       },
       {
         "name": "ribbon-3",
-        "alt": "A black horse with a red browband turns toward the camera against a pale sky."
+        "alt": "Katie's Credit"
       },
       {
         "name": "ribbon-4",
-        "alt": "A chestnut colt stands in profile on sand in low autumn sun."
+        "alt": "Rockin Stripes"
       },
       {
         "name": "ribbon-5",
-        "alt": "A black horse stands on grass beside a handler on a clear day."
+        "alt": "Paradiseacres Get Spooked"
       },
       {
         "name": "ribbon-6",
-        "alt": "A dark bay yearling stands square on gravel in summer shade."
+        "alt": "Rev-it-up Yearling"
       },
       {
         "name": "ribbon-7",
-        "alt": "A dark bay horse stands for its handler in autumn light."
+        "alt": "Slate Acres Stables"
       },
       {
         "name": "ribbon-8",
-        "alt": "A bay horse poses in profile on sand, glossy coat catching the sun."
+        "alt": "Rev-it-up"
       }
     ]
   },
   "feature": {
     "scriptWord": "Hello",
-    "heading": "Rider first, then photographer",
-    "text": "Draft: replace with your own words. I'm [your name], the rider, photographer and designer behind EKWINE Media. Because I ride, I know the moment that matters: the ear flick before a fence, the quiet at the in-gate. I photograph, film and design for barns, brands and owners who want images that feel as good as the horse does.",
+    "heading": "I'm Ella,",
+    "text": "Horses have been a part of my life for as long as I can remember. With over 14 years of riding experience, the equestrian world has shaped who I am and continues to inspire me every day. From long days at the barn to unforgettable moments in and out of the saddle, I've developed a deep appreciation for the unique bond between horse and rider.\n\n\tMy passion for photography began over a decade ago when I started borrowing my dad’s camera and capturing everything I saw. As the years passed, I knew I wanted to combine my love for horses and photography.\n\n\tI recently graduated from Miami University with a degree in Strategic Communication and Digital Marketing. My time there broadened my passion for photography and horses into the fields of strategic marketing and purposeful branding.\n\n\tToday, I’m fortunate to bring all of these passions together through my work. Whether I’m photographing horses, riders, families, couples, or graduates, my mission is to create timeless, eye-catching photos, videos, and designs that reflect your unique vision.",
     "photo": "feature",
     "label": "a portrait (swap in one of you with a horse)",
-    "alt": "A glossy bay horse stands in late-afternoon light, half framed by an ivy-covered tree trunk."
+    "alt": "Me & Jalapena Lena"
   }
 }
